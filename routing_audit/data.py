@@ -41,7 +41,7 @@ def download(url, path):
 
 def groups(session, prompt):
     """Votes sharing a session or an identical prompt get one group, so they stay on one side of a split."""
-    s = pd.factorize(session)[0]
+    s = pd.factorize(np.asarray(session))[0]
     p = pd.factorize(pd.Series(prompt).str.lower().str.split().str.join(" "))[0]
     n = len(s)
     rows = np.r_[np.arange(n), np.arange(n)]
@@ -88,7 +88,8 @@ def votes():
     log["kept"] = len(df)
     # A tie and "both bad" both say the vote does not favour either model.
     df["y"] = df.winner.map({"model_a": 1.0, "model_b": 0.0, "tie": 0.5, "both_bad": 0.5})
-    df["seg"] = segment(df.is_code.eq(True), df.math.eq(True), df.creative.eq(True))
+    # The published tags are labels only: is_code also reflects the answers, which a router cannot see.
+    df["tag"] = segment(df.is_code.eq(True), df.math.eq(True), df.creative.eq(True))
     df["lang"] = np.where(df.language == "en", "en", "other")
     df["group"] = groups(df.session, df.prompt)
     out.parent.mkdir(parents=True, exist_ok=True)

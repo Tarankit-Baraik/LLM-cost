@@ -31,7 +31,6 @@ deepseek-v3-0324,deepinfra/deepseek-ai/DeepSeek-V3-0324,1,not a reasoning mode
 qwen3-235b-a22b,deepinfra/Qwen/Qwen3-235B-A22B,3,assumed
 qwen3-235b-a22b-no-thinking,deepinfra/Qwen/Qwen3-235B-A22B,1,not a reasoning mode
 qwen3-30b-a3b,deepinfra/Qwen/Qwen3-30B-A3B,3,assumed
-qwen-max-2025-01-25,dashscope/qwen-max,1,not a reasoning mode
 qwq-32b,deepinfra/Qwen/QwQ-32B,3,assumed
 gemma-3-27b-it,deepinfra/google/gemma-3-27b-it,1,not a reasoning mode
 llama-3.3-70b-instruct,deepinfra/meta-llama/Llama-3.3-70B-Instruct,1,not a reasoning mode

@@ -3,8 +3,8 @@
 Resume rule: read this file and `git log`, then continue from the first unchecked item.
 
 - [x] M0 project skeleton (repo access is still missing, so commits are local)
-- [ ] M1 data loaders, exclusions log, monthly prices
-- [ ] M2 quality and cost estimates, policies, embedding gate
+- [x] M1 data loaders, exclusions log, monthly prices
+- [x] M2 quality and cost estimates, policies, embedding gate
 - [ ] M3 confidence intervals, WildChat weighting, RouteLLM baseline
 - [ ] M4 shelf-life replay
 - [ ] M5 results page
@@ -24,6 +24,21 @@ Written on 2026-12-28, before any policy was evaluated.
   interval above zero. Net utility = quality points minus lambda times cost. Lambda is the value at which the
   segment table's *training* loss is 2 points. Log loss is reported as a secondary check and does not decide.
 - **Ridge strengths:** chosen on the last fifth of the training period, never on test votes.
+
+## Changes made after the first results
+
+- The first run mislabelled a policy: "single" chose one *quality ranking* but still changed model with prompt cost.
+  It is now called "cost-only", and true constant policies ("one model") were added. The gate does not use either.
+- The published `is_code` tag depends on the model's answer (35% for o3, 26% for Claude 3.7), so it would leak.
+  Segments are now predicted from the prompt alone. This was changed before any policy was evaluated.
+- Votes are weighted by week, because models and prompt mix both changed over time. Within a week, assignment is
+  close to random (chi-square per degree of freedom about 1.1).
+
+## M2 gate: failed
+
+Utility gain of the embedding router over the segment table on later votes: +0.13 points (95% interval -1.65 to
++1.98). It predicts votes slightly better (log loss 0.6654 against 0.6677), but this does not become better routing.
+The embedding router stays in the results as a tested, rejected option.
 
 ## Corrections to PLAN.md
 

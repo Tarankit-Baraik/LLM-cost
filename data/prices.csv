@@ -113,7 +113,6 @@ date,price_key,usd_in,usd_out,deprecation_date,commit
 2025-10-01,claude-opus-4-20250514,15.0,75.0,,68189d1c04e3
 2025-10-01,claude-sonnet-4-20250514,3.0,15.0,,68189d1c04e3
 2025-10-01,command-a-03-2025,2.5,10.0,,68189d1c04e3
-2025-10-01,dashscope/qwen-max,1.6,6.4,,68189d1c04e3
 2025-10-01,deepinfra/Qwen/QwQ-32B,0.15,0.4,,68189d1c04e3
 2025-10-01,deepinfra/Qwen/Qwen3-235B-A22B,0.13,0.6,,68189d1c04e3
 2025-10-01,deepinfra/Qwen/Qwen3-30B-A3B,0.08,0.29,,68189d1c04e3
@@ -147,7 +146,6 @@ date,price_key,usd_in,usd_out,deprecation_date,commit
 2025-11-01,claude-opus-4-20250514,15.0,75.0,2026-05-14,725671395ac6
 2025-11-01,claude-sonnet-4-20250514,3.0,15.0,2026-05-14,725671395ac6
 2025-11-01,command-a-03-2025,2.5,10.0,,725671395ac6
-2025-11-01,dashscope/qwen-max,1.6,6.4,,725671395ac6
 2025-11-01,deepinfra/Qwen/QwQ-32B,0.15,0.4,,725671395ac6
 2025-11-01,deepinfra/Qwen/Qwen3-235B-A22B,0.18,0.54,,725671395ac6
 2025-11-01,deepinfra/Qwen/Qwen3-30B-A3B,0.08,0.29,,725671395ac6
@@ -181,7 +179,6 @@ date,price_key,usd_in,usd_out,deprecation_date,commit
 2025-12-01,claude-opus-4-20250514,15.0,75.0,2026-05-14,4fffd33ccf36
 2025-12-01,claude-sonnet-4-20250514,3.0,15.0,2026-05-14,4fffd33ccf36
 2025-12-01,command-a-03-2025,2.5,10.0,,4fffd33ccf36
-2025-12-01,dashscope/qwen-max,1.6,6.4,,4fffd33ccf36
 2025-12-01,deepinfra/Qwen/QwQ-32B,0.15,0.4,,4fffd33ccf36
 2025-12-01,deepinfra/Qwen/Qwen3-235B-A22B,0.18,0.54,,4fffd33ccf36
 2025-12-01,deepinfra/Qwen/Qwen3-30B-A3B,0.08,0.29,,4fffd33ccf36
@@ -215,7 +212,6 @@ date,price_key,usd_in,usd_out,deprecation_date,commit
 2026-01-01,claude-opus-4-20250514,15.0,75.0,2026-05-14,b343d1515733
 2026-01-01,claude-sonnet-4-20250514,3.0,15.0,2026-05-14,b343d1515733
 2026-01-01,command-a-03-2025,2.5,10.0,,b343d1515733
-2026-01-01,dashscope/qwen-max,1.6,6.4,,b343d1515733
 2026-01-01,deepinfra/Qwen/QwQ-32B,0.15,0.4,,b343d1515733
 2026-01-01,deepinfra/Qwen/Qwen3-235B-A22B,0.18,0.54,,b343d1515733
 2026-01-01,deepinfra/Qwen/Qwen3-30B-A3B,0.08,0.29,,b343d1515733
@@ -249,7 +245,6 @@ date,price_key,usd_in,usd_out,deprecation_date,commit
 2026-02-01,claude-opus-4-20250514,15.0,75.0,2026-05-14,93383d096638
 2026-02-01,claude-sonnet-4-20250514,3.0,15.0,2026-05-14,93383d096638
 2026-02-01,command-a-03-2025,2.5,10.0,,93383d096638
-2026-02-01,dashscope/qwen-max,1.6,6.4,,93383d096638
 2026-02-01,deepinfra/Qwen/QwQ-32B,0.15,0.4,,93383d096638
 2026-02-01,deepinfra/Qwen/Qwen3-235B-A22B,0.18,0.54,,93383d096638
 2026-02-01,deepinfra/Qwen/Qwen3-30B-A3B,0.08,0.29,,93383d096638
@@ -283,7 +278,6 @@ date,price_key,usd_in,usd_out,deprecation_date,commit
 2026-03-01,claude-opus-4-20250514,15.0,75.0,2026-05-14,13e74dd389ef
 2026-03-01,claude-sonnet-4-20250514,3.0,15.0,2026-05-14,13e74dd389ef
 2026-03-01,command-a-03-2025,2.5,10.0,,13e74dd389ef
-2026-03-01,dashscope/qwen-max,1.6,6.4,,13e74dd389ef
 2026-03-01,deepinfra/Qwen/QwQ-32B,0.15,0.4,,13e74dd389ef
 2026-03-01,deepinfra/Qwen/Qwen3-235B-A22B,0.18,0.54,,13e74dd389ef
 2026-03-01,deepinfra/Qwen/Qwen3-30B-A3B,0.08,0.29,,13e74dd389ef
@@ -315,7 +309,6 @@ date,price_key,usd_in,usd_out,deprecation_date,commit
 2026-04-01,claude-opus-4-20250514,15.0,75.0,2026-05-14,c903845266ae
 2026-04-01,claude-sonnet-4-20250514,3.0,15.0,2026-05-14,c903845266ae
 2026-04-01,command-a-03-2025,2.5,10.0,,c903845266ae
-2026-04-01,dashscope/qwen-max,1.6,6.4,,c903845266ae
 2026-04-01,deepinfra/Qwen/QwQ-32B,0.15,0.4,,c903845266ae
 2026-04-01,deepinfra/Qwen/Qwen3-235B-A22B,0.18,0.54,,c903845266ae
 2026-04-01,deepinfra/Qwen/Qwen3-30B-A3B,0.08,0.29,,c903845266ae
@@ -347,7 +340,6 @@ date,price_key,usd_in,usd_out,deprecation_date,commit
 2026-05-01,claude-opus-4-20250514,15.0,75.0,2026-05-14,f8d187785d82
 2026-05-01,claude-sonnet-4-20250514,3.0,15.0,2026-05-14,f8d187785d82
 2026-05-01,command-a-03-2025,2.5,10.0,,f8d187785d82
-2026-05-01,dashscope/qwen-max,1.6,6.4,,f8d187785d82
 2026-05-01,deepinfra/Qwen/QwQ-32B,0.15,0.4,,f8d187785d82
 2026-05-01,deepinfra/Qwen/Qwen3-235B-A22B,0.18,0.54,,f8d187785d82
 2026-05-01,deepinfra/Qwen/Qwen3-30B-A3B,0.08,0.29,,f8d187785d82
@@ -379,7 +371,6 @@ date,price_key,usd_in,usd_out,deprecation_date,commit
 2026-06-01,claude-opus-4-20250514,15.0,75.0,2026-05-14,5be0797d24a2
 2026-06-01,claude-sonnet-4-20250514,3.0,15.0,2026-05-14,5be0797d24a2
 2026-06-01,command-a-03-2025,2.5,10.0,,5be0797d24a2
-2026-06-01,dashscope/qwen-max,1.6,6.4,,5be0797d24a2
 2026-06-01,deepinfra/Qwen/QwQ-32B,0.15,0.4,,5be0797d24a2
 2026-06-01,deepinfra/Qwen/Qwen3-235B-A22B,0.18,0.54,,5be0797d24a2
 2026-06-01,deepinfra/Qwen/Qwen3-30B-A3B,0.08,0.29,,5be0797d24a2
@@ -411,7 +402,6 @@ date,price_key,usd_in,usd_out,deprecation_date,commit
 2026-07-01,claude-opus-4-20250514,15.0,75.0,2026-05-14,776b27268993
 2026-07-01,claude-sonnet-4-20250514,3.0,15.0,2026-05-14,776b27268993
 2026-07-01,command-a-03-2025,2.5,10.0,,776b27268993
-2026-07-01,dashscope/qwen-max,1.6,6.4,,776b27268993
 2026-07-01,deepinfra/Qwen/QwQ-32B,0.15,0.4,,776b27268993
 2026-07-01,deepinfra/Qwen/Qwen3-235B-A22B,0.18,0.54,,776b27268993
 2026-07-01,deepinfra/Qwen/Qwen3-30B-A3B,0.08,0.29,,776b27268993
@@ -443,7 +433,6 @@ date,price_key,usd_in,usd_out,deprecation_date,commit
 2026-08-01,claude-opus-4-20250514,15.0,75.0,2026-05-14,f8375780fe9e
 2026-08-01,claude-sonnet-4-20250514,3.0,15.0,2026-05-14,f8375780fe9e
 2026-08-01,command-a-03-2025,2.5,10.0,,f8375780fe9e
-2026-08-01,dashscope/qwen-max,1.6,6.4,,f8375780fe9e
 2026-08-01,deepinfra/Qwen/QwQ-32B,0.15,0.4,,f8375780fe9e
 2026-08-01,deepinfra/Qwen/Qwen3-235B-A22B,0.18,0.54,,f8375780fe9e
 2026-08-01,deepinfra/Qwen/Qwen3-30B-A3B,0.08,0.29,,f8375780fe9e
@@ -475,7 +464,6 @@ date,price_key,usd_in,usd_out,deprecation_date,commit
 2026-09-01,claude-opus-4-20250514,15.0,75.0,2026-06-15,99703a30f06d
 2026-09-01,claude-sonnet-4-20250514,3.0,15.0,2026-06-15,99703a30f06d
 2026-09-01,command-a-03-2025,2.5,10.0,,99703a30f06d
-2026-09-01,dashscope/qwen-max,1.6,6.4,,99703a30f06d
 2026-09-01,deepinfra/Qwen/QwQ-32B,0.15,0.4,,99703a30f06d
 2026-09-01,deepinfra/Qwen/Qwen3-235B-A22B,0.18,0.54,,99703a30f06d
 2026-09-01,deepinfra/Qwen/Qwen3-30B-A3B,0.12,0.5,,99703a30f06d
@@ -503,7 +491,6 @@ date,price_key,usd_in,usd_out,deprecation_date,commit
 2026-09-01,xai/grok-4-0709,1.25,2.5,2026-05-15,99703a30f06d
 2026-10-01,amazon.nova-pro-v1:0,0.8,3.2,,ed4caebb6527
 2026-10-01,command-a-03-2025,2.5,10.0,,ed4caebb6527
-2026-10-01,dashscope/qwen-max,1.6,6.4,,ed4caebb6527
 2026-10-01,deepinfra/Qwen/QwQ-32B,0.15,0.4,,ed4caebb6527
 2026-10-01,deepinfra/Qwen/Qwen3-235B-A22B,0.18,0.54,,ed4caebb6527
 2026-10-01,deepinfra/Qwen/Qwen3-30B-A3B,0.12,0.5,,ed4caebb6527
@@ -524,7 +511,6 @@ date,price_key,usd_in,usd_out,deprecation_date,commit
 2026-10-01,openrouter/mistralai/mistral-small-3.1-24b-instruct,0.351,0.555,,ed4caebb6527
 2026-11-01,amazon.nova-pro-v1:0,0.8,3.2,,901b7f762fa0
 2026-11-01,command-a-03-2025,2.5,10.0,,901b7f762fa0
-2026-11-01,dashscope/qwen-max,1.6,6.4,,901b7f762fa0
 2026-11-01,deepinfra/Qwen/QwQ-32B,0.15,0.4,,901b7f762fa0
 2026-11-01,deepinfra/Qwen/Qwen3-235B-A22B,0.18,0.54,,901b7f762fa0
 2026-11-01,deepinfra/Qwen/Qwen3-30B-A3B,0.12,0.5,,901b7f762fa0
@@ -544,7 +530,6 @@ date,price_key,usd_in,usd_out,deprecation_date,commit
 2026-11-01,o4-mini-2025-04-16,1.1,4.4,2026-10-23,901b7f762fa0
 2026-12-01,amazon.nova-pro-v1:0,0.8,3.2,,dce974f47c53
 2026-12-01,command-a-03-2025,2.5,10.0,,dce974f47c53
-2026-12-01,dashscope/qwen-max,1.6,6.4,,dce974f47c53
 2026-12-01,deepinfra/Qwen/QwQ-32B,0.15,0.4,,dce974f47c53
 2026-12-01,deepinfra/Qwen/Qwen3-235B-A22B,0.18,0.54,,dce974f47c53
 2026-12-01,deepinfra/Qwen/Qwen3-30B-A3B,0.12,0.5,,dce974f47c53
@@ -564,7 +549,6 @@ date,price_key,usd_in,usd_out,deprecation_date,commit
 2026-12-01,o4-mini-2025-04-16,1.1,4.4,2026-10-23,dce974f47c53
 2026-12-28,amazon.nova-pro-v1:0,0.8,3.2,,869e98734b23
 2026-12-28,command-a-03-2025,2.5,10.0,,869e98734b23
-2026-12-28,dashscope/qwen-max,1.6,6.4,2027-03-01,869e98734b23
 2026-12-28,deepinfra/Qwen/QwQ-32B,0.15,0.4,,869e98734b23
 2026-12-28,deepinfra/Qwen/Qwen3-235B-A22B,0.18,0.54,,869e98734b23
 2026-12-28,deepinfra/Qwen/Qwen3-30B-A3B,0.12,0.5,,869e98734b23

@@ -4,7 +4,7 @@ from scipy.special import expit
 
 from . import quality as q
 
-IN_CENTS = 1000 / 1e6  # tokens * USD per 1M tokens -> USD per 1,000 prompts
+PER_1K = 1000 / 1e6  # tokens * USD per 1M tokens -> USD per 1,000 prompts
 
 
 class Market:
@@ -25,7 +25,7 @@ class Market:
 
     def cost(self, usd_in, usd_out):
         """Expected cost of every candidate on every prompt."""
-        return (self.tokens_in[:, None] * usd_in + self.out[:, self.seg].T * usd_out) * IN_CENTS
+        return (self.tokens_in[:, None] * usd_in + self.out[:, self.seg].T * usd_out) * PER_1K
 
 
 def points(z, t, ref):
@@ -41,29 +41,36 @@ def route(gain, cost, lam, allowed):
 
 def lambda_for_loss(gain, cost, allowed, rows, limit):
     """Largest lambda (cheapest setting) whose expected quality loss on `rows` stays within `limit` points."""
-    lo, hi = 0.0, 1e4
-    for _ in range(40):
-        mid = (lo + hi) / 2 if hi < 1e4 else max(1.0, lo * 2)
-        if mid >= 1e4:
-            return lo
-        pick = route(gain[rows], cost[rows], mid, allowed)
-        ok = 50 - gain[rows][np.arange(len(rows)), pick].mean() <= limit
-        lo, hi = (mid, hi) if ok else (lo, mid)
+    g, c = gain[np.ix_(rows, allowed)], cost[np.ix_(rows, allowed)]
+    at, lo, hi = np.arange(len(rows)), 0.0, 1.0
+
+    def fits(lam):
+        return 50 - g[at, (g - lam * c).argmax(1)].mean() <= limit
+
+    while hi < 1e4 and fits(hi):
+        lo, hi = hi, hi * 2
+    for _ in range(25):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if fits(mid) else (lo, mid)
     return lo
 
 
 class Evaluator:
     """Scores a policy as if it were one more player in the arena.
 
-    The arena picks models at random, so the votes where a policy's choice happened to play are a random sample of
-    its games. Each game is weighted by one over how often that model plays. Every bootstrap draw resamples whole
+    Within a week the arena picks models at random, so the votes where a policy's choice happened to play are a random
+    sample of its games. Each game is weighted by one over how often that model played that week. Every bootstrap draw resamples whole
     groups and is shared by all policies, so differences between policies are paired.
     """
 
-    def __init__(self, a, b, y, strength, spend_a, spend_b, group, n_models, weight=None, draws=1000, seed=0):
+    def __init__(self, a, b, y, strength, spend_a, spend_b, group, week, n_models, weight=None, draws=1000, seed=0):
         self.a, self.b, self.y, self.s = a, b, y, strength
         self.spend_a, self.spend_b = spend_a, spend_b
-        self.freq = (np.bincount(a, minlength=n_models) + np.bincount(b, minlength=n_models)) / len(a)
+        self.week = np.unique(week, return_inverse=True)[1]
+        games = np.zeros((self.week.max() + 1, n_models))
+        np.add.at(games, (self.week, a), 1)
+        np.add.at(games, (self.week, b), 1)
+        self.freq = games / np.bincount(self.week)[:, None]
         self.weight = np.ones(len(a)) if weight is None else weight
         _, g = np.unique(group, return_inverse=True)
         rng = np.random.default_rng(seed)
@@ -77,7 +84,7 @@ class Evaluator:
         r = np.flatnonzero(ha | hb)
         win = np.where(ha, self.y, 1 - self.y)[r]
         opp = self.s[np.where(ha, self.b, self.a)[r]]
-        w = (self.weight[r] / self.freq[pick[r]])[:, None] * self.boot[r]
+        w = (self.weight[r] / self.freq[self.week[r], pick[r]])[:, None] * self.boot[r]
         t = np.zeros(w.shape[1])
         for _ in range(12):  # Newton steps on a one-parameter logistic fit
             p = expit(t - opp[:, None])
