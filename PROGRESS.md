@@ -2,13 +2,14 @@
 
 Resume rule: read this file and `git log`, then continue from the first unchecked item.
 
-- [x] M0 project skeleton (repo access is still missing, so commits are local)
+- [x] M0 project skeleton
 - [x] M1 data loaders, exclusions log, monthly prices
 - [x] M2 quality and cost estimates, policies, embedding gate
 - [x] M3 confidence intervals, WildChat weighting, RouteLLM baseline
 - [x] M4 shelf-life replay
 - [x] M5 results page
-- [ ] M6 README, limitations, clean-clone check
+- [x] M6 README, limitations, clean-clone check
+- [ ] Push to GitHub (waits for the repository owner to link GitHub to this workspace)
 
 ## Decisions fixed before looking at results
 
