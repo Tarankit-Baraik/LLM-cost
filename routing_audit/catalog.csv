@@ -1,0 +1,40 @@
+model,price_key,hidden,hidden_source
+claude-opus-4-20250514,claude-opus-4-20250514,1,not a reasoning mode
+claude-opus-4-20250514-thinking-16k,claude-opus-4-20250514,3,assumed
+claude-sonnet-4-20250514,claude-sonnet-4-20250514,1,not a reasoning mode
+claude-sonnet-4-20250514-thinking-32k,claude-sonnet-4-20250514,3,assumed
+claude-3-7-sonnet-20250219,claude-3-7-sonnet-20250219,1,not a reasoning mode
+claude-3-7-sonnet-20250219-thinking-32k,claude-3-7-sonnet-20250219,3,assumed
+claude-3-5-sonnet-20241022,claude-3-5-sonnet-20241022,1,not a reasoning mode
+claude-3-5-haiku-20241022,claude-3-5-haiku-20241022,1,not a reasoning mode
+gemini-2.5-pro,gemini/gemini-2.5-pro,2.65,measured
+gemini-2.5-flash,gemini/gemini-2.5-flash,1.07,measured
+gemini-2.5-flash-lite-preview-06-17-thinking,gemini/gemini-2.5-flash-lite-preview-06-17,3,assumed
+gemini-2.0-flash-001,gemini/gemini-2.0-flash-001,1,not a reasoning mode
+o3-2025-04-16,o3-2025-04-16,3,assumed
+o3-mini,o3-mini,3,assumed
+o4-mini-2025-04-16,o4-mini-2025-04-16,3,assumed
+chatgpt-4o-latest-20250326,chatgpt-4o-latest,1,not a reasoning mode
+gpt-4.1-2025-04-14,gpt-4.1-2025-04-14,1,not a reasoning mode
+gpt-4.1-mini-2025-04-14,gpt-4.1-mini-2025-04-14,1,not a reasoning mode
+grok-4-0709,xai/grok-4-0709,3,assumed
+grok-3-mini-beta,xai/grok-3-mini-beta,3,assumed
+grok-3-mini-high,xai/grok-3-mini-beta,3,assumed
+mistral-medium-2505,mistral/mistral-medium-2505,1,not a reasoning mode
+magistral-medium-2506,mistral/magistral-medium-2506,3,assumed
+mistral-small-2506,deepinfra/mistralai/Mistral-Small-3.2-24B-Instruct-2506,1,not a reasoning mode
+mistral-small-3.1-24b-instruct-2503,openrouter/mistralai/mistral-small-3.1-24b-instruct,1,not a reasoning mode
+command-a-03-2025,command-a-03-2025,1,not a reasoning mode
+amazon.nova-pro-v1:0,amazon.nova-pro-v1:0,1,not a reasoning mode
+deepseek-r1-0528,deepinfra/deepseek-ai/DeepSeek-R1-0528,3.58,measured
+deepseek-v3-0324,deepinfra/deepseek-ai/DeepSeek-V3-0324,1,not a reasoning mode
+qwen3-235b-a22b,deepinfra/Qwen/Qwen3-235B-A22B,3,assumed
+qwen3-235b-a22b-no-thinking,deepinfra/Qwen/Qwen3-235B-A22B,1,not a reasoning mode
+qwen3-30b-a3b,deepinfra/Qwen/Qwen3-30B-A3B,3,assumed
+qwen-max-2025-01-25,dashscope/qwen-max,1,not a reasoning mode
+qwq-32b,deepinfra/Qwen/QwQ-32B,3,assumed
+gemma-3-27b-it,deepinfra/google/gemma-3-27b-it,1,not a reasoning mode
+llama-3.3-70b-instruct,deepinfra/meta-llama/Llama-3.3-70B-Instruct,1,not a reasoning mode
+llama-4-maverick-17b-128e-instruct,deepinfra/meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8,1,not a reasoning mode
+llama-4-scout-17b-16e-instruct,deepinfra/meta-llama/Llama-4-Scout-17B-16E-Instruct,1,not a reasoning mode
+kimi-k2-0711-preview,moonshot/kimi-k2-0711-preview,1,not a reasoning mode
