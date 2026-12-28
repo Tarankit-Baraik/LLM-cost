@@ -1,6 +1,7 @@
 """Shelf life: freeze a policy, replay real prices and retirements month by month, compare with a re-tuned one."""
 import json
 from concurrent.futures import ProcessPoolExecutor
+from itertools import product
 
 import numpy as np
 import pandas as pd
@@ -10,6 +11,7 @@ from . import policies as pol
 from . import quality as q
 
 SAMPLE, DRAWS = 6000, 40
+LIMITS = [2, 5, 8]  # tolerated quality loss in points when the policy was set
 
 
 def timeline(s):
@@ -48,26 +50,24 @@ def one_draw(draw):
     at, out = np.arange(SAMPLE), []
     # "one model" sees only averages, so it picks the same model for every prompt.
     views = {"one model": (gain.mean(0)[None], [c.mean(0)[None] for c in costs]), "segment table": (gain, costs)}
-    for name, (g, c) in views.items():
-        cell = np.arange(len(g))
-        for start in range(len(dates) - 1):
-            ok = allowed & alive[start]
-            lam = pol.lambda_for_loss(g, c[start], ok, cell, audit.MAIN_LIMIT)
-            plan = np.where(ok, g - lam * c[start], -np.inf)
-            first = plan.argmax(1)
-            for i in range(start, len(dates)):
-                frozen, tuned = frozen_choice(plan, alive[i]), pol.route(g, c[i], lam, allowed & alive[i])
-                f, t = np.broadcast_to(frozen, SAMPLE), np.broadcast_to(tuned, SAMPLE)
-                dq = gain[at, t].mean() - gain[at, f].mean()
-                usd_f, usd_t = costs[i][at, f].mean(), costs[i][at, t].mean()
-                regret = dq - lam * (usd_t - usd_f)
-                out.append((draw, name, dates[start], i - start, gain[at, f].mean(), gain[at, t].mean(), usd_f, usd_t,
-                            regret, 100 * regret / lam / usd_f if lam else 0.0, 100 * (~alive[i][first]).mean(),
-                            s.models[pd.Series(f).mode()[0]], s.models[pd.Series(t).mode()[0]]))
+    for (name, (g, c)), limit, start in product(views.items(), LIMITS, range(len(dates) - 1)):
+        ok = allowed & alive[start]
+        lam = pol.lambda_for_loss(g, c[start], ok, np.arange(len(g)), limit)
+        plan = np.where(ok, g - lam * c[start], -np.inf)
+        first = plan.argmax(1)
+        for i in range(start, len(dates)):
+            frozen, tuned = frozen_choice(plan, alive[i]), pol.route(g, c[i], lam, allowed & alive[i])
+            f, t = np.broadcast_to(frozen, SAMPLE), np.broadcast_to(tuned, SAMPLE)
+            q_f, q_t = gain[at, f].mean(), gain[at, t].mean()
+            usd_f, usd_t = costs[i][at, f].mean(), costs[i][at, t].mean()
+            regret = q_t - q_f - lam * (usd_t - usd_f)
+            out.append((draw, name, limit, dates[start], i - start, q_f, q_t, usd_f, usd_t, regret,
+                        100 * regret / lam / usd_f if lam else 0.0, 100 * (~alive[i][first]).mean(),
+                        s.models[pd.Series(f).mode()[0]], s.models[pd.Series(t).mode()[0]]))
     return out
 
 
-COLUMNS = ["draw", "policy", "start", "age", "q_frozen", "q_tuned", "usd_frozen", "usd_tuned", "regret_points",
+COLUMNS = ["draw", "policy", "limit", "start", "age", "q_frozen", "q_tuned", "usd_frozen", "usd_tuned", "regret_points",
            "regret_pct_of_spend", "displaced_pct", "main_frozen", "main_tuned"]
 _state = None
 
@@ -93,12 +93,16 @@ def main(hidden="main"):
     s, allowed, _ = _state
     dates, _, _, alive, retired = timeline(s)
     gone = [(s.models[i], str(retired[i].date())) for i in np.flatnonzero(allowed & ~alive[-1])]
+    keys = s.cat.price_key[allowed]
+    p = data.prices()
+    p = p[(p.date >= dates[0]) & p.price_key.isin(keys)].groupby("price_key")[["usd_in", "usd_out"]].nunique()
+    repriced = sorted(keys.index[keys.isin(p.index[(p > 1).any(axis=1)])])
     real = df[df.draw == 0]
     first = real[real.start == dates[0]]
     audit.save("shelf_life.json", {
-        "dates": dates, "candidates": int(allowed.sum()), "retired": sorted(gone, key=lambda x: x[1]),
+        "dates": dates, "candidates": int(allowed.sum()), "repriced": repriced, "retired": sorted(gone, key=lambda x: x[1]),
         "still_sold": [int((allowed & a).sum()) for a in alive],
-        "by_age": {c: interval(df, c, ["policy", "age"]) for c in ("regret_points", "regret_pct_of_spend", "displaced_pct")},
+        "by_age": {c: interval(df, c, ["policy", "limit", "age"]) for c in ("regret_points", "regret_pct_of_spend", "displaced_pct")},
         "from_first_start": first.drop(columns=["draw", "start"]).to_dict("records")})
 
 

@@ -4,7 +4,7 @@ import pandas as pd
 import pytest
 from scipy.special import expit
 
-from routing_audit import data, policies, quality, replay, segments
+from routing_audit import data, policies, quality, replay, report, segments
 
 
 def arena(n=60_000, seed=0):
@@ -103,3 +103,9 @@ def test_segment_model_reads_only_the_prompt():
     text = ["write python code"] * 50 + ["tell me a story"] * 50
     m = segments._fit(segments.VEC.transform(text), np.array(["code"] * 50 + ["creative"] * 50))
     assert m.predict(segments.VEC.transform(["python code please"]))[0] == "code"
+
+
+def test_report_counts_only_settings_whose_whole_interval_qualifies():
+    row = lambda upper, low: {"policy": "segment", "limit": 1, "loss": [1, 0, upper], "saved_pct": [5], "vs_random_mix": [1, low, 2]}
+    rows = [row(1.9, 0.1), row(2.1, -0.1), {**row(1, 1), "policy": "one model"}]
+    assert report.within_limit(rows) == rows[:1] and report.beats_mix(rows) == rows[:1]

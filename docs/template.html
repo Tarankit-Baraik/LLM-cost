@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LLM routing audit</title>
+<meta name="claude:search" content="Results page of an audit that tests whether LLM routing saves money. Charts compare single models, routers and random mixing on real human votes, with a switch between two traffic mixes, plus a timeline of model retirements. A static report with tooltips and tables.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--soft:light-dark(#56606b,#a5afb9);--line:light-dark(#dde2e7,#2a323a);--slab:#ffd84a;--on:#101418;--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--dot:light-dark(#8b959f,#75808b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:32px 16px 64px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 12px;max-width:20ch;letter-spacing:-.02em}
+h2{font-size:26px;line-height:1.15;margin:64px 0 8px;max-width:32ch}
+p{max-width:68ch;margin:8px 0}.soft{color:var(--soft)}small,.soft small{font-size:14px}
+.slab{background:var(--slab);color:var(--on);margin:28px calc(50% - 50vw) 32px;padding:28px calc(50vw - 50%)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px}
+.figs b{display:block;font-size:40px;line-height:1.1;letter-spacing:-.02em}
+svg{display:block;width:100%;overflow:visible}text{fill:var(--soft);font:13px Manrope,system-ui,sans-serif}text.k{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin:12px 0;font-size:14px}.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}.legend .ln{height:0;border-top:2px dashed var(--dot);border-radius:0;width:20px;vertical-align:4px}
+fieldset{border:0;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}legend{float:left;margin-right:8px;font-size:14px;color:var(--soft)}
+label{border:1px solid var(--line);border-radius:8px;padding:9px 14px;min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer}label:has(:checked){border-color:var(--ink);font-weight:600}label:focus-within{outline:2px solid var(--s1);outline-offset:2px}input{accent-color:var(--ink)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th{text-align:start;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 14px 8px 0;vertical-align:bottom}td{border-bottom:1px solid var(--line);padding:8px 14px 8px 0;white-space:nowrap}
+#tip{position:fixed;z-index:5;background:var(--ink);color:var(--bg);padding:8px 11px;border-radius:6px;font-size:14px;line-height:1.4;pointer-events:none;max-width:270px;white-space:pre-line}#tip[hidden]{display:none}
+[data-t]{cursor:default}[data-t]:focus{outline:2px solid var(--s1)}
+details{margin:12px 0}summary{cursor:pointer;padding:10px 0;font-weight:600}
+ul{padding-left:20px;max-width:70ch}li{margin:6px 0}a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<h1>Pick a better default model before you buy a router</h1>
+<p id="intro"></p>
+<div class="slab"><div class="figs" id="figs"></div></div>
+
+<h2 style="margin-top:0">Does a router beat mixing models at random?</h2>
+<p>Each grey dot is one model used for every prompt. The dashed line is a coin flip between the best-value models. A router earns its keep only if it sits clearly above that line.</p>
+<p id="wins"></p>
+<fieldset id="mix"><legend style="line-height:44px">Traffic mix</legend>
+<label><input type="radio" name="m" id="m-arena" value="arena" checked>Arena voters</label>
+<label><input type="radio" name="m" id="m-wild" value="wildchat">WildChat, 3.2M real chats</label></fieldset>
+<fieldset id="hid" style="margin-top:8px"><legend style="line-height:44px">Hidden tokens</legend>
+<label><input type="radio" name="h" id="h-main" value="main" checked>Best estimate</label>
+<label><input type="radio" name="h" id="h-visible" value="visible">None</label>
+<label><input type="radio" name="h" id="h-high" value="high">5 times visible</label></fieldset>
+<div class="legend" id="lg"></div>
+<svg id="front" role="img" aria-label="Cost against quality for single models and routers. The table below holds the same numbers."></svg>
+
+<h2>How far each router beats a random mix of the same cost</h2>
+<p>Points of win rate, with 95% intervals. An interval that crosses zero means the data cannot tell the router from a coin flip. With this many settings, one or two can clear zero by chance.</p>
+<div class="legend" id="lg2"></div>
+<svg id="gain" role="img" aria-label="Router gain over a random mix, with intervals"></svg>
+<details><summary>All settings as a table</summary><div class="scroll"><table id="tbl"></table></div></details>
+
+<h2>What ends a policy is a retired model, not a changed price</h2>
+<p id="life"></p>
+<svg id="shelf" role="img" aria-label="Number of the audited models still sold, by month"></svg>
+<details><summary>Retirement dates used</summary><div class="scroll"><table id="ret"></table></div></details>
+
+<h2>What was tested, and what failed</h2>
+<div class="scroll"><table id="tests"></table></div>
+
+<h2>Read this before using the numbers</h2>
+<ul>
+<li><b>These are 2025 models.</b> Votes run from April to July 2025, priced on 1 September 2025. No claim is made about newer models.</li>
+<li><b>Voters are not enterprise users.</b> No open dataset holds enterprise traffic. WildChat is the closest large public stand-in.</li>
+<li><b>Votes measure preference.</b> People also reward style and length. A vote is not a correctness check.</li>
+<li><b>Hidden reasoning tokens are partly assumed.</b> The ratio was measured for three models and set to 3 for other reasoning models. Use the switch above to see 1 and 5. The learned router failed its test each time, but the comparison with a random mix changes.</li>
+<li><b>The shelf-life test uses a fixed set of models.</b> It cannot see gains from models released later, so it understates how fast a policy ages.</li>
+</ul>
+<p class="soft"><small id="foot"></small></p>
+<p class="soft"><small id="stamp"></small></p>
+</main>
+<div id="tip" hidden></div>
+<script>{
+const D=/*DATA*/null;
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const F={embedding:['Learned router','--s1'],segment:['Prompt-type table','--s2'],'cost-only':['Cost-only rule','--s3']};
+const pts=l=>50-l,sg=(x,d=1)=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(d),rng=(c,d=1)=>`${sg(c[1],d)} to ${sg(c[2],d)}`;
+const usd=x=>x>=10?'$'+Math.round(x):'$'+x.toFixed(x<1?2:1);
+let mix='arena',S=D.scenarios.main;
+for(const k of['intro','wins','life','foot','stamp'])$(k).textContent=D[k];
+$('figs').innerHTML=D.figures.map(f=>`<div><b>${esc(f[0])}</b>${esc(f[1])}</div>`).join('');
+const key=(k)=>`<span><i style="background:var(${F[k][1]})"></i>${F[k][0]}</span>`;
+$('lg').innerHTML=Object.keys(F).map(key).join('')+'<span><i style="background:var(--dot)"></i>One model for everything</span><span><i class="ln"></i>Random mix</span>';
+$('lg2').innerHTML=Object.keys(F).map(key).join('');
+function front(){
+ const W=$('front').clientWidth,H=Math.min(480,Math.max(340,W*.45)),L=44,R=16,T=14,B=46,m=S[mix+'_models'],P=S[mix];
+ const lo=Math.log(.2),hi=Math.log(1.2*Math.max(...Object.values(m).map(r=>r.usd_per_1k[0]))),x=c=>L+(Math.log(c)-lo)/(hi-lo)*(W-L-R),y=q=>T+(54-q)/(54-18)*(H-T-B);
+ let h='';
+ for(const q of[20,30,40,50])h+=`<line x1="${L}" x2="${W-R}" y1="${y(q)}" y2="${y(q)}" stroke="var(--line)"/><text x="${L-8}" y="${y(q)+4}" text-anchor="end">${q}%</text>`;
+ for(const c of[.3,1,3,10,30,100,300])if(Math.log(c)<hi)h+=`<text x="${x(c)}" y="${H-24}" text-anchor="middle">$${c}</text>`;
+ h+=`<text x="${W-R}" y="${H-4}" text-anchor="end">Cost per 1,000 prompts (log scale)</text><text class="k" x="${L}" y="${T-2}">Win rate against the best model</text>`;
+ // curved on a log axis, so sample each random mix
+ const hull=S.hull.map(n=>[m[n].usd_per_1k[0],pts(m[n].loss[0])]).sort((a,b)=>a[0]-b[0]),path=[];
+ for(let i=1;i<hull.length;i++)for(let j=0;j<=20;j++){const f=j/20;path.push([hull[i-1][0]*(1-f)+hull[i][0]*f,hull[i-1][1]*(1-f)+hull[i][1]*f])}
+ h+=`<polyline fill="none" stroke="var(--dot)" stroke-width="2" stroke-dasharray="6 5" points="${path.map(p=>x(p[0])+','+y(p[1])).join(' ')}"/>`;
+ for(const[n,r]of Object.entries(m)){const q=pts(r.loss[0]);h+=`<circle tabindex="0" cx="${x(r.usd_per_1k[0])}" cy="${y(q)}" r="5" fill="var(--dot)" stroke="var(--bg)" stroke-width="2" data-t="${esc(n)}\nWin rate ${q.toFixed(1)}% (95%: ${pts(r.loss[2]).toFixed(1)} to ${pts(r.loss[1]).toFixed(1)})\n${usd(r.usd_per_1k[0])} per 1,000 prompts"/>`}
+ for(const k of['cost-only','segment','embedding']){const s=P.filter(r=>r.policy===k&&r.limit>0);
+  h+=`<polyline fill="none" stroke="var(${F[k][1]})" stroke-width="2" points="${s.map(r=>x(r.usd_per_1k[0])+','+y(pts(r.loss[0]))).join(' ')}"/>`+s.map(r=>`<circle tabindex="0" cx="${x(r.usd_per_1k[0])}" cy="${y(pts(r.loss[0]))}" r="5" fill="var(${F[k][1]})" stroke="var(--bg)" stroke-width="2" data-t="${F[k][0]}, limit ${r.limit} points\nWin rate ${pts(r.loss[0]).toFixed(1)}%\n${usd(r.usd_per_1k[0])} per 1,000 prompts, ${r.saved_pct[0].toFixed(0)}% saved"/>`).join('')}
+ for(const[n,t,dx,dy,a,phone]of D.labels){const r=m[n];if(r&&(phone||W>560))h+=`<text class="k" x="${x(r.usd_per_1k[0])+dx}" y="${y(pts(r.loss[0]))+dy}" text-anchor="${a}">${esc(t)}</text>`}
+ $('front').setAttribute('height',H);$('front').innerHTML=h}
+function gain(){
+ const W=$('gain').clientWidth,ls=[...new Set(S[mix].filter(r=>r.policy==='segment'&&r.limit>0).map(r=>r.limit))],ks=Object.keys(F),row=54,T=26,L=W<560?92:170,R=16,H=T+ls.length*row+30,all=S[mix].filter(r=>F[r.policy]&&r.limit>0).flatMap(r=>r.vs_random_mix),M=2*Math.ceil(Math.max(...all.map(Math.abs))/2),x=v=>L+(v+M)/(2*M)*(W-L-R);let h='';
+ for(let v=-M;v<=M;v+=2)h+=`<line x1="${x(v)}" x2="${x(v)}" y1="${T}" y2="${H-26}" stroke="var(${v?'--line':'--ink'})"/><text x="${x(v)}" y="${H-8}" text-anchor="middle">${sg(v,0)}</text>`;
+ h+=`<text x="${x(0)-8}" y="14" text-anchor="end">Random mix better</text><text x="${x(0)+8}" y="14">Router better</text>`;
+ ls.forEach((l,i)=>{const y0=T+i*row;h+=`<text class="k" x="0" y="${y0+row/2+4}">${W<560?l+' pt limit':'Up to '+l+' points lost'}</text>`;
+  ks.forEach((k,j)=>{const r=S[mix].find(r=>r.policy===k&&r.limit===l);if(!r)return;const c=r.vs_random_mix,y=y0+13+j*14;
+   h+=`<g tabindex="0" data-t="${F[k][0]}, limit ${l} points\n${sg(c[0],2)} points (95%: ${rng(c,2)})"><rect x="${L}" y="${y-7}" width="${W-L-R}" height="14" fill="transparent"/><line x1="${x(c[1])}" x2="${x(c[2])}" y1="${y}" y2="${y}" stroke="var(${F[k][1]})" stroke-width="2"/><circle cx="${x(c[0])}" cy="${y}" r="5" fill="var(${F[k][1]})" stroke="var(--bg)" stroke-width="2"/></g>`})});
+ $('gain').setAttribute('height',H);$('gain').innerHTML=h}
+function table(){$('tbl').innerHTML='<thead><tr><th class="name">Policy<th>Limit<th>Win rate lost<th>95% interval<th>Saved<th>Per 1,000 prompts<th>Against random mix</tr></thead>'+S[mix].filter(r=>r.limit!==0&&!(r.policy==='one model'&&r.saved_pct[0]===0)).map(r=>`<tr><td class="name">${esc((F[r.policy]||[r.policy==='length'?'Prompt-length table':r.policy==='one model'?'One cheaper model':r.policy[0].toUpperCase()+r.policy.slice(1)])[0])}<td>${r.limit??''}<td>${r.loss[0].toFixed(1)}<td>${rng(r.loss)}<td>${r.saved_pct[0].toFixed(0).replace('-','−')}%<td>${usd(r.usd_per_1k[0])}<td>${sg(r.vs_random_mix[0])} (${rng(r.vs_random_mix)})`).join('')}
+function shelf(){
+ const W=$('shelf').clientWidth,s=D.shelf,N=D.candidates,H=260,L=32,R=8,T=34,B=34,n=s.length,bw=(W-L-R)/n,y=v=>T+(N-v)/N*(H-T-B);let h=`<text class="k" x="${L}" y="12">Audited models still sold, of ${N}</text>`;
+ for(const v of[0,10,20,30])h+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+ s.forEach((r,i)=>{const X=L+i*bw+1,gone=D.retired.filter(g=>g[1]<=r.month&&(i&&g[1]>s[i-1].month)).map(g=>g[0]);
+  h+=`<g tabindex="0" data-t="${r.month}: ${r.sold} still sold${gone.length?'\nRetired since the last bar:\n'+gone.map(esc).join('\n'):''}"><rect x="${X}" y="${T}" width="${bw-2}" height="${H-T-B}" fill="transparent"/><path d="M${X} ${y(0)}V${y(r.sold)+4}q0-4 4-4H${X+bw-6}q4 0 4 4V${y(0)}z" fill="var(--s1)"/></g>`;
+  if(!i||i===n-1)h+=`<text class="k" x="${X+bw/2-1}" y="${y(r.sold)-6}" text-anchor="middle">${r.sold}</text>`;
+  if(i%(W<560?5:3)===0)h+=`<text x="${X}" y="${H-12}">${r.month.slice(0,7)}</text>`});
+ $('shelf').setAttribute('height',H);$('shelf').innerHTML=h}
+$('ret').innerHTML='<thead><tr><th class="name">Model<th>Retired</tr></thead>'+D.retired.map(r=>`<tr><td class="name">${esc(r[0])}<td>${r[1]}`).join('');
+$('tests').innerHTML='<thead><tr><th class="name">Question<th>Result<th>95% interval<th>Verdict</tr></thead>'+D.tests.map(r=>`<tr>${r.map((c,i)=>`<td${i?'':' class="name" style="white-space:normal;min-width:190px"'}>${esc(c)}`).join('')}`).join('');
+const draw=()=>{front();gain();table();shelf()};
+$('mix').addEventListener('change',e=>{mix=e.target.value;draw()});
+$('hid').addEventListener('change',e=>{S=D.scenarios[e.target.value];draw()});
+const tip=$('tip'),show=(e,g)=>{tip.textContent=g.dataset.t;tip.hidden=false;const b=g.getBoundingClientRect(),X=e.clientX??b.left+b.width/2,Y=e.clientY??b.top,w=tip.offsetWidth;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,X+12))+'px';tip.style.top=Math.max(8,Y-tip.offsetHeight-12)+'px'};
+for(const ev of['pointermove','focusin'])document.addEventListener(ev,e=>{const g=e.target.closest?.('[data-t]');g?show(e,g):tip.hidden=true});
+addEventListener('scroll',()=>tip.hidden=true,{passive:true});
+let w0=0;const ro=new ResizeObserver(()=>{const w=$('front').clientWidth;if(w!==w0){w0=w;draw()}});ro.observe($('front'));
+}</script>
+</body>
+</html>

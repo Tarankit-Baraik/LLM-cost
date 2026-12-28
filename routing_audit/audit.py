@@ -182,9 +182,13 @@ def cross_fitted(s, ridges, allowed):
     key = (s.v.seg + "/" + s.v.lang).iloc[rows]
     share = segments.wildchat_mix(s.v)
     weight = key.map(share / key.value_counts(normalize=True)).to_numpy()
-    out = {"votes": len(rows), "from": str(s.v.ts.iloc[rows].min().date())}
+    out = {"votes": len(rows), "from": str(s.v.ts.iloc[rows].min().date()),
+           "hull": list(dict.fromkeys(s.models[np.bincount(p).argmax()] for k, p in picks.items() if k[0] == "hull"))}
     for name, w in (("arena", None), ("wildchat", weight)):
-        out[name] = summarise(s, evaluator(s, rows, w), picks)
+        ev = evaluator(s, rows, w)
+        out[name] = summarise(s, ev, picks)
+        ref = ev.score(picks["best single model"])
+        out[f"{name}_models"] = {s.models[m]: pol.compare(ev.score(np.full(len(rows), m)), ref) for m in np.flatnonzero(allowed)}
     return out
 
 

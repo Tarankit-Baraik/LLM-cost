@@ -5,9 +5,9 @@ Resume rule: read this file and `git log`, then continue from the first unchecke
 - [x] M0 project skeleton (repo access is still missing, so commits are local)
 - [x] M1 data loaders, exclusions log, monthly prices
 - [x] M2 quality and cost estimates, policies, embedding gate
-- [ ] M3 confidence intervals, WildChat weighting, RouteLLM baseline
-- [ ] M4 shelf-life replay
-- [ ] M5 results page
+- [x] M3 confidence intervals, WildChat weighting, RouteLLM baseline
+- [x] M4 shelf-life replay
+- [x] M5 results page
 - [ ] M6 README, limitations, clean-clone check
 
 ## Decisions fixed before looking at results
@@ -34,11 +34,16 @@ Written on 2026-12-28, before any policy was evaluated.
 - Votes are weighted by week, because models and prompt mix both changed over time. Within a week, assignment is
   close to random (chi-square per degree of freedom about 1.1).
 
+- The replay first ran only at the 2-point limit and showed no cost from stale prices. Limits of 5 and 8 points were
+  then added, because cheaper policies use more of the models whose prices changed. The conclusion held.
+- "Routers do not beat a random mix" was first read from the main scenario alone (1 of 24 settings). The other two
+  scenarios disagree (7 and 15 of 24), so the page and README report all three.
+
 ## M2 gate: failed
 
 Utility gain of the embedding router over the segment table on later votes: +0.13 points (95% interval -1.65 to
 +1.98). It predicts votes slightly better (log loss 0.6654 against 0.6677), but this does not become better routing.
-The embedding router stays in the results as a tested, rejected option.
+The gate also fails with no hidden tokens (-0.02 points) and at five times (+0.07). The embedding router stays in the results as a tested, rejected option.
 
 ## Corrections to PLAN.md
 

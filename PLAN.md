@@ -77,7 +77,7 @@ Quick probe on arena-human-preference-140k: 135,634 real human votes, April to J
 
 Savings against Opus 4 would look huge, and mostly reflect a poor default model rather than smart routing.
 
-**Prices and models change fast.** Between 2 June and 28 December 2026, 107 of 260 direct-provider chat models left the LiteLLM price file, 132 were added and 23 changed price. gpt-oss-120b input went from $0.15 to $0.33 on Groq.
+**Prices and models change fast.** Between 2 June and 28 December 2026, 107 of 260 direct-provider chat models left the LiteLLM price file, 132 were added and 23 changed price. (Correction: many of the 107 were bulk clean-ups of old rows, not retirements. See `PROGRESS.md`.) gpt-oss-120b input went from $0.15 to $0.33 on Groq.
 
 **Limits of this probe:** it used simple text features, not embeddings; arena voters are not enterprise users; the models are from 2025. Milestone 2 repeats the test with embeddings before anything depends on it.
 
