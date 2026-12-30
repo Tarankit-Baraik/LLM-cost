@@ -1,6 +1,6 @@
 # Report
 
-Written by `python -m src.pipeline` on 2026-12-30 19:37 UTC, code version `e840bb4`
+Written by `python -m src.pipeline` on 2026-12-30 20:13 UTC, code version `95f43ff`
 (`git rev-parse --short HEAD:src`). Do not edit: the next run replaces this file.
 Brackets hold 95% intervals from resampling whole groups of votes.
 

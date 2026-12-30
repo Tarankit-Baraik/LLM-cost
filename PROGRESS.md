@@ -19,7 +19,7 @@ Resume rule: read this file and `git log`, then continue from the first unchecke
 - [x] N3 error analysis, SHAP, routing re-test, 2026 ratings
 - [x] N4 dashboard
 - [x] N5 API and deployment files
-- [ ] N6 report, README, one-command run, full download from scratch
+- [x] N6 report, README, one-command run, full download from scratch
 - [ ] N7 commit authors rewritten
 
 ### Version 2 rules, fixed before any version 2 model was trained (2026-12-30)
@@ -63,6 +63,10 @@ Resume rule: read this file and `git log`, then continue from the first unchecke
 On 2026-12-30 the audit, replay, report and diagnostics steps ran in a fresh clone with a new environment and new downloads.
 All 12 files in `results/` came out identical, and so did every diagnostic except the corrected input above. This run also
 found a crash on first use, when three processes downloaded one file at the same time. It is fixed and has a test.
+
+The model steps (fit, analysis, router, current, export) then ran in the same clone with the final code. Every metric,
+prediction, SHAP value and interval came out identical; only timings differ. The exported model file differs by a few
+bytes and gave identical answers to 20 test requests. Tuning was not repeated: the clone used the saved tuning files.
 
 ### Known contamination of the test period
 

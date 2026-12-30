@@ -32,7 +32,7 @@
    "params": {
     "ridge": 1
    },
-   "fit_seconds": 0.1
+   "fit_seconds": 0.09
   },
   {
    "model": "bt_prompt_type",
@@ -60,7 +60,7 @@
    "params": {
     "ridge": 100
    },
-   "fit_seconds": 0.4
+   "fit_seconds": 0.42
   },
   {
    "model": "bt_embedding",
@@ -88,7 +88,7 @@
    "params": {
     "ridge": 1000
    },
-   "fit_seconds": 1.64
+   "fit_seconds": 2.14
   },
   {
    "model": "bt_daily",
@@ -143,10 +143,10 @@
     "alpha": 0.0037665768415992965,
     "trees": null
    },
-   "fit_seconds": 0.36,
+   "fit_seconds": 0.51,
    "size_mb": 0.0,
-   "latency_ms_p50": 5.534,
-   "latency_ms_p95": 5.683
+   "latency_ms_p50": 5.538,
+   "latency_ms_p95": 5.669
   },
   {
    "model": "lightgbm",
@@ -180,10 +180,10 @@
     "lambda_l2": 6.528717673163779,
     "trees": 235
    },
-   "fit_seconds": 6.72,
+   "fit_seconds": 7.66,
    "size_mb": 0.49,
-   "latency_ms_p50": 6.488,
-   "latency_ms_p95": 6.652
+   "latency_ms_p50": 6.481,
+   "latency_ms_p95": 6.655
   },
   {
    "model": "xgboost",
@@ -217,10 +217,10 @@
     "reg_lambda": 0.3305595208775406,
     "trees": 201
    },
-   "fit_seconds": 10.98,
+   "fit_seconds": 12.0,
    "size_mb": 0.69,
-   "latency_ms_p50": 11.388,
-   "latency_ms_p95": 11.69
+   "latency_ms_p50": 11.891,
+   "latency_ms_p95": 12.226
   },
   {
    "model": "catboost",
@@ -252,10 +252,10 @@
     "rsm": 0.491719906207892,
     "trees": 443
    },
-   "fit_seconds": 21.37,
+   "fit_seconds": 23.04,
    "size_mb": 0.86,
-   "latency_ms_p50": 9.41,
-   "latency_ms_p95": 9.643
+   "latency_ms_p50": 9.534,
+   "latency_ms_p95": 10.008
   },
   {
    "model": "mlp",
@@ -287,10 +287,10 @@
     "learning_rate": 0.0019280284410033446,
     "trees": 15
    },
-   "fit_seconds": 2.05,
+   "fit_seconds": 2.32,
    "size_mb": 0.05,
-   "latency_ms_p50": 5.75,
-   "latency_ms_p95": 5.898
+   "latency_ms_p50": 5.7,
+   "latency_ms_p95": 5.863
   },
   {
    "model": "blend",

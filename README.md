@@ -61,7 +61,8 @@ The dashboard and the API work straight after `uv sync`, because `artifacts/` ho
 Only the embedding model (118 MB) is downloaded, on the first live prediction.
 
 The pipeline downloads what is missing and keeps finished tuning files. `--retune` repeats the hyperparameter search,
-and `--from fit` starts at a later step.
+and `--from fit` starts at a later step. A full run without a new search took about 75 minutes: 39 for the audit and
+diagnostics on 2 CPU cores, and 36 for the models on 4.
 
 ## Dashboard
 
