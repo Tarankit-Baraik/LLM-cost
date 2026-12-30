@@ -15,10 +15,10 @@ Resume rule: read this file and `git log`, then continue from the first unchecke
 
 - [x] N0 MIT license, new layout, config.yaml
 - [x] N1 features and data diagnostics
-- [ ] N2 models, tuning, ablation
-- [ ] N3 error analysis, SHAP, routing re-test, 2026 ratings
-- [ ] N4 dashboard
-- [ ] N5 API and deployment files
+- [x] N2 models, tuning, ablation
+- [x] N3 error analysis, SHAP, routing re-test, 2026 ratings
+- [x] N4 dashboard
+- [x] N5 API and deployment files
 - [ ] N6 report, README, one-command run, full download from scratch
 - [ ] N7 commit authors rewritten
 
@@ -43,7 +43,7 @@ Resume rule: read this file and `git log`, then continue from the first unchecke
   chances did not add up to exactly 1. It now uses the size of the price gap. All preference tuning was repeated. The
   cost task does not use this input.
 
-### Results, first and only final run on the test period, 2026-12-30
+### Results of the final models on the test period, 2026-12-30
 
 - **Preference: passed.** Blend of five, log loss 0.6625 against 0.6655 for the best Bradley-Terry variant (the version 1
   embedding router): gain 0.0029 [0.0022, 0.0037]. It also beats the leaderboard refitted daily (0.6668).
@@ -54,7 +54,7 @@ Resume rule: read this file and `git log`, then continue from the first unchecke
   the rule had kept. It now uses version 1's average lengths. On test votes with the same detected prompt type it makes the
   same choice as the tested policy (346 of 346). The live prompt-type detector agrees with the audit's on 84% of test
   votes. With its labels the policy loses 1.54 points and saves 29.4%, against 1.57 and 27.3% with the audit's labels.
-- Both boosted cost models stopped at the 1,500-tree cap, so a longer search might do slightly better. The cap was not
+- All three boosted cost models stopped at the 1,500-tree cap, so a longer search might do slightly better. The cap was not
   raised after the fact.
 - Refitting the preference models in a second folder gave bit-identical predictions.
 

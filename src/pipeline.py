@@ -30,9 +30,10 @@ STEPS = {
 
 def run_info():
     v = pd.read_parquet(CACHE / "votes.parquet", columns=["ts"])
-    git = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True)
+    # The ID of the src/ folder, not of a commit: it depends on the code alone, so it survives a history rewrite.
+    git = subprocess.run(["git", "rev-parse", "--short", "HEAD:src"], cwd=ROOT, capture_output=True, text=True)
     (ARTIFACTS / "run_info.json").write_text(json.dumps({
-        "generated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "commit": git.stdout.strip() or "unknown", "seed": SEED,
+        "generated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "code": git.stdout.strip() or "unknown", "seed": SEED,
         "votes": len(v), "votes_from": str(v.ts.min().date()), "votes_to": str(v.ts.max().date())}, indent=1) + "\n")
 
 

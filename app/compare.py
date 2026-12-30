@@ -89,4 +89,4 @@ with right:
     if o["importance"]:
         show(px.bar(x=list(o["importance"].values()), y=list(o["importance"]), orientation="h", labels={"x": "Share of the variation in loss", "y": ""},
                     color_discrete_sequence=HUES, title="Which settings mattered").update_yaxes(autorange="reversed"))
-st.write(f"{len(tr)} trials in {o['seconds']:.0f} seconds. Best settings:", o["best_params"], "Pruned trials stopped after a weak first or second fold.")
+st.write(f"{len(tr)} trials in {o['seconds']:.0f} seconds. Best settings:", o["best_params"], "Pruned trials stopped after a weak first or second fold. Their loss covers fewer folds, so it cannot be compared with the others.")

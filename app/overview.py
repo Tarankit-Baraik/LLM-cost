@@ -23,5 +23,5 @@ st.write(f"- **Do they predict answer length better?** {'Yes' if cost['beats_bas
 g, low, high = router["gate"]["utility_gain_points"]
 st.write(f"- **Do they route better than version 1's prompt-type table?** {'Yes' if router['gate']['passed'] else 'Not proven'}. Net utility changes by {g:.2f} points "
          f"(95% interval {low:.2f} to {high:.2f}). Live recommendations use: {shelf['router']}.")
-st.caption(f"Written by the pipeline on {info['generated']} from code version {info['commit']}. Votes run from {info['votes_from']} to {info['votes_to']}. "
+st.caption(f"Written by the pipeline on {info['generated']} from code version {info['code']}. Votes run from {info['votes_from']} to {info['votes_to']}. "
            "These are stored results, not live data. Only the What-if page computes something new.")

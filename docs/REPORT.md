@@ -1,6 +1,7 @@
 # Report
 
-Written by `python -m src.pipeline` on 2026-12-30 19:27 UTC, code version `0d9a8e0`. Do not edit: the next run replaces this file.
+Written by `python -m src.pipeline` on 2026-12-30 19:37 UTC, code version `e840bb4`
+(`git rev-parse --short HEAD:src`). Do not edit: the next run replaces this file.
 Brackets hold 95% intervals from resampling whole groups of votes.
 
 ## Summary
@@ -128,5 +129,6 @@ Setting: 2 points of quality may be lost, best estimate of hidden tokens, prices
 - Votes come from arena visitors in spring and summer 2025. Every voted-on model is from 2025.
 - Recommendations for models on sale now rest on published ratings. They assume all models write equally long answers and have not been tested on votes.
 - Hidden reasoning tokens are measured for 3 models and assumed for the rest. Measure them on your own bills.
+- 3 of the cost models stopped at the cap of 1,500 trees. A longer search might do slightly better.
 - The probability interval covers uncertainty in the fitted model only.
 - Version 1's audit, with its own tables, is in `docs/index.html`.

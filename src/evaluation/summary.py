@@ -35,6 +35,8 @@ def main():
     shelf = read("shelf_life_2026.json")
     sl = pd.DataFrame(shelf["rows"])
     sl = sl[sl.limit == CFG["current_models"]["main_limit"]].groupby("age")[["loss_frozen", "loss_tuned"]].mean()
+    cap = CFG["models"]["max_trees"]
+    capped = sum((m["params"].get("trees") or 0) > 0.99 * cap for m in read("training.json")["cost"].values())
     leaky = next(a for a in abl["preference"] if "leaky" in a["step"])
     full = [a for a in abl["preference"] if a["kind"] == "add"][-1]
     large = drift[drift.level == "large"].groupby("comparison").size().to_dict()
@@ -47,7 +49,8 @@ def main():
 
     text = f"""# Report
 
-Written by `python -m src.pipeline` on {info['generated']}, code version `{info['commit']}`. Do not edit: the next run replaces this file.
+Written by `python -m src.pipeline` on {info['generated']}, code version `{info['code']}`
+(`git rev-parse --short HEAD:src`). Do not edit: the next run replaces this file.
 Brackets hold 95% intervals from resampling whole groups of votes.
 
 ## Summary
@@ -110,6 +113,7 @@ Setting: {router['main_limit']} points of quality may be lost, best estimate of 
 - Votes come from arena visitors in spring and summer 2025. Every voted-on model is from 2025.
 - Recommendations for models on sale now rest on published ratings. They assume all models write equally long answers and have not been tested on votes.
 - Hidden reasoning tokens are measured for {measured} models and assumed for the rest. Measure them on your own bills.
+- {capped} of the cost models stopped at the cap of {cap:,} trees. A longer search might do slightly better.
 - The probability interval covers uncertainty in the fitted model only.
 - Version 1's audit, with its own tables, is in `docs/index.html`.
 """

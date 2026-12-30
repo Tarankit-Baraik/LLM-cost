@@ -18,6 +18,8 @@ Results are for 2025 models.
 - **Routing saves a little, safely, on arena traffic only.** The best setting saves 16% and loses 0.7 points
   [-0.1, 1.5]. It is a rule that looks only at prompt cost. Reweighted to WildChat traffic, none of the 24 settings
   kept its loss within 2 points at 95% confidence (2 do with no hidden tokens, 1 at five times).
+- **Version 1's learned router failed its test.** Against a simple table of prompt types it gained 0.13 points
+  [-1.65, 1.98] on later votes, and it fails in all three hidden-token cases.
 - **RouteLLM's released router was not shown to beat a coin flip** between the same two models: 0.94 points
   [-0.41, 2.45] at an even split.
 - **Hidden reasoning tokens change the picture.** With the best estimate, 1 of 24 router settings clearly beats
@@ -25,12 +27,15 @@ Results are for 2025 models.
   ratio on your own bills before you decide.
 - **A router ages fast.** By published ratings, a router set up once falls from 2.9 to 11.1 points behind the best model
   on sale after 12 months. Re-tuned every month, it stays at 3.6.
+- **Retirement ends a policy, not price changes.** Between September 2025 and December 2026, 20 of 34 models retired
+  and 10 changed price. Keeping stale prices never cost more than 0.6% of spend, even at the top of the interval.
 
 **New prediction models, tested on 40,688 later votes**
 
 - **Preference: better, by a small margin.** A blend of five models reaches ROC-AUC 0.690, against 0.681 for the best
   baseline. Log loss falls by 0.0029 [0.0022, 0.0037]. The gain is largest, 0.0075 [0.0052, 0.0095], when one of the two
-  models was never seen in training, partly because its win rates update daily. Votes are noisy, so no model gets far above this level.
+  models was never seen in training, partly because its win rates update daily. Votes are noisy, which limits every
+  model.
 - **Answer length: much better.** LightGBM explains 51% of the variance in log tokens, against 17% for averages by model
   and prompt type. The meaning of the prompt matters most.
 - **Routing with both: not proven better.** Net utility changes by 0.46 points [-1.35, 2.17] against a simple table of
@@ -100,8 +105,9 @@ choose **Create app**, pick this repository, and set the main file to `streamlit
 under advanced settings.
 
 **API on Render:** in the [Render dashboard](https://dashboard.render.com), choose **New**, then **Blueprint**, and
-pick this repository. `render.yaml` does the rest. Under the limits of its free plan (512 MB, 0.1 CPU) the container was ready in
-28 s, answered in about 0.2 s and used at most 437 MB. Free services sleep when idle, so a first call takes longer.
+pick this repository. `render.yaml` does the rest. Under the limits of its free plan (512 MB, 0.1 CPU) the
+container was ready in 28 s and answered in about 0.2 s. It used at most 437 MB in a load test. Free services sleep
+when idle, so a first call takes longer.
 
 **API anywhere else:**
 
