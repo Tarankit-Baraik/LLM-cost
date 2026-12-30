@@ -1,0 +1,191 @@
+{
+ "task": "preference",
+ "family": "catboost",
+ "seconds": 643.3,
+ "best_loss": 0.6659566394623572,
+ "best_params": {
+  "learning_rate": 0.03233457863693968,
+  "depth": 8,
+  "l2_leaf_reg": 20.801099589882547,
+  "rsm": 0.491719906207892
+ },
+ "trees": 443,
+ "fold_losses": [
+  0.6662643320062344,
+  0.6675446478884774,
+  0.6640609384923594
+ ],
+ "importance": {
+  "learning_rate": 0.9254455710285917,
+  "l2_leaf_reg": 0.04101133377171544,
+  "depth": 0.025861146761444503,
+  "rsm": 0.0076819484382483335
+ },
+ "trials": [
+  {
+   "number": 0,
+   "loss": 0.6663646088377052,
+   "state": "complete",
+   "params": {
+    "learning_rate": 0.084975454817647,
+    "depth": 7,
+    "l2_leaf_reg": 16.051911333587626,
+    "rsm": 0.6359065463975175
+   }
+  },
+  {
+   "number": 1,
+   "loss": 0.6660157398028326,
+   "state": "complete",
+   "params": {
+    "learning_rate": 0.06701532792197447,
+    "depth": 6,
+    "l2_leaf_reg": 7.5019544436201215,
+    "rsm": 0.9134184006256638
+   }
+  },
+  {
+   "number": 2,
+   "loss": 0.6665663431804467,
+   "state": "complete",
+   "params": {
+    "learning_rate": 0.18667726370518706,
+    "depth": 5,
+    "l2_leaf_reg": 38.32216850492788,
+    "rsm": 0.6231159358023236
+   }
+  },
+  {
+   "number": 3,
+   "loss": 0.6665540221142803,
+   "state": "complete",
+   "params": {
+    "learning_rate": 0.08813291483405397,
+    "depth": 8,
+    "l2_leaf_reg": 1.386986124535732,
+    "rsm": 0.26970343976123257
+   }
+  },
+  {
+   "number": 4,
+   "loss": 0.6659726982849,
+   "state": "complete",
+   "params": {
+    "learning_rate": 0.031173055237667977,
+    "depth": 7,
+    "l2_leaf_reg": 36.00091192911609,
+    "rsm": 0.8960097185974554
+   }
+  },
+  {
+   "number": 5,
+   "loss": 0.6673589925506187,
+   "state": "pruned",
+   "params": {
+    "learning_rate": 0.19204962386965768,
+    "depth": 7,
+    "l2_leaf_reg": 8.37449686843681,
+    "rsm": 0.8244233410291644
+   }
+  },
+  {
+   "number": 6,
+   "loss": 0.6672989779151502,
+   "state": "pruned",
+   "params": {
+    "learning_rate": 0.03417193632464246,
+    "depth": 3,
+    "l2_leaf_reg": 8.616194340305876,
+    "rsm": 0.6707693828883103
+   }
+  },
+  {
+   "number": 7,
+   "loss": 0.6659944230063576,
+   "state": "complete",
+   "params": {
+    "learning_rate": 0.03297415469107621,
+    "depth": 4,
+    "l2_leaf_reg": 42.566123297778724,
+    "rsm": 0.46584174664135847
+   }
+  },
+  {
+   "number": 8,
+   "loss": 0.6672958928243004,
+   "state": "pruned",
+   "params": {
+    "learning_rate": 0.10041030229761388,
+    "depth": 4,
+    "l2_leaf_reg": 1.0789133842517766,
+    "rsm": 0.3354411340636617
+   }
+  },
+  {
+   "number": 9,
+   "loss": 0.6659566394623572,
+   "state": "complete",
+   "params": {
+    "learning_rate": 0.03233457863693968,
+    "depth": 8,
+    "l2_leaf_reg": 20.801099589882547,
+    "rsm": 0.491719906207892
+   }
+  },
+  {
+   "number": 10,
+   "loss": 0.6681344892167916,
+   "state": "pruned",
+   "params": {
+    "learning_rate": 0.15474959998004534,
+    "depth": 7,
+    "l2_leaf_reg": 77.6642446501857,
+    "rsm": 0.25136172559797526
+   }
+  },
+  {
+   "number": 11,
+   "loss": 0.666085309947646,
+   "state": "complete",
+   "params": {
+    "learning_rate": 0.03215642130417728,
+    "depth": 8,
+    "l2_leaf_reg": 14.10165804375518,
+    "rsm": 0.5289502399862799
+   }
+  },
+  {
+   "number": 12,
+   "loss": 0.6660203159106324,
+   "state": "complete",
+   "params": {
+    "learning_rate": 0.038798103091577565,
+    "depth": 8,
+    "l2_leaf_reg": 49.07341237764286,
+    "rsm": 0.8350376653288114
+   }
+  },
+  {
+   "number": 13,
+   "loss": 0.6660025241273154,
+   "state": "complete",
+   "params": {
+    "learning_rate": 0.04878750394505032,
+    "depth": 7,
+    "l2_leaf_reg": 53.17509787065517,
+    "rsm": 0.4879564606848606
+   }
+  },
+  {
+   "number": 14,
+   "loss": 0.6660442809376036,
+   "state": "complete",
+   "params": {
+    "learning_rate": 0.0328209083483094,
+    "depth": 6,
+    "l2_leaf_reg": 26.748158678810658,
+    "rsm": 0.7162648468967017
+   }
+  }
+ ]
+}

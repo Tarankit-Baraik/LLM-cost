@@ -1,0 +1,82 @@
+{
+ "task": "cost",
+ "family": "linear",
+ "seconds": 36.0,
+ "best_loss": 0.8651577155834748,
+ "best_params": {
+  "alpha": 1.2637825607294823e-06
+ },
+ "trees": 0,
+ "fold_losses": [
+  0.8387914439366407,
+  0.8858743566532216,
+  0.8708073461605621
+ ],
+ "importance": {},
+ "trials": [
+  {
+   "number": 0,
+   "loss": 0.8652698026797134,
+   "state": "complete",
+   "params": {
+    "alpha": 0.0005547119471592127
+   }
+  },
+  {
+   "number": 1,
+   "loss": 0.8655360244861643,
+   "state": "complete",
+   "params": {
+    "alpha": 0.0037665768415992965
+   }
+  },
+  {
+   "number": 2,
+   "loss": 0.8653396234783707,
+   "state": "complete",
+   "params": {
+    "alpha": 0.0010323260351976571
+   }
+  },
+  {
+   "number": 3,
+   "loss": 0.8652654975205701,
+   "state": "complete",
+   "params": {
+    "alpha": 0.0005301709347576831
+   }
+  },
+  {
+   "number": 4,
+   "loss": 0.8651742513057457,
+   "state": "complete",
+   "params": {
+    "alpha": 0.0001313028028065861
+   }
+  },
+  {
+   "number": 5,
+   "loss": 0.8392233545313709,
+   "state": "pruned",
+   "params": {
+    "alpha": 0.0016961746387291002
+   }
+  },
+  {
+   "number": 6,
+   "loss": 0.8651577155834748,
+   "state": "complete",
+   "params": {
+    "alpha": 1.2637825607294823e-06
+   }
+  },
+  {
+   "number": 7,
+   "loss": 0.865157717380702,
+   "state": "complete",
+   "params": {
+    "alpha": 1.4731075489407747e-06
+   }
+  }
+ ]
+}

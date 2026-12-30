@@ -1,0 +1,191 @@
+{
+ "task": "cost",
+ "family": "catboost",
+ "seconds": 1963.1,
+ "best_loss": 0.799041204588473,
+ "best_params": {
+  "learning_rate": 0.06193151064589476,
+  "depth": 8,
+  "l2_leaf_reg": 11.44835929057358,
+  "rsm": 0.40241711508922773
+ },
+ "trees": 1499,
+ "fold_losses": [
+  0.779953108693904,
+  0.8179676542490952,
+  0.7992028508224198
+ ],
+ "importance": {
+  "learning_rate": 0.7384066767797007,
+  "l2_leaf_reg": 0.15153742668929818,
+  "depth": 0.08262023850428354,
+  "rsm": 0.02743565802671751
+ },
+ "trials": [
+  {
+   "number": 0,
+   "loss": 0.8004642791303276,
+   "state": "complete",
+   "params": {
+    "learning_rate": 0.084975454817647,
+    "depth": 7,
+    "l2_leaf_reg": 16.051911333587626,
+    "rsm": 0.6359065463975175
+   }
+  },
+  {
+   "number": 1,
+   "loss": 0.8031970905772999,
+   "state": "complete",
+   "params": {
+    "learning_rate": 0.06701532792197447,
+    "depth": 6,
+    "l2_leaf_reg": 7.5019544436201215,
+    "rsm": 0.9134184006256638
+   }
+  },
+  {
+   "number": 2,
+   "loss": 0.8097853065932559,
+   "state": "complete",
+   "params": {
+    "learning_rate": 0.18667726370518706,
+    "depth": 5,
+    "l2_leaf_reg": 38.32216850492788,
+    "rsm": 0.6231159358023236
+   }
+  },
+  {
+   "number": 3,
+   "loss": 0.803521490924101,
+   "state": "complete",
+   "params": {
+    "learning_rate": 0.08813291483405397,
+    "depth": 8,
+    "l2_leaf_reg": 1.386986124535732,
+    "rsm": 0.26970343976123257
+   }
+  },
+  {
+   "number": 4,
+   "loss": 0.8087856130864627,
+   "state": "complete",
+   "params": {
+    "learning_rate": 0.031173055237667977,
+    "depth": 7,
+    "l2_leaf_reg": 36.00091192911609,
+    "rsm": 0.8960097185974554
+   }
+  },
+  {
+   "number": 5,
+   "loss": 0.7978586379884964,
+   "state": "pruned",
+   "params": {
+    "learning_rate": 0.19204962386965768,
+    "depth": 7,
+    "l2_leaf_reg": 8.37449686843681,
+    "rsm": 0.8244233410291644
+   }
+  },
+  {
+   "number": 6,
+   "loss": 0.7973580979328442,
+   "state": "pruned",
+   "params": {
+    "learning_rate": 0.1052067477068756,
+    "depth": 3,
+    "l2_leaf_reg": 1.6076701053478262,
+    "rsm": 0.5203976318331539
+   }
+  },
+  {
+   "number": 7,
+   "loss": 0.7999673496385306,
+   "state": "complete",
+   "params": {
+    "learning_rate": 0.048718896708670745,
+    "depth": 8,
+    "l2_leaf_reg": 16.571868286380695,
+    "rsm": 0.5593192939375601
+   }
+  },
+  {
+   "number": 8,
+   "loss": 0.8037509987020993,
+   "state": "complete",
+   "params": {
+    "learning_rate": 0.037734300758660966,
+    "depth": 8,
+    "l2_leaf_reg": 52.35987016383269,
+    "rsm": 0.27064512854978495
+   }
+  },
+  {
+   "number": 9,
+   "loss": 0.7907110905441757,
+   "state": "pruned",
+   "params": {
+    "learning_rate": 0.058729334263017116,
+    "depth": 5,
+    "l2_leaf_reg": 95.29102247917587,
+    "rsm": 0.39644175105732576
+   }
+  },
+  {
+   "number": 10,
+   "loss": 0.8098338672390122,
+   "state": "pruned",
+   "params": {
+    "learning_rate": 0.0351892959513673,
+    "depth": 3,
+    "l2_leaf_reg": 5.943620819958041,
+    "rsm": 0.9040110228252565
+   }
+  },
+  {
+   "number": 11,
+   "loss": 0.7993657092617843,
+   "state": "complete",
+   "params": {
+    "learning_rate": 0.06535429656186995,
+    "depth": 8,
+    "l2_leaf_reg": 7.916895207068922,
+    "rsm": 0.5935292283604588
+   }
+  },
+  {
+   "number": 12,
+   "loss": 0.8042771875691428,
+   "state": "complete",
+   "params": {
+    "learning_rate": 0.039693080545102045,
+    "depth": 7,
+    "l2_leaf_reg": 7.2810882102619825,
+    "rsm": 0.6732313232307716
+   }
+  },
+  {
+   "number": 13,
+   "loss": 0.8005421400212492,
+   "state": "complete",
+   "params": {
+    "learning_rate": 0.05204032420980566,
+    "depth": 8,
+    "l2_leaf_reg": 53.93134345928039,
+    "rsm": 0.764168190514518
+   }
+  },
+  {
+   "number": 14,
+   "loss": 0.799041204588473,
+   "state": "complete",
+   "params": {
+    "learning_rate": 0.06193151064589476,
+    "depth": 8,
+    "l2_leaf_reg": 11.44835929057358,
+    "rsm": 0.40241711508922773
+   }
+  }
+ ]
+}
