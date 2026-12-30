@@ -4,7 +4,7 @@ import streamlit as st
 
 from app.common import HUES, frame, read, show
 from src.config import CFG
-from src.features.labels import label
+from src.labels import label
 
 st.title("Data quality")
 clean = read("diagnostics/cleaning.json")

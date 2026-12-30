@@ -7,7 +7,6 @@ import numpy as np
 import pandas as pd
 
 from ..config import ARTIFACTS, CACHE, CFG, RESULTS, ROOT, SEED
-from ..data import sources
 from ..evaluation import analysis, audit
 from ..features import prompt as q
 from ..features.build import load
@@ -68,7 +67,7 @@ def main():
         "router": "new models" if bundle["use_new_models"] else "prompt-type table (v1)", "interval": M["interval"], "votes_until": bundle["votes_until"],
         "token_interval_coverage_on_test": float(((miss >= low) & (miss <= high)).mean()), "token_length_correction": bundle["cost_correction"],
         "median_probability_interval_width_points": float(100 * np.median((1 / (1 + np.exp(-spread[1])) - 1 / (1 + np.exp(-spread[0]))))),
-        "size_mb": round((ROOT / CFG["serving"]["bundle"]).stat().st_size / 1e6, 2), "votes": sources.EXPECTED_VOTES})
+        "size_mb": round((ROOT / CFG["serving"]["bundle"]).stat().st_size / 1e6, 2)})
 
 
 if __name__ == "__main__":

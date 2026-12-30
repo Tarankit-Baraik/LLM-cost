@@ -20,12 +20,12 @@ with st.form("ask"):
     d, e, f = st.columns(3)
     pool = d.radio("Recommend from", ["2025", "2026"], format_func={"2025": "2025 models, tested on votes", "2026": "Models on sale now, ratings only"}.get)
     limit = e.select_slider("Quality you accept to lose, points", CFG["routing"]["limits"][1:], value=CFG["routing"]["main_limit"])
-    ratio = f.number_input("Billed tokens per visible token, reasoning models", 1.0, 20.0, float(CFG["serving"]["hidden_ratio"]), 0.5)
+    ratio = f.number_input("Billed tokens per visible token (models on sale now)", 1.0, 20.0, float(CFG["serving"]["hidden_ratio"]), 0.5, help="Reasoning models bill tokens you never see. The 2025 models use measured or assumed ratios.")
     st.form_submit_button("Predict")
 
 try:
     p = serve.predict(prompt, one, two, turns)
-    r = serve.recommend(prompt, limit, pool, turns, hidden_ratio=ratio)
+    r = serve.recommend(prompt, limit, pool, turns, hidden_ratio=ratio if pool == "2026" else None)
 except ValueError as error:
     st.error(str(error))
     st.stop()

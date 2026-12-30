@@ -7,7 +7,7 @@ NAMES = {
     "te_topic": "Past win rate on this topic", "te_head_to_head": "Past results between these two models", "pr_log_in": "Input price", "pr_log_out": "Output price",
     "ix_bt_code": "Strength × code", "ix_bt_math": "Strength × math", "ix_bt_creative": "Strength × creative", "ix_bt_english": "Strength × English",
     "ix_bt_log_chars": "Strength × prompt length", "ix_len_code": "Answer length × code", "ix_len_log_chars": "Answer length × prompt length",
-    "ix_bt_price": "Strength × price", "ps_log_chars": "Prompt characters", "ps_log_words": "Prompt words", "ps_turns": "Turns in the chat",
+    "ix_bt_price": "Strength × size of price gap", "ps_log_chars": "Prompt characters (log)", "ps_log_words": "Prompt words (log)", "ps_turns": "Turns in the chat",
     "ps_code_fence": "Code blocks in prompt", "ps_code_marks": "Code symbols in prompt", "ps_digits": "Digits in prompt", "ps_questions": "Question marks",
     "ps_lines": "Lines in prompt", "ps_math_marks": "Math symbols in prompt", "ps_upper": "Capital letters", "ps_non_latin": "Non-Latin characters",
     "ps_bullets": "List items in prompt", "ps_word_len": "Average word length", "tm_hour_sin": "Hour of day (sine)", "tm_hour_cos": "Hour of day (cosine)",

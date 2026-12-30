@@ -20,7 +20,7 @@ def votes():
 
 def tables(d):
     t, cells, h2h = history.build(**d, n=MODELS, n_seg=8, n_topic=3)
-    price = np.zeros((len(h2h), MODELS))
+    price = np.tile(np.arange(MODELS) ** 2 - 3.0, (len(h2h), 1))
     return build.Tables(["claude-x", "gpt-x", "gemini-x", "qwen-x", "zzz"], t, cells, h2h, price, price)
 
 
@@ -60,3 +60,12 @@ def test_swapping_a_and_b_flips_every_model_column(votes):
 
 def test_every_model_name_has_a_provider():
     assert build.provider("claude-opus-4-20250514") == "anthropic" and build.provider("kimi-k2") == "other"
+
+
+def test_small_tokenizer_matches_the_training_one():
+    from src.config import CACHE
+    from src.features import prompt
+    if not (CACHE / "e5/tokenizer.json").exists():
+        pytest.skip("embedding files not downloaded")
+    texts = ["query: " + t for t in ("Hello world", "trailing space ", "def f(x):\n    return x**2", "Wie spät ist es?", "你好,世界", "مرحبا", "word " * 300, "🙂")]
+    assert prompt.small_token_ids(texts) == prompt.token_ids(texts)

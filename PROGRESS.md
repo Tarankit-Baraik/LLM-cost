@@ -14,7 +14,7 @@ Resume rule: read this file and `git log`, then continue from the first unchecke
 ## Version 2
 
 - [x] N0 MIT license, new layout, config.yaml
-- [ ] N1 features and data diagnostics
+- [x] N1 features and data diagnostics
 - [ ] N2 models, tuning, ablation
 - [ ] N3 error analysis, SHAP, routing re-test, 2026 ratings
 - [ ] N4 dashboard
@@ -37,6 +37,12 @@ Resume rule: read this file and `git log`, then continue from the first unchecke
 - **History features** use votes from earlier days only. During the test period they keep updating daily, as they would
   in production, while model weights stay frozen. The router is also scored with history frozen at the end of training.
 
+### Changes after the rules were fixed
+
+- **Bug fix:** one input, strength gap times price gap, did not change sign when models A and B were swapped, so the two
+  chances did not add up to exactly 1. It now uses the size of the price gap. All preference tuning was repeated. The
+  cost task does not use this input.
+
 ### Known contamination of the test period
 
 - Version 1 already used this test period for its own policies.
@@ -44,6 +50,8 @@ Resume rule: read this file and `git log`, then continue from the first unchecke
   dropped or changed because of them. The feature list was fixed in `config.yaml` before that.
   One later change to the inputs: 75% of price gaps were missing, so days before a model's first LiteLLM listing now use
   its first listed price. Missing values, not AUC, prompted it.
+- The analysis code was tried out in a throwaway copy with 20-tree models before tuning had finished. That printed test
+  results of those tiny models. No setting was changed because of them.
 
 ## Decisions fixed before looking at results
 

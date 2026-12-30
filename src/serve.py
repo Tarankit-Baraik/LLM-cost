@@ -9,7 +9,7 @@ from scipy.special import expit
 
 from .config import CFG, ROOT
 from .features.build import CELLS, prompt_shape
-from .features.labels import label
+from .labels import label
 from .features.prompt import SEGMENTS, encode
 
 S, C, SIDE = CFG["serving"], CFG["current_models"], (1 - CFG["models"]["interval"]) / 2
@@ -101,13 +101,15 @@ def recommend(prompt, max_loss=CFG["routing"]["main_limit"], pool="2025", turns=
     """The model to use for a prompt, given how many points of quality may be lost against the best single model."""
     if pool not in ("2025", "2026"):
         raise ValueError("Pool must be 2025 or 2026.")
+    if hidden_ratio is not None and pool == "2025":
+        raise ValueError("hidden_ratio applies to the 2026 pool only. The 2025 pool uses the ratios it was tested with.")
     if hidden_ratio is not None and not 1 <= hidden_ratio <= 20:
-        raise ValueError("Hidden ratio must be between 1 and 20.")
+        raise ValueError("hidden_ratio must be between 1 and 20.")
     r = Request(prompt, turns, input_tokens, when)
-    return (_tested if pool == "2025" else _current)(r, max_loss, hidden_ratio)
+    return _tested(r, max_loss) if pool == "2025" else _current(r, max_loss, hidden_ratio or S["hidden_ratio"])
 
 
-def _tested(r, max_loss, hidden_ratio):
+def _tested(r, max_loss):
     """The policy scored on later votes: best quality minus lambda times cost, at the tested lambda."""
     b, names = r.b, r.b["tables"].models
     if f"{max_loss:g}" not in b["lambdas"]:
@@ -121,8 +123,7 @@ def _tested(r, max_loss, hidden_ratio):
         points = 100 * expit((b["table"][ids] - b["table"][ref]) @ z)
     points[ids == ref] = 50.0
     tokens, _, _ = r.tokens(ids)
-    hidden = np.where(b["hidden"][ids] > 1, hidden_ratio, 1) if hidden_ratio else b["hidden"][ids]
-    cost = (r.input_tokens * b["usd"][ids, 0] + tokens * hidden * b["usd"][ids, 1]) / 1000
+    cost = r.usd(ids, tokens)
     table = pd.DataFrame({"model": [names[i] for i in ids], "quality_points_against_best": points - 50, "expected_tokens": tokens, "usd_per_1k_answers": cost})
     return _answer(r, table, (points - b["lambdas"][f"{max_loss:g}"] * cost).argmax(), int(np.flatnonzero(ids == ref)[0]), max_loss,
                    f"Tested on later votes. Prices of {CFG['routing']['decision_date']}.", "new models" if b["use_new_models"] else "prompt-type table (v1)")
@@ -137,7 +138,7 @@ def _current(r, max_loss, hidden_ratio):
     rating = t[C["categories"][r.kind]]
     # Nobody has published answer lengths for these models, so all get the average length predicted for this prompt.
     tokens = r.tokens(np.flatnonzero(r.b["allowed"]))[0].mean()
-    cost = (r.input_tokens * t.usd_in + tokens * np.where(t.reasoning, hidden_ratio or S["hidden_ratio"], 1) * t.usd_out) / 1000
+    cost = (r.input_tokens * t.usd_in + tokens * np.where(t.reasoning, hidden_ratio, 1) * t.usd_out) / 1000
     points = 100 * expit((rating - rating.max()) * np.log(10) / 400) - 50
     table = pd.DataFrame({"model": t.model, "quality_points_against_best": points, "expected_tokens": tokens, "usd_per_1k_answers": cost})
     return _answer(r, table, int(cost.where(points >= -max_loss).argmin()), int(points.argmax()), max_loss,

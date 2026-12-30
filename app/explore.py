@@ -1,3 +1,5 @@
+from textwrap import wrap
+
 import numpy as np
 import pandas as pd
 import plotly.express as px
@@ -7,7 +9,7 @@ import streamlit as st
 from app.common import DIVERGING, HUES, colors, frame, read, show
 from src.config import CFG
 from src.evaluation.metrics import density
-from src.features.labels import label
+from src.labels import label
 
 GROUPS = ["Prompt type", "Language", "Result", "Split", "Provider A", "Month"]
 RAW = ["Prompt characters", "Turns", "Answer length, A (tokens)", "Answer length, B (tokens)"]
@@ -66,7 +68,7 @@ few = st.multiselect("Variables", numeric, default=CFG["diagnostics"]["pair_plot
 tint = st.selectbox("Colour by", ["Language", "Split", "Result", "Prompt type"])
 if len(few) > 1:
     s = df.sample(min(len(df), 1500), random_state=0)
-    fig = px.scatter_matrix(s, dimensions=few, color=tint, labels={v: label(v) for v in few}, opacity=0.4, color_discrete_map=colors(sorted(df[tint].unique())))
+    fig = px.scatter_matrix(s, dimensions=few, color=tint, labels={v: "<br>".join(wrap(label(v), 16)) for v in few}, opacity=0.4, color_discrete_map=colors(sorted(df[tint].unique())))
     show(fig.update_traces(diagonal_visible=False, marker_size=3), 800)
 
 st.subheader("Prompts by meaning")

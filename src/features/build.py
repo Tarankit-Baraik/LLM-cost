@@ -121,7 +121,8 @@ class Tables:
             out[f"ix_bt_{c[3:]}"] = out["h_bt"] * ctx[c].to_numpy()
         for c in ("pt_code", "ps_log_chars"):
             out[f"ix_len_{c[3:]}"] = out["h_len"] * ctx[c].to_numpy()
-        out["ix_bt_price"] = out["h_bt"] * np.nan_to_num(out["pr_log_out"])
+        # The size of the price gap, not its sign: a product of two differences would not flip when A and B swap.
+        out["ix_bt_price"] = out["h_bt"] * np.abs(np.nan_to_num(out["pr_log_out"]))
         return self._frame(ctx, out)
 
     def single(self, ctx, day, cell, topic, m):

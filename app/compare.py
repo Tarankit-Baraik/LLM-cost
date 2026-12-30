@@ -23,7 +23,7 @@ num = {"validation_loss": "Validation loss"} | (
      "brier": "Brier score", "calibration_error": "Calibration error"} if pref else
     {"rmse_log": "RMSE (log)", "mae_log": "MAE (log)", "r2_log": "R² (log)", "mae_tokens": "MAE, tokens", "rmse_tokens": "RMSE, tokens", "mape_pct": "MAPE, %",
      "median_ape_pct": "Median error, %", "total_cost_error_pct": "Error in total tokens, %"})
-speed = {"fit_seconds": "Training, seconds", "latency_ms_p50": "One prediction, ms (median)", "latency_ms_p95": "One prediction, ms (95th percentile)", "size_mb": "Size, MB"}
+speed = {"fit_seconds": "Training, CPU seconds", "latency_ms_p50": "One prediction, ms (median)", "latency_ms_p95": "One prediction, ms (95th percentile)", "size_mb": "Size, MB"}
 st.dataframe(t[["name", *num, *speed]].rename(columns={"name": "Model", **num, **speed}).round(4), hide_index=True, width="stretch")
 if not pref:
     st.caption("MAPE is inflated by very short answers, where a small miss is a large percentage. Prefer the log errors and the median.")

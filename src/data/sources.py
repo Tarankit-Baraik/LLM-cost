@@ -5,7 +5,6 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-import duckdb
 import numpy as np
 import pandas as pd
 import yaml
@@ -51,6 +50,8 @@ def segment(is_code, math, creative):
 
 def votes():
     """One row per human vote. Model outputs are never kept: their licence depends on each provider."""
+    import duckdb  # here, so that serving does not load it
+
     out = CACHE / "votes.parquet"
     if out.exists():
         return pd.read_parquet(out)
@@ -96,6 +97,8 @@ def votes():
 
 def extras():
     """Extra columns for v2, in the order of votes(). Names starting with lk_ describe the answers: never a model input."""
+    import duckdb  # here, so that serving does not load it
+
     out = CACHE / "extras.parquet"
     if not out.exists():
         v = votes()
@@ -129,6 +132,8 @@ def check_licenses():
 
 
 def _wildchat_part(i):
+    import duckdb  # here, so that serving does not load it
+
     out = CACHE / f"wildchat/{i:02d}.parquet"
     if not out.exists():
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -146,6 +151,8 @@ def _wildchat_part(i):
 
 def wildchat():
     """Every WildChat conversation, reduced to its first user prompt."""
+    import duckdb  # here, so that serving does not load it
+
     with ThreadPoolExecutor(3) as ex:
         paths = [str(p) for p in ex.map(_wildchat_part, range(86))]
     n = duckdb.execute("select count(*) from read_parquet(?)", [paths]).fetchone()[0]

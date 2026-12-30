@@ -133,16 +133,16 @@ def clusters(task):
     per = row_loss(task, p, y)
     leaf = DecisionTreeRegressor(max_leaf_nodes=10, min_samples_leaf=max(len(x) // 50, 200), random_state=SEED).fit(x, per)
     tree, at = leaf.tree_, leaf.apply(x)
-    rule = {0: []}
+    rule = {0: {}}  # node -> {(column, side): tightest threshold on the path}
     for n in range(tree.node_count):
         if tree.children_left[n] >= 0:
             c, v = x.columns[tree.feature[n]], tree.threshold[n]
-            v = f"{v:.2f}" if v < 10 else f"{v:,.0f}"
-            rule[tree.children_left[n]], rule[tree.children_right[n]] = rule[n] + [f"{c} ≤ {v}"], rule[n] + [f"{c} > {v}"]
+            rule[tree.children_left[n]], rule[tree.children_right[n]] = rule[n] | {(c, "≤"): v}, rule[n] | {(c, ">"): v}
+    text = lambda r: " and ".join(f"{c} {side} " + (f"{v:.2f}" if v < 10 else f"{v:,.0f}") for (c, side), v in r.items())
     out = []
     for n in np.unique(at):
         k = at == n
-        o = {"rule": " and ".join(rule[n]), "rows": int(k.sum()), "share_pct": 100 * k.mean(), "mean_loss": per[k].mean(), "loss_vs_average": per[k].mean() / per.mean()}
+        o = {"rule": text(rule[n]), "rows": int(k.sum()), "share_pct": 100 * k.mean(), "mean_loss": per[k].mean(), "loss_vs_average": per[k].mean() / per.mean()}
         if task == "preference":
             q = k & (y != 0.5)
             c = mt.confusion(p[q], y[q])

@@ -6,7 +6,7 @@ import streamlit as st
 
 from app.common import DIVERGING, HUES, read, show, task_picker
 from src.config import CFG
-from src.features.labels import label
+from src.labels import label
 
 st.title("What drives the predictions")
 task = task_picker()
@@ -20,7 +20,7 @@ st.subheader("Overall importance")
 a, b = st.columns(2)
 top = pd.DataFrame(i["shap"]).head(20)
 with a:
-    show(px.bar(top, x="mean_abs_shap", y=top.feature.map(label), orientation="h", labels={"mean_abs_shap": f"Average size of effect ({unit})", "y": ""}, title="SHAP",
+    show(px.bar(top, x="mean_abs_shap", y=top.feature.map(label), orientation="h", labels={"mean_abs_shap": "Average size of effect", "y": ""}, title=f"SHAP, in {unit}",
                 color_discrete_sequence=HUES).update_yaxes(autorange="reversed"), 560)
 perm = pd.DataFrame(i["permutation"])
 with b:

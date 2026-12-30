@@ -5,7 +5,7 @@ import pandas as pd
 import streamlit as st
 
 from src.config import ARTIFACTS, RESULTS
-from src.features.labels import label
+from src.labels import label
 
 # A colour-blind-checked order. Each name keeps its colour on every chart, whatever is filtered.
 HUES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]

@@ -114,9 +114,9 @@ def baselines(d, val_rows, test_rows):
         for r in ([1] if z.shape[1] == 1 else M["bt_ridges"]):
             tried[r] = np.concatenate([bt_margin(d, z, f, v, r) for f, v in parts])
         best = min(tried, key=lambda r: log_loss(tried[r], d.y[val_rows]).mean())
-        start = time.time()
+        start = time.process_time()
         val[name], test[name] = tried[best], bt_margin(d, z, tr, test_rows, best)
-        info[name] = {"params": {"ridge": best}, "fit_seconds": round(time.time() - start, 2)}
+        info[name] = {"params": {"ridge": best}, "fit_seconds": round(time.process_time() - start, 2)}
     # Refitted every morning on all votes so far. No other parameter.
     val["bt_daily"], test["bt_daily"] = d.pair(val_rows).h_bt.to_numpy(float), d.pair(test_rows).h_bt.to_numpy(float)
     info["bt_daily"] = {"params": {}, "fit_seconds": None}
@@ -140,22 +140,26 @@ def fit_one(job):
     val = np.concatenate([Model(family, task, best["best_params"], trees).fit(*inputs(d, task, f)).predict(inputs(d, task, v)[0])
                           for f, v in folds(d)])
     x, y = inputs(d, task, np.flatnonzero(d.train))
-    start = time.time()
+    start = time.process_time()  # CPU time on one thread, so other jobs on the machine do not count
     m = Model(family, task, best["best_params"], trees).fit(x, y)
-    seconds = time.time() - start
-    x_test, _ = inputs(d, task, np.flatnonzero(d.test))
-    test = m.predict(x_test)
-    one, took = x_test.iloc[:CFG["evaluation"]["latency_runs"]], []
-    for i in range(len(one)):
-        row = one.iloc[[i]]
-        t = time.perf_counter()
+    seconds = time.process_time() - start
+    test = m.predict(inputs(d, task, np.flatnonzero(d.test))[0])
+    (CACHE / "models").mkdir(exist_ok=True)
+    path = CACHE / f"models/{task}_{family}.joblib"
+    joblib.dump(m, path, compress=3)
+    return task, family, val, test, {"params": {**best["best_params"], "trees": trees}, "fit_seconds": round(seconds, 2),
+                                     "size_mb": round(path.stat().st_size / 1e6, 2)}
+
+
+def latency(d, task, family):
+    """Milliseconds for one prediction, one row at a time. Run while nothing else does."""
+    m, took = joblib.load(CACHE / f"models/{task}_{family}.joblib"), []
+    x, _ = inputs(d, task, np.flatnonzero(d.test)[:CFG["evaluation"]["latency_runs"]])
+    for i in range(len(x)):
+        row, t = x.iloc[[i]], time.perf_counter()
         m.predict(row)
         took.append(1000 * (time.perf_counter() - t))
-    (CACHE / "models").mkdir(exist_ok=True)
-    joblib.dump(m, CACHE / f"models/{task}_{family}.joblib", compress=3)
-    return task, family, val, test, {"params": {**best["best_params"], "trees": trees}, "fit_seconds": round(seconds, 2),
-                                     "latency_ms_p50": round(float(np.median(took)), 3), "latency_ms_p95": round(float(np.percentile(took, 95)), 3),
-                                     "size_mb": round((CACHE / f"models/{task}_{family}.joblib").stat().st_size / 1e6, 2)}
+    return {"latency_ms_p50": round(float(np.median(took)), 3), "latency_ms_p95": round(float(np.percentile(took, 95)), 3)}
 
 
 def main_fit():
@@ -163,6 +167,8 @@ def main_fit():
     val_rows, test_rows = np.concatenate([v for _, v in folds(d)]), np.flatnonzero(d.test)
     with ProcessPoolExecutor(4) as ex:
         done = list(ex.map(fit_one, JOBS))
+    for task, family, _, _, extra in done:
+        extra |= latency(d, task, family)
     info = {"preference": {}, "cost": {}}
     val, test, info["preference"] = baselines(d, val_rows, test_rows)
     order = [f for f in FAMILIES]

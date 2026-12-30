@@ -27,6 +27,8 @@ def test_api_and_library_agree(client):
     got = client.post("/predict", json=ASK).json()
     assert got["probability_a"] == pytest.approx(p["probability_a"], abs=0.05)  # only the clock differs
     assert got["prompt_type"] == "code" and got["english"]
+    listed = {c["model"]: c["usd_per_1k_answers"] for c in serve.recommend(ASK["prompt"], when=when)["candidates"]}
+    assert listed[ASK["model_a"]] == pytest.approx(p["answers"][0]["usd_per_1k_answers"])
 
 
 @pytest.mark.parametrize("pool", ["2025", "2026"])
@@ -47,7 +49,8 @@ def test_bad_requests_are_refused(client, change, code):
 
 def test_untested_loss_limit_is_refused(client):
     assert client.post("/recommend", json={"prompt": "hi", "max_loss": 4}).status_code == 422
-    assert client.post("/recommend", json={"prompt": "hi", "max_loss": 4, "pool": "2026"}).status_code == 200
+    assert client.post("/recommend", json={"prompt": "hi", "max_loss": 4, "pool": "2026", "hidden_ratio": 2}).status_code == 200
+    assert client.post("/recommend", json={"prompt": "hi", "hidden_ratio": 2}).status_code == 422
 
 
 def test_health(client):

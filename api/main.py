@@ -27,7 +27,7 @@ class Pair(Ask):
 class Choice(Ask):
     max_loss: float = Field(CFG["routing"]["main_limit"], ge=0, le=50, description="Quality you accept to lose, in points of win rate")
     pool: Literal["2025", "2026"] = Field("2025", description="2025: models tested on votes. 2026: models on sale now, ratings only")
-    hidden_ratio: float | None = Field(None, ge=1, le=20, description="Billed over visible output tokens for reasoning models")
+    hidden_ratio: float | None = Field(None, ge=1, le=20, description="2026 pool only: billed over visible output tokens for reasoning models")
 
 
 @asynccontextmanager
