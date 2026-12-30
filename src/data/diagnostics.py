@@ -112,7 +112,9 @@ def main():
     r = np.sort(np.random.default_rng(SEED).choice(len(x), D["explore_sample"], replace=False))
     v = d.v.iloc[r].reset_index(drop=True)
     s = x.iloc[r].reset_index(drop=True).astype(np.float32)
-    s.insert(0, "Answer length, A (tokens)", v.out_a / v.turns)
+    for i, (name, col) in enumerate({"Prompt characters": v.chars, "Turns": v.turns, "Answer length, A (tokens)": v.out_a / v.turns,
+                                     "Answer length, B (tokens)": v.out_b / v.turns}.items()):
+        s.insert(i, name, col.astype(np.float32))
     label = pd.DataFrame({
         "Prompt type": np.array([c.split("/")[0] for c in CELLS])[d.cell[r]], "Language": np.where(v.lang == "en", "English", "Other"),
         "Topic": [f"{t:02d}" for t in d.topic[r]], "Result": v.winner.map({"model_a": "A wins", "model_b": "B wins", "tie": "Tie", "both_bad": "Both bad"}),

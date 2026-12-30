@@ -1,0 +1,3 @@
+# Streamlit defaults, no theme. Usage statistics are off.
+[browser]
+gatherUsageStats = false

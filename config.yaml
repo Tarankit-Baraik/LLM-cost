@@ -149,3 +149,11 @@ current_models:             # 2026 ratings joined with current prices; never tes
   # organisation -> LiteLLM prefix of the maker's own API ("" means no prefix)
   makers: {openai: "", anthropic: "", google: gemini, xai: xai, deepseek: deepseek, zai: zai, moonshot: moonshot, alibaba: dashscope,
            meta: meta, mistral: mistral, minimax: minimax, xiaomi: xiaomi_mimo, amazon: "", cohere: ""}
+
+serving:
+  bundle: artifacts/serving.joblib
+  max_prompt_chars: 20000
+  max_body_bytes: 200000
+  max_turns: 100
+  hidden_ratio: 3           # billed over visible output tokens for 2026 reasoning models, unless the caller sets it (v1's assumption)
+  top_features: 10

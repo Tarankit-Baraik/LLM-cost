@@ -1,0 +1,8 @@
+*
+!pyproject.toml
+!uv.lock
+!config.yaml
+!src
+!api
+!artifacts/serving.joblib
+**/__pycache__

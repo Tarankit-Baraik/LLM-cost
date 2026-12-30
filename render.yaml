@@ -1,0 +1,10 @@
+# Render blueprint for the API. In Render: New > Blueprint > choose this repository.
+services:
+  - type: web
+    name: llm-cost-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: 8000

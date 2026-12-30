@@ -1,6 +1,7 @@
 """Metrics, curves and paired bootstrap intervals for both tasks."""
 import numpy as np
 from scipy.special import expit
+from scipy.stats import gaussian_kde, norm
 from sklearn.metrics import average_precision_score, precision_recall_curve, roc_auc_score, roc_curve
 
 from ..config import CFG, SEED
@@ -29,6 +30,12 @@ def mean_interval(per_row, group, draws=None):
     rng, m = np.random.default_rng(SEED), len(count)
     pick = [rng.integers(0, m, m) for _ in range(draws or E["bootstrap_draws"])]
     return [float(np.mean(per_row)), *interval([total[i].sum() / count[i].sum() for i in pick])]
+
+
+def density(x, points=200):
+    """Gaussian kernel density: (positions, height)."""
+    at = np.linspace(x.min(), x.max(), points)
+    return at, gaussian_kde(x)(at)
 
 
 # ---- preference ----
@@ -93,3 +100,9 @@ def regression(pred, y, correction=1.0):
             "bias_log": float(e.mean()), "mae_tokens": float(np.abs(m - t).mean()), "rmse_tokens": float(np.sqrt(np.mean((m * correction - t) ** 2))),
             "mape_pct": float(100 * np.mean(np.abs(m - t) / np.maximum(t, 1))), "median_ape_pct": float(100 * np.median(np.abs(m - t) / np.maximum(t, 1))),
             "total_cost_error_pct": float(100 * (m.sum() * correction / t.sum() - 1))}
+
+
+def qq(residual, points=200):
+    """Normal Q-Q points: (expected under a normal curve, observed), both in standard deviations."""
+    p = (np.arange(points) + 0.5) / points
+    return norm.ppf(p), np.quantile((residual - residual.mean()) / residual.std(), p)
