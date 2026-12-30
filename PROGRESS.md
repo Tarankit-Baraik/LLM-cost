@@ -43,6 +43,12 @@ Resume rule: read this file and `git log`, then continue from the first unchecke
   chances did not add up to exactly 1. It now uses the size of the price gap. All preference tuning was repeated. The
   cost task does not use this input.
 
+### Rebuild from an empty clone
+
+On 2026-12-30 the audit, replay, report and diagnostics steps ran in a fresh clone with a new environment and new downloads.
+All 12 files in `results/` came out identical, and so did every diagnostic except the corrected input above. This run also
+found a crash on first use, when three processes downloaded one file at the same time. It is fixed and has a test.
+
 ### Known contamination of the test period
 
 - Version 1 already used this test period for its own policies.
