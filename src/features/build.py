@@ -1,5 +1,6 @@
 """Turns votes into model inputs. Training, testing and the live form all go through the same functions."""
 import hashlib
+import json
 import re
 from pathlib import Path
 
@@ -10,7 +11,7 @@ from sklearn.cluster import MiniBatchKMeans
 from sklearn.feature_extraction.text import CountVectorizer, HashingVectorizer
 from sklearn.linear_model import SGDClassifier
 
-from ..config import CACHE, CFG, PRICES, ROOT, SEED
+from ..config import CACHE, CFG, PRICES, SEED
 from ..data import sources
 from . import history
 from .prompt import embed
@@ -150,8 +151,9 @@ def group_columns(columns, groups):
 
 
 def load():
-    """Data(), cached on disk under a key made from the config and the feature code."""
-    code = b"".join(p.read_bytes() for p in [ROOT / "config.yaml", PRICES, *sorted(Path(__file__).parent.glob("*.py"))])
+    """Data(), cached on disk under a key made from the settings and code that shape it."""
+    used = json.dumps([CFG[k] for k in ("seed", "data", "embedding", "split", "features")]).encode()
+    code = used + b"".join(p.read_bytes() for p in [PRICES, *sorted(Path(__file__).parent.glob("*.py"))])
     path = CACHE / f"features_{hashlib.sha1(code).hexdigest()[:10]}.joblib"
     if not path.exists():
         for old in CACHE.glob("features_*.joblib"):

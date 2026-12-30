@@ -82,7 +82,7 @@ class Model:
             import copy
             import warnings
             best, wait = (np.inf, None, 0), 0
-            for epoch in range(1, (self.trees or 25) + 1):
+            for epoch in range(1, (self.trees or M["max_epochs"]) + 1):
                 with warnings.catch_warnings():
                     warnings.simplefilter("ignore")
                     self.m.fit(z, y, sample_weight=w)

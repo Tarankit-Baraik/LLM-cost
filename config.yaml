@@ -93,6 +93,8 @@ models:
   folds: [[0.4, 0.6], [0.6, 0.8], [0.8, 1.0]]   # rolling: train on everything before, validate on this slice of training
   max_trees: 1500
   early_stopping: 40
+  max_epochs: 60            # neural network
+  bt_ridges: [30, 100, 300, 1000, 3000]
   trials: {lightgbm: 30, xgboost: 30, catboost: 15, mlp: 12, linear: 8}
   bagged_models: 20         # refits on resampled groups, for the interval on a live prediction
   interval: 0.9
@@ -123,3 +125,27 @@ models:
       layers: [1, 2, false]
       alpha: [1.0e-4, 10.0, true]
       learning_rate: [1.0e-4, 3.0e-3, true]
+
+evaluation:
+  bootstrap_draws: 1000
+  auc_draws: 200
+  calibration_bins: 15
+  curve_points: 200
+  latency_runs: 200
+  min_slice: 200            # smallest slice that gets reported
+
+current_models:             # 2026 ratings joined with current prices; never tested on votes
+  price_date: "2026-12-28"
+  since: "2025-09-01"       # first month of the shelf-life replay
+  limits: [2, 5, 8]
+  main_limit: 5
+  min_votes: 1000
+  max_usd: 1000             # per 1M tokens; LiteLLM listed some hosts in the wrong unit until September 2026
+  min_table_share: 0.8      # skip publish dates where a category holds fewer models than this share of the overall table
+  # prompt type -> leaderboard category
+  categories: {code: coding, math: math, creative: creative_writing, other: overall}
+  extra_categories: [expert, english, non_english, industry_software_and_it_services, industry_legal_and_government,
+                     industry_business_and_management_and_financial_operations, industry_medicine_and_healthcare]
+  # organisation -> LiteLLM prefix of the maker's own API ("" means no prefix)
+  makers: {openai: "", anthropic: "", google: gemini, xai: xai, deepseek: deepseek, zai: zai, moonshot: moonshot, alibaba: dashscope,
+           meta: meta, mistral: mistral, minimax: minimax, xiaomi: xiaomi_mimo, amazon: "", cohere: ""}

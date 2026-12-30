@@ -1,0 +1,122 @@
+[
+ {
+  "topic": "00",
+  "typical_words": "\u0434\u043b\u044f, \u043a\u0430\u043a, \u0447\u0442\u043e, \u043d\u0430\u043f\u0438\u0448\u0438, \u044d\u0442\u043e, \u0438\u043b\u0438",
+  "votes": 11464,
+  "english_pct": 2.8872993719469644
+ },
+ {
+  "topic": "01",
+  "typical_words": "\u0628\u0631\u0627\u06cc, sie, \u06a9\u0646\u0645, \u0633\u0644\u0627\u0645, \u0647\u0627\u06cc, \u0627\u06cc\u0646",
+  "votes": 5288,
+  "english_pct": 8.093797276853252
+ },
+ {
+  "topic": "02",
+  "typical_words": "file, code, using, return, python, use",
+  "votes": 10998,
+  "english_pct": 91.68030551009274
+ },
+ {
+  "topic": "03",
+  "typical_words": "czy, jest, jak, jaki, si\u0119, dla",
+  "votes": 4030,
+  "english_pct": 2.1836228287841193
+ },
+ {
+  "topic": "04",
+  "typical_words": "que, para, como, est, les, une",
+  "votes": 5817,
+  "english_pct": 4.847859721505931
+ },
+ {
+  "topic": "05",
+  "typical_words": "czy, jest, napisz, opowiedz, jak, si\u0119",
+  "votes": 4699,
+  "english_pct": 2.681421579059374
+ },
+ {
+  "topic": "06",
+  "typical_words": "int, void, def, return, deepseek, std",
+  "votes": 4696,
+  "english_pct": 7.687393526405452
+ },
+ {
+  "topic": "07",
+  "typical_words": "si\u0119, nie, jak, dla, jest, czy",
+  "votes": 5554,
+  "english_pct": 3.889088944904574
+ },
+ {
+  "topic": "08",
+  "typical_words": "die, und, der, ist, wie, eine",
+  "votes": 4506,
+  "english_pct": 3.972481136262761
+ },
+ {
+  "topic": "09",
+  "typical_words": "just, like, don, think, know, say",
+  "votes": 6772,
+  "english_pct": 89.48611931482576
+ },
+ {
+  "topic": "10",
+  "typical_words": "hello, hey, \u0633\u0644\u0627\u0645, vi\u1ec7t, dog, today",
+  "votes": 6393,
+  "english_pct": 33.19255435632723
+ },
+ {
+  "topic": "11",
+  "typical_words": "write, story, tell, joke, words, short",
+  "votes": 8344,
+  "english_pct": 94.91850431447747
+ },
+ {
+  "topic": "12",
+  "typical_words": "number, frac, following, calculate, given, solve",
+  "votes": 5523,
+  "english_pct": 82.09306536302734
+ },
+ {
+  "topic": "13",
+  "typical_words": "create, use, make, design, using, like",
+  "votes": 8868,
+  "english_pct": 85.67884528642308
+ },
+ {
+  "topic": "14",
+  "typical_words": "best, market, companies, company, research, tell",
+  "votes": 7280,
+  "english_pct": 98.68131868131869
+ },
+ {
+  "topic": "15",
+  "typical_words": "best, explain, create, generate, code, svg",
+  "votes": 9040,
+  "english_pct": 92.22345132743362
+ },
+ {
+  "topic": "16",
+  "typical_words": "strawberry, best, did, world, does, capital",
+  "votes": 8080,
+  "english_pct": 91.33663366336634
+ },
+ {
+  "topic": "17",
+  "typical_words": "does, like, just, say, possible, people",
+  "votes": 7887,
+  "english_pct": 98.57994167617599
+ },
+ {
+  "topic": "18",
+  "typical_words": "\uc54c\ub824\uc918, \uc5b4\ub5bb\uac8c, \uadf8\ub9ac\uace0, \ub300\ud574\uc11c, \ud569\ub2c8\ub2e4, \uc791\uc131\ud574\uc918",
+  "votes": 5482,
+  "english_pct": 1.7511856986501275
+ },
+ {
+  "topic": "19",
+  "typical_words": "chinese, remote, relate, red, relation, relationship",
+  "votes": 4903,
+  "english_pct": 1.4073016520497654
+ }
+]

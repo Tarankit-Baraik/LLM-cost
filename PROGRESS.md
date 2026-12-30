@@ -32,7 +32,8 @@ Resume rule: read this file and `git log`, then continue from the first unchecke
 - **"Better" means:** the winner's test log loss beats the best Bradley-Terry variant, including a leaderboard refitted
   every day, with a 95% paired bootstrap interval above zero. The best variant is the one with the lowest validation loss.
 - **Router replacement:** the winner replaces the version 1 segment table only if its net utility on later votes beats
-  that table with a 95% interval above zero, at the table's own 2-point lambda.
+  that table with a 95% interval above zero, at the table's own 2-point lambda. The router under test uses both winners
+  together: the preference winner for quality and the cost winner for tokens. Each winner alone is reported as well.
 - **History features** use votes from earlier days only. During the test period they keep updating daily, as they would
   in production, while model weights stay frozen. The router is also scored with history frozen at the end of training.
 
