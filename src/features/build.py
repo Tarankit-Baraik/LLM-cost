@@ -1,6 +1,7 @@
 """Turns votes into model inputs. Training, testing and the live form all go through the same functions."""
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
 
@@ -158,8 +159,10 @@ def load():
     path = CACHE / f"features_{hashlib.sha1(code).hexdigest()[:10]}.joblib"
     if not path.exists():
         for old in CACHE.glob("features_*.joblib"):
-            old.unlink()
-        joblib.dump(Data(), path)
+            old.unlink(missing_ok=True)
+        tmp = path.with_suffix(f".{os.getpid()}")  # renamed when complete, so no other process reads half a file
+        joblib.dump(Data(), tmp)
+        tmp.replace(path)
     return joblib.load(path)
 
 

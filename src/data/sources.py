@@ -4,6 +4,7 @@ import subprocess
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from uuid import uuid4
 
 import numpy as np
 import pandas as pd
@@ -27,9 +28,12 @@ def download(url, path):
     path = Path(path)
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = path.with_suffix(path.suffix + ".part")
-        subprocess.run(["curl", "-sSfL", "--retry", "10", "--retry-max-time", "1800", "-o", tmp, url], check=True)
-        tmp.rename(path)
+        tmp = path.with_name(f"{path.name}.{uuid4().hex}.part")  # its own name, so two processes cannot mix their files
+        try:
+            subprocess.run(["curl", "-sSfL", "--retry", "10", "--retry-max-time", "1800", "-o", tmp, url], check=True)
+            tmp.replace(path)
+        finally:
+            tmp.unlink(missing_ok=True)
     return path
 
 

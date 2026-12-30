@@ -202,6 +202,7 @@ def main_fit():
 
 if __name__ == "__main__":
     if sys.argv[1] == "tune":
+        load()  # builds the features once, before four processes need them
         with ProcessPoolExecutor(4) as ex:
             for job in ex.map(tune, JOBS):
                 print("tuned", *job, flush=True)

@@ -112,3 +112,17 @@ def test_report_counts_only_settings_whose_whole_interval_qualifies():
     row = lambda upper, low: {"policy": "segment", "limit": 1, "loss": [1, 0, upper], "saved_pct": [5], "vs_random_mix": [1, low, 2]}
     rows = [row(1.9, 0.1), row(2.1, -0.1), {**row(1, 1), "policy": "one model"}]
     assert report.within_limit(rows) == rows[:1] and report.beats_mix(rows) == rows[:1]
+
+
+def test_parallel_downloads_of_one_file_do_not_clash(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+
+    from src.data.sources import download
+    source = tmp_path / "source"
+    source.write_bytes(b"x" * 1_000_000)
+    with ThreadPoolExecutor(8) as ex:
+        list(ex.map(lambda _: download(source.as_uri(), tmp_path / "out/file"), range(8)))
+    assert (tmp_path / "out/file").read_bytes() == source.read_bytes()
+    with pytest.raises(Exception):
+        download((tmp_path / "missing").as_uri(), tmp_path / "out/other")
+    assert [p.name for p in (tmp_path / "out").iterdir()] == ["file"]

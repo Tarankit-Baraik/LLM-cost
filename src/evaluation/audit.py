@@ -222,5 +222,6 @@ def run(hidden):
 
 
 if __name__ == "__main__":
+    segments.wildchat_mix(Setup().v)  # downloads and embeds once, before three processes need the same files
     with ProcessPoolExecutor(3) as pool:
         list(pool.map(run, HIDDEN))
