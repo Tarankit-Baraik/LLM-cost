@@ -6,12 +6,14 @@ from itertools import product
 import numpy as np
 import pandas as pd
 
-from . import audit, data
+from ..config import CFG
+from ..data import sources as data
+from ..features import prompt as q
+from ..models import bradley_terry as bt
+from . import audit
 from . import policies as pol
-from . import quality as q
 
-SAMPLE, DRAWS = 6000, 40
-LIMITS = [2, 5, 8]  # tolerated quality loss in points when the policy was set
+SAMPLE, DRAWS, LIMITS = (CFG["replay"][k] for k in ("sample", "draws", "limits"))
 
 
 def timeline(s):
@@ -43,10 +45,10 @@ def one_draw(draw):
     if draw:
         n = s.group.max() + 1
         w = np.bincount(np.random.default_rng(draw).integers(0, n, n), minlength=n)[s.group].astype(float)
-    overall = q.fit(q.z_global(s.v), s.a, s.b, s.y, s.n, 1, w)[:, 0]
+    overall = bt.fit(q.z_global(s.v), s.a, s.b, s.y, s.n, 1, w)[:, 0]
     ref = int(np.where(allowed & alive[0], overall, -np.inf).argmax())
     z = q.z_segment(s.v)
-    gain = pol.points(z[rows], q.fit(z, s.a, s.b, s.y, s.n, ridge, w), ref)
+    gain = pol.points(z[rows], bt.fit(z, s.a, s.b, s.y, s.n, ridge, w), ref)
     at, out = np.arange(SAMPLE), []
     # "one model" sees only averages, so it picks the same model for every prompt.
     views = {"one model": (gain.mean(0)[None], [c.mean(0)[None] for c in costs]), "segment table": (gain, costs)}

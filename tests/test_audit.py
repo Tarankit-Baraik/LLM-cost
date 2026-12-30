@@ -4,7 +4,10 @@ import pandas as pd
 import pytest
 from scipy.special import expit
 
-from routing_audit import data, policies, quality, replay, report, segments
+from src.data import sources as data
+from src.evaluation import policies, replay, report
+from src.features import segments
+from src.models import bradley_terry
 
 
 def arena(n=60_000, seed=0):
@@ -20,14 +23,14 @@ def arena(n=60_000, seed=0):
 
 def test_fit_recovers_strengths_per_segment():
     theta, kind, a, b, y = arena()
-    t = quality.fit(np.c_[np.ones(len(kind)), kind], a, b, y, 3, ridge=1)
+    t = bradley_terry.fit(np.c_[np.ones(len(kind)), kind], a, b, y, 3, ridge=1)
     got = np.stack([t[:, 0], t.sum(1)], 1)
     assert np.allclose(got - got[0], theta - theta[0], atol=0.08)
 
 
 def test_evaluator_matches_direct_simulation():
     theta, kind, a, b, y = arena()
-    s = quality.fit(np.ones((len(a), 1)), a, b, y, 3, 1)[:, 0]
+    s = bradley_terry.fit(np.ones((len(a), 1)), a, b, y, 3, 1)[:, 0]
     price = np.array([1.0, 2.0, 10.0])
     ev = policies.Evaluator(a, b, y, s, price[a], price[b], np.arange(len(a)), np.zeros(len(a)), 3, draws=200)
     router, single = np.where(kind == 0, 1, 2), np.full(len(a), 2)

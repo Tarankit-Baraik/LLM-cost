@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["torch", "transformers<5", "pandas", "pyarrow", "numpy"]
+# dependencies = ["torch", "transformers<5", "pandas", "pyarrow", "numpy", "pyyaml"]
 # ///
 """Scores the later votes with RouteLLM's released BERT router. Output is committed, so the audit needs no torch.
 
@@ -12,12 +12,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import torch
+import yaml
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 ROOT = Path(__file__).resolve().parent.parent
 NAME = sys.argv[1] if len(sys.argv) > 1 else "routellm/bert_gpt4_augmented"
 v = pd.read_parquet(ROOT / "data/cache/votes.parquet", columns=["prompt"])
-prompts = v.prompt.iloc[int(0.7 * len(v)):].tolist()
+prompts = v.prompt.iloc[int(yaml.safe_load((ROOT / "config.yaml").read_text())["split"]["test_from"] * len(v)):].tolist()
 tok = AutoTokenizer.from_pretrained(NAME)
 model = torch.quantization.quantize_dynamic(
     AutoModelForSequenceClassification.from_pretrained(NAME, num_labels=3).eval(), {torch.nn.Linear}, torch.qint8)

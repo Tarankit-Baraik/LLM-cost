@@ -8,20 +8,15 @@ from pathlib import Path
 import duckdb
 import numpy as np
 import pandas as pd
+import yaml
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 
-ROOT = Path(__file__).resolve().parent.parent
-RAW, CACHE, RESULTS = ROOT / "data/raw", ROOT / "data/cache", ROOT / "results"
-PRICES = ROOT / "data/prices.csv"
-CATALOG = Path(__file__).with_name("catalog.csv")
-HF = "https://huggingface.co/datasets/{}/resolve/main/{}"
-ARENA = "lmarena-ai/arena-human-preference-140k"
-WILDCHAT = "allenai/WildChat-4.8M"
-LITELLM = "BerriAI/litellm"
-PRICE_FILE = "model_prices_and_context_window.json"
-EXPECTED_VOTES, EXPECTED_CHATS = 135_634, 3_199_860
-PROMPT_CHARS = 2000
+from ..config import CACHE, CATALOG, CFG, PRICES, RAW, RESULTS, ROOT
+
+D = CFG["data"]
+HF, ARENA, WILDCHAT, LITELLM, PRICE_FILE = (D[k] for k in ("hf_url", "arena", "wildchat", "litellm", "price_file"))
+EXPECTED_VOTES, EXPECTED_CHATS, PROMPT_CHARS = D["expected_votes"], D["expected_chats"], D["prompt_chars"]
 
 
 def catalog():
@@ -97,6 +92,40 @@ def votes():
     RESULTS.mkdir(exist_ok=True)
     (RESULTS / "votes_audit.json").write_text(json.dumps(log, indent=1))
     return df
+
+
+def extras():
+    """Extra columns for v2, in the order of votes(). Names starting with lk_ describe the answers: never a model input."""
+    out = CACHE / "extras.parquet"
+    if not out.exists():
+        v = votes()
+
+        def marks(s):
+            m = "conv_metadata."
+            heads = " + ".join(f"{m}header_count_{s}.h{i}" for i in range(1, 7))
+            return f"""{heads} + {m}list_count_{s}.ordered + {m}list_count_{s}.unordered
+                       + {m}bold_count_{s}."**" + {m}bold_count_{s}."__" """
+        crit = " + ".join(f'category_tag."criteria_v0.1".{c}::int' for c in (
+            "complexity", "creativity", "domain_knowledge", "problem_solving", "real_world", "specificity", "technical_accuracy"))
+        df = duckdb.execute(
+            f"""select id, length(list_last(list_filter(conversation_a, lambda m: m.role = 'user')).content[1].text) as chars,
+                  {crit} as difficulty, ({marks("a")})::int as lk_fmt_a, ({marks("b")})::int as lk_fmt_b
+                from read_parquet(?)""", [[str(p) for p in sorted((RAW / "arena").glob("*.parquet"))]]).df()
+        df.set_index("id").loc[v.id].reset_index(drop=True).to_parquet(out)
+    return pd.read_parquet(out)
+
+
+def check_licenses():
+    """Compares each dataset card's license with the one in config.yaml. Raises if a publisher changed it."""
+    found = {}
+    for name, want in D["licenses"].items():
+        card = subprocess.run(["curl", "-sSfL", "--retry", "5", D["hf_url"].format(name, "README.md")],
+                              check=True, capture_output=True, text=True).stdout
+        head = yaml.safe_load(card.split("---")[1])
+        found[name] = str(head.get("license")).lower()
+        if found[name] != want:
+            raise ValueError(f"{name}: license is {found[name]}, config.yaml says {want}")
+    return found
 
 
 def _wildchat_part(i):

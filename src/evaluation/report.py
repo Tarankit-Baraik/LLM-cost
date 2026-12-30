@@ -2,7 +2,7 @@
 import json
 from datetime import datetime, timezone
 
-from . import data
+from ..data import sources as data
 from .audit import DECISION_DATE
 
 SCENARIOS = ("main", "visible", "high")

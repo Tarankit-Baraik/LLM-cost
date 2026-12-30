@@ -6,16 +6,16 @@ import numpy as np
 import pandas as pd
 from scipy.special import expit
 
-from . import data
+from ..config import CFG
+from ..data import sources as data
+from ..features import prompt as q
+from ..features import segments
+from ..models import bradley_terry as bt
 from . import policies as pol
-from . import quality as q
-from . import segments
 
-DECISION_DATE = "2025-09-01"
-LIMITS = [0, 0.5, 1, 2, 3, 5, 8]  # tolerated quality loss, points
-MAIN_LIMIT = 2
-RIDGES = [10, 30, 100, 300, 1000, 3000]
-HIDDEN = {"visible": lambda h: np.where(h > 1, 1, h), "main": lambda h: h, "high": lambda h: np.where(h > 1, 5, h)}
+R = CFG["routing"]
+DECISION_DATE, LIMITS, MAIN_LIMIT, RIDGES = R["decision_date"], R["limits"], R["main_limit"], R["ridges"]
+HIDDEN = {"visible": lambda h: np.where(h > 1, 1, h), "main": lambda h: h, "high": lambda h: np.where(h > 1, R["hidden_tokens_high"], h)}
 
 
 class Setup:
@@ -33,7 +33,7 @@ class Setup:
         self.hidden = HIDDEN[hidden](self.cat.hidden.fillna(1).to_numpy())
         self.usd_in, self.usd_out = self.usd(DECISION_DATE)
         self.priced = ~np.isnan(self.usd_in)
-        self.strength = q.fit(q.z_global(v), self.a, self.b, self.y, self.n, 1)[:, 0]
+        self.strength = bt.fit(q.z_global(v), self.a, self.b, self.y, self.n, 1)[:, 0]
         self.emb = q.embed(v.prompt, "votes")
 
     def usd(self, date):
@@ -48,11 +48,11 @@ class Setup:
     def eligible(self, train, test):
         def count(mask):
             return np.bincount(self.a[mask], minlength=self.n) + np.bincount(self.b[mask], minlength=self.n)
-        return self.priced & (count(train) >= 1000) & (count(test) >= 300)
+        return self.priced & (count(train) >= R["min_train_votes"]) & (count(test) >= R["min_test_votes"])
 
 
 def time_split(s):
-    test = np.arange(len(s.v)) >= int(0.7 * len(s.v))  # votes are sorted by time
+    test = np.arange(len(s.v)) >= int(CFG["split"]["test_from"] * len(s.v))  # votes are sorted by time
     return ~test & ~np.isin(s.group, s.group[test]), test
 
 
@@ -77,8 +77,8 @@ def pick_ridge(s, z, train):
     fit = fit[~np.isin(s.group[fit], s.group[val])]
 
     def loss(r):
-        t = q.fit(z[fit], s.a[fit], s.b[fit], s.y[fit], s.n, r)
-        return q.log_loss(z[val], t, s.a[val], s.b[val], s.y[val]).mean()
+        t = bt.fit(z[fit], s.a[fit], s.b[fit], s.y[fit], s.n, r)
+        return bt.log_loss(z[val], t, s.a[val], s.b[val], s.y[val]).mean()
 
     with ThreadPoolExecutor(3) as ex:
         return RIDGES[int(np.argmin(list(ex.map(loss, RIDGES))))]
@@ -91,7 +91,7 @@ def build(s, train, test, ridges, allowed):
     tr, te = np.flatnonzero(train), np.flatnonzero(test)
     mean_cost = np.where(allowed, cost[tr].mean(0), np.nan)
     z = features(s, train)
-    t = {k: q.fit(z[k][tr], s.a[tr], s.b[tr], s.y[tr], s.n, ridges.get(k, 1)) for k in z}
+    t = {k: bt.fit(z[k][tr], s.a[tr], s.b[tr], s.y[tr], s.n, ridges.get(k, 1)) for k in z}
     ref = int(np.where(allowed, t["cost-only"][:, 0], -np.inf).argmax())
     picks = {"best single model": np.full(len(te), ref),
              "cheapest model": np.full(len(te), np.nanargmin(mean_cost)),
@@ -114,7 +114,7 @@ def build(s, train, test, ridges, allowed):
     hull = {int(pol.route(level, flat, lam, allowed)[0]) for lam in np.r_[0, np.geomspace(1e-3, 1e4, 400)]}
     for i, m in enumerate(sorted(hull, key=lambda m: flat[0, m])):
         picks["hull", i] = np.full(len(te), m)
-    ll = {k: q.log_loss(z[k][te], t[k], s.a[te], s.b[te], s.y[te]) for k in z}
+    ll = {k: bt.log_loss(z[k][te], t[k], s.a[te], s.b[te], s.y[te]) for k in z}
     return picks, lams, ll, ref
 
 
@@ -150,7 +150,7 @@ def summarise(s, ev, picks, lams=None):
 
 def evaluator(s, rows, weight=None):
     return pol.Evaluator(s.a[rows], s.b[rows], s.y[rows], s.strength, np.nan_to_num(s.spend("a"))[rows],
-                         np.nan_to_num(s.spend("b"))[rows], s.group[rows], s.week[rows], s.n, weight)
+                         np.nan_to_num(s.spend("b"))[rows], s.group[rows], s.week[rows], s.n, weight, R["bootstrap_draws"])
 
 
 def later_votes(s):

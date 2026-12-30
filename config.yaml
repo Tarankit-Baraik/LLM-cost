@@ -1,0 +1,125 @@
+# Every path, split, feature list, search space and seed. Code reads this file through src/config.py.
+seed: 0
+
+paths:
+  raw: data/raw
+  cache: data/cache
+  results: results          # v1 routing audit
+  artifacts: artifacts      # v2 tables and models, read by the dashboard and the API
+  prices: data/prices.csv
+  catalog: src/data/catalog.csv
+
+data:
+  hf_url: "https://huggingface.co/datasets/{}/resolve/main/{}"
+  arena: lmarena-ai/arena-human-preference-140k
+  wildchat: allenai/WildChat-4.8M
+  leaderboard: lmarena-ai/leaderboard-dataset
+  litellm: BerriAI/litellm
+  price_file: model_prices_and_context_window.json
+  expected_votes: 135634
+  expected_chats: 3199860
+  prompt_chars: 2000
+  licenses:                 # checked against each publisher's dataset card
+    lmarena-ai/arena-human-preference-140k: cc-by-4.0
+    allenai/WildChat-4.8M: odc-by
+    lmarena-ai/leaderboard-dataset: cc-by-4.0
+
+embedding:
+  url: "https://huggingface.co/intfloat/multilingual-e5-small/resolve/main/onnx/{}"
+  model: model_qint8_avx512_vnni.onnx
+  max_tokens: 128
+  directions: 32
+  length_bins: [40, 120, 400, 1500]   # characters
+
+split:
+  test_from: 0.7            # votes are sorted by time; the rest is test
+
+routing:
+  decision_date: "2025-09-01"
+  limits: [0, 0.5, 1, 2, 3, 5, 8]     # tolerated quality loss, points
+  main_limit: 2
+  ridges: [10, 30, 100, 300, 1000, 3000]
+  min_train_votes: 1000
+  min_test_votes: 300
+  bootstrap_draws: 1000
+  hidden_tokens_high: 5     # billed/visible tokens in the pessimistic scenario
+
+replay:
+  sample: 6000
+  draws: 40
+  limits: [2, 5, 8]
+
+# ---- v2: preference and cost models ----
+features:
+  segment_hash_bits: 17
+  topics: 20                # k-means clusters on prompt embeddings
+  windows: [7, 28]          # rolling windows, days
+  smoothing: {model: 20, segment: 50, topic: 50, head_to_head: 10}   # pseudo-votes toward the wider average
+  elo: {k: 8, scale: 400}
+  groups:                   # column prefixes; order is the order of the ablation
+    identity: [id_, org_]
+    prompt_shape: [ps_]
+    prompt_type: [pt_]
+    meaning: [pc_]
+    time: [tm_]
+    history: [h_]
+    target_encoding: [te_]
+    price: [pr_]
+    interactions: [ix_]
+  leaky: [lk_]              # answer length and formatting: only for the labelled "leaky" ablation row
+  providers:                # first matching prefix wins
+    anthropic: [claude]
+    openai: [gpt, chatgpt, o3, o4]
+    google: [gemini, gemma]
+    meta: [llama]
+    deepseek: [deepseek]
+    alibaba: [qwen, qwq]
+    mistral: [mistral, magistral]
+    xai: [grok]
+    amazon: [amazon]
+    other: [""]
+
+diagnostics:
+  outlier_iqr: 1.5
+  drift_bins: 10
+  psi_warn: 0.1
+  psi_alert: 0.25
+  explore_sample: 8000
+  tsne_sample: 4000
+  wildchat_sample: 20000
+  pair_plot: [ps_log_chars, h_bt, h_len, te_seg, pr_log_out]
+
+models:
+  folds: [[0.4, 0.6], [0.6, 0.8], [0.8, 1.0]]   # rolling: train on everything before, validate on this slice of training
+  max_trees: 1500
+  early_stopping: 40
+  trials: {lightgbm: 30, xgboost: 30, catboost: 15, mlp: 12, linear: 8}
+  bagged_models: 20         # refits on resampled groups, for the interval on a live prediction
+  interval: 0.9
+  # name: [low, high, log scale] for numbers, a list of lists for choices
+  search:
+    linear: {alpha: [1.0e-6, 1.0e-1, true]}
+    lightgbm:
+      learning_rate: [0.02, 0.15, true]
+      num_leaves: [7, 95, true]
+      min_child_samples: [50, 2000, true]
+      feature_fraction: [0.2, 1.0, false]
+      bagging_fraction: [0.5, 1.0, false]
+      lambda_l2: [0.1, 100.0, true]
+    xgboost:
+      learning_rate: [0.02, 0.15, true]
+      max_depth: [3, 8, false]
+      min_child_weight: [10, 1000, true]
+      colsample_bytree: [0.2, 1.0, false]
+      subsample: [0.5, 1.0, false]
+      reg_lambda: [0.1, 100.0, true]
+    catboost:
+      learning_rate: [0.03, 0.2, true]
+      depth: [3, 8, false]
+      l2_leaf_reg: [1.0, 100.0, true]
+      rsm: [0.2, 1.0, false]
+    mlp:
+      width: [16, 128, true]
+      layers: [1, 2, false]
+      alpha: [1.0e-4, 10.0, true]
+      learning_rate: [1.0e-4, 3.0e-3, true]

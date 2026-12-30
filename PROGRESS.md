@@ -9,7 +9,40 @@ Resume rule: read this file and `git log`, then continue from the first unchecke
 - [x] M4 shelf-life replay
 - [x] M5 results page
 - [x] M6 README, limitations, clean-clone check
-- [ ] Push to GitHub (waits for the repository owner to link GitHub to this workspace)
+- [x] Push to GitHub (done by the owner)
+
+## Version 2
+
+- [x] N0 MIT license, new layout, config.yaml
+- [ ] N1 features and data diagnostics
+- [ ] N2 models, tuning, ablation
+- [ ] N3 error analysis, SHAP, routing re-test, 2026 ratings
+- [ ] N4 dashboard
+- [ ] N5 API and deployment files
+- [ ] N6 report, README, one-command run, full download from scratch
+- [ ] N7 commit authors rewritten
+
+### Version 2 rules, fixed before any version 2 model was trained (2026-12-30)
+
+- **Tasks:** preference (which answer wins, ties count as half) and cost (log output tokens per answer).
+- **Split:** first 70% of votes by time train and validate, last 30% test. Validation is three rolling time folds inside
+  the training period. Votes sharing a session or prompt with a later part are dropped from the earlier part.
+- **Selection:** the winner of each task is the model family with the lowest mean validation loss (log loss, or RMSE
+  on log tokens). Test results never select anything.
+- **"Better" means:** the winner's test log loss beats the best Bradley-Terry variant, including a leaderboard refitted
+  every day, with a 95% paired bootstrap interval above zero. The best variant is the one with the lowest validation loss.
+- **Router replacement:** the winner replaces the version 1 segment table only if its net utility on later votes beats
+  that table with a 95% interval above zero, at the table's own 2-point lambda.
+- **History features** use votes from earlier days only. During the test period they keep updating daily, as they would
+  in production, while model weights stay frozen. The router is also scored with history frozen at the end of training.
+
+### Known contamination of the test period
+
+- Version 1 already used this test period for its own policies.
+- While checking the feature code on 2026-12-30, single-feature AUCs were printed on test votes. No feature was added,
+  dropped or changed because of them. The feature list was fixed in `config.yaml` before that.
+  One later change to the inputs: 75% of price gaps were missing, so days before a model's first LiteLLM listing now use
+  its first listed price. Missing values, not AUC, prompted it.
 
 ## Decisions fixed before looking at results
 

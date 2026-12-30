@@ -8,7 +8,7 @@ from sklearn.feature_extraction.text import HashingVectorizer
 from sklearn.linear_model import SGDClassifier
 from sklearn.metrics import classification_report
 
-from . import data
+from ..data import sources as data
 
 MIX = data.RESULTS / "wildchat_mix.csv"
 VEC = HashingVectorizer(ngram_range=(1, 2), n_features=2**20, alternate_sign=False)

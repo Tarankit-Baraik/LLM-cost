@@ -2,7 +2,7 @@
 import numpy as np
 from scipy.special import expit
 
-from . import quality as q
+from ..features import prompt as q
 
 PER_1K = 1000 / 1e6  # tokens * USD per 1M tokens -> USD per 1,000 prompts
 
