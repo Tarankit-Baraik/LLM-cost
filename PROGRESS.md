@@ -43,6 +43,21 @@ Resume rule: read this file and `git log`, then continue from the first unchecke
   chances did not add up to exactly 1. It now uses the size of the price gap. All preference tuning was repeated. The
   cost task does not use this input.
 
+### Results, first and only final run on the test period, 2026-12-30
+
+- **Preference: passed.** Blend of five, log loss 0.6625 against 0.6655 for the best Bradley-Terry variant (the version 1
+  embedding router): gain 0.0029 [0.0022, 0.0037]. It also beats the leaderboard refitted daily (0.6668).
+- **Cost: passed.** LightGBM, R² 0.506 against 0.166 for averages by model and prompt type.
+- **Router: not passed.** Both winners together: +0.46 points of net utility [-1.35, 2.17] against the version 1 table. The
+  live router therefore stays the version 1 table.
+- **Found after the results:** the live router used the new length model for costs, a mix that was not the policy
+  the rule had kept. It now uses version 1's average lengths. On test votes with the same detected prompt type it makes the
+  same choice as the tested policy (346 of 346). The live prompt-type detector agrees with the audit's on 84% of test
+  votes. With its labels the policy loses 1.54 points and saves 29.4%, against 1.57 and 27.3% with the audit's labels.
+- Both boosted cost models stopped at the 1,500-tree cap, so a longer search might do slightly better. The cap was not
+  raised after the fact.
+- Refitting the preference models in a second folder gave bit-identical predictions.
+
 ### Rebuild from an empty clone
 
 On 2026-12-30 the audit, replay, report and diagnostics steps ran in a fresh clone with a new environment and new downloads.

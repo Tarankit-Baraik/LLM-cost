@@ -1,0 +1,328 @@
+{
+ "task": "preference",
+ "test_rows": 40688,
+ "winner": "blend",
+ "reference": "bt_embedding",
+ "best_tree": "catboost",
+ "beats_baseline": true,
+ "models": [
+  {
+   "model": "bt_leaderboard",
+   "name": "Leaderboard, frozen",
+   "baseline": true,
+   "validation_loss": 0.6689470592168214,
+   "log_loss": 0.6684295981723168,
+   "roc_auc": 0.6733698846255851,
+   "pr_auc": 0.6572359417714032,
+   "precision": 0.6222342880412651,
+   "recall": 0.6266147221652655,
+   "f1": 0.6244168227481696,
+   "accuracy": 0.6236735250963934,
+   "brier": 0.1679417952483705,
+   "calibration_error": 0.005415592466797261,
+   "roc_auc_interval": [
+    0.6676426995862746,
+    0.6785086271630717
+   ],
+   "gain_over_baseline": [
+    -0.0029656954537164255,
+    -0.0035568621413418922,
+    -0.002360309524797079
+   ],
+   "params": {
+    "ridge": 1
+   },
+   "fit_seconds": 0.1
+  },
+  {
+   "model": "bt_prompt_type",
+   "name": "Prompt-type table (v1)",
+   "baseline": true,
+   "validation_loss": 0.6686688704731837,
+   "log_loss": 0.6678162646023524,
+   "roc_auc": 0.6746817164218517,
+   "pr_auc": 0.6600143022164724,
+   "precision": 0.62354059190877,
+   "recall": 0.6278449866721345,
+   "f1": 0.6256853863706024,
+   "accuracy": 0.6249701436516873,
+   "brier": 0.167658960947046,
+   "calibration_error": 0.007236659141015926,
+   "roc_auc_interval": [
+    0.6689744907824134,
+    0.6796854569187887
+   ],
+   "gain_over_baseline": [
+    -0.002352361883751992,
+    -0.0029446842363377032,
+    -0.0017270595720132815
+   ],
+   "params": {
+    "ridge": 100
+   },
+   "fit_seconds": 0.4
+  },
+  {
+   "model": "bt_embedding",
+   "name": "Embedding router (v1)",
+   "baseline": true,
+   "validation_loss": 0.6662881222171898,
+   "log_loss": 0.6654639027186006,
+   "roc_auc": 0.6806824949261975,
+   "pr_auc": 0.6675997504200458,
+   "precision": 0.6293957909029192,
+   "recall": 0.6336545690656824,
+   "f1": 0.6315180000681175,
+   "accuracy": 0.6308390486914389,
+   "brier": 0.16658068519723596,
+   "calibration_error": 0.004625448553431211,
+   "roc_auc_interval": [
+    0.6750851555299775,
+    0.6858375596379112
+   ],
+   "gain_over_baseline": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": {
+    "ridge": 1000
+   },
+   "fit_seconds": 1.64
+  },
+  {
+   "model": "bt_daily",
+   "name": "Leaderboard, refitted daily",
+   "baseline": true,
+   "validation_loss": 0.6688662463518785,
+   "log_loss": 0.666763449011053,
+   "roc_auc": 0.6791253628206361,
+   "pr_auc": 0.6622529832608395,
+   "precision": 0.6306880482456141,
+   "recall": 0.6290069031508441,
+   "f1": 0.6298463538993259,
+   "accuracy": 0.6309072917732965,
+   "brier": 0.16713444781098555,
+   "calibration_error": 0.005992834063738494,
+   "roc_auc_interval": [
+    0.6733781598283346,
+    0.6846698994047353
+   ],
+   "gain_over_baseline": [
+    -0.0012995462924525818,
+    -0.0021289414971063054,
+    -0.0004915129802014097
+   ],
+   "params": {},
+   "fit_seconds": null
+  },
+  {
+   "model": "linear",
+   "name": "Linear",
+   "baseline": false,
+   "validation_loss": 0.6677368156679028,
+   "log_loss": 0.665570223668603,
+   "roc_auc": 0.6819081791464968,
+   "pr_auc": 0.6663731086307259,
+   "precision": 0.6317885341572262,
+   "recall": 0.6289385551226847,
+   "f1": 0.6303603233319633,
+   "accuracy": 0.6317603302965162,
+   "brier": 0.16658914405107683,
+   "calibration_error": 0.006399686314671944,
+   "roc_auc_interval": [
+    0.6768633556261473,
+    0.6866700724366529
+   ],
+   "gain_over_baseline": [
+    -0.00010632095000251322,
+    -0.0007727771193294005,
+    0.0005620541856409118
+   ],
+   "params": {
+    "alpha": 0.0037665768415992965,
+    "trees": null
+   },
+   "fit_seconds": 0.36,
+   "size_mb": 0.0,
+   "latency_ms_p50": 5.534,
+   "latency_ms_p95": 5.683
+  },
+  {
+   "model": "lightgbm",
+   "name": "LightGBM",
+   "baseline": false,
+   "validation_loss": 0.6659435309287765,
+   "log_loss": 0.6634013521907407,
+   "roc_auc": 0.6875872687798222,
+   "pr_auc": 0.6730923759595454,
+   "precision": 0.6344832325453545,
+   "recall": 0.6310573439956257,
+   "f1": 0.6327656512353081,
+   "accuracy": 0.6343194458661753,
+   "brier": 0.16558936423716172,
+   "calibration_error": 0.0064516537589710795,
+   "roc_auc_interval": [
+    0.6821847318090805,
+    0.6926332902973342
+   ],
+   "gain_over_baseline": [
+    0.0020625505278597488,
+    0.0013052601851550592,
+    0.002818363399977308
+   ],
+   "params": {
+    "learning_rate": 0.023187220491666924,
+    "num_leaves": 39,
+    "min_child_samples": 125,
+    "feature_fraction": 0.9631292001916613,
+    "bagging_fraction": 0.8309274686138934,
+    "lambda_l2": 6.528717673163779,
+    "trees": 235
+   },
+   "fit_seconds": 6.72,
+   "size_mb": 0.49,
+   "latency_ms_p50": 6.488,
+   "latency_ms_p95": 6.652
+  },
+  {
+   "model": "xgboost",
+   "name": "XGBoost",
+   "baseline": false,
+   "validation_loss": 0.666174731673519,
+   "log_loss": 0.6634000285366747,
+   "roc_auc": 0.6871906420428227,
+   "pr_auc": 0.6728070984087502,
+   "precision": 0.6370074950147837,
+   "recall": 0.6331761328685668,
+   "f1": 0.6350860355110715,
+   "accuracy": 0.6367420752721192,
+   "brier": 0.16560234105703994,
+   "calibration_error": 0.007293171527509557,
+   "roc_auc_interval": [
+    0.6819637969720105,
+    0.6920931894688884
+   ],
+   "gain_over_baseline": [
+    0.002063874181925848,
+    0.0012937359446442607,
+    0.0028448243534489855
+   ],
+   "params": {
+    "learning_rate": 0.022197484831520266,
+    "max_depth": 8,
+    "min_child_weight": 41,
+    "colsample_bytree": 0.6039989982997208,
+    "subsample": 0.983668546784447,
+    "reg_lambda": 0.3305595208775406,
+    "trees": 201
+   },
+   "fit_seconds": 10.98,
+   "size_mb": 0.69,
+   "latency_ms_p50": 11.388,
+   "latency_ms_p95": 11.69
+  },
+  {
+   "model": "catboost",
+   "name": "CatBoost",
+   "baseline": false,
+   "validation_loss": 0.6658716789443213,
+   "log_loss": 0.6632166020998561,
+   "roc_auc": 0.6880183373158308,
+   "pr_auc": 0.6741643181292829,
+   "precision": 0.6350229782563962,
+   "recall": 0.6327660446996104,
+   "f1": 0.6338925025676139,
+   "accuracy": 0.6351042413075374,
+   "brier": 0.16550031093959233,
+   "calibration_error": 0.007412061823362818,
+   "roc_auc_interval": [
+    0.6825265720565254,
+    0.6927122056409519
+   ],
+   "gain_over_baseline": [
+    0.00224730061874429,
+    0.0014894173977868463,
+    0.002990389023667843
+   ],
+   "params": {
+    "learning_rate": 0.03233457863693968,
+    "depth": 8,
+    "l2_leaf_reg": 20.801099589882547,
+    "rsm": 0.491719906207892,
+    "trees": 443
+   },
+   "fit_seconds": 21.37,
+   "size_mb": 0.86,
+   "latency_ms_p50": 9.41,
+   "latency_ms_p95": 9.643
+  },
+  {
+   "model": "mlp",
+   "name": "Neural network",
+   "baseline": false,
+   "validation_loss": 0.6658994293093327,
+   "log_loss": 0.663537501296227,
+   "roc_auc": 0.6882662758888183,
+   "pr_auc": 0.6745456054939222,
+   "precision": 0.6345073317801836,
+   "recall": 0.6329027407559292,
+   "f1": 0.6337040205303678,
+   "accuracy": 0.6347289043573208,
+   "brier": 0.16564146839319976,
+   "calibration_error": 0.013139320133435021,
+   "roc_auc_interval": [
+    0.6825689414749982,
+    0.6931392312409534
+   ],
+   "gain_over_baseline": [
+    0.0019264014223733825,
+    0.0011879239906913547,
+    0.0026528516739558286
+   ],
+   "params": {
+    "width": 16,
+    "layers": 2,
+    "alpha": 0.7776492451078378,
+    "learning_rate": 0.0019280284410033446,
+    "trees": 15
+   },
+   "fit_seconds": 2.05,
+   "size_mb": 0.05,
+   "latency_ms_p50": 5.75,
+   "latency_ms_p95": 5.898
+  },
+  {
+   "model": "blend",
+   "name": "Blend of five",
+   "baseline": false,
+   "validation_loss": 0.6653530566987221,
+   "log_loss": 0.662525497651157,
+   "roc_auc": 0.6895287467726794,
+   "pr_auc": 0.6758853560753978,
+   "precision": 0.6358147512864494,
+   "recall": 0.6333811769530449,
+   "f1": 0.6345956310347188,
+   "accuracy": 0.6358549152079708,
+   "brier": 0.16518695187165755,
+   "calibration_error": 0.006955478875454971,
+   "roc_auc_interval": [
+    0.6839362098904931,
+    0.6941744282311947
+   ],
+   "gain_over_baseline": [
+    0.0029384050674434695,
+    0.002237109699768882,
+    0.0036718939798535103
+   ],
+   "params": {
+    "linear": 0.0,
+    "lightgbm": 0.2817,
+    "xgboost": 0.0229,
+    "catboost": 0.228,
+    "mlp": 0.5533
+   },
+   "fit_seconds": null
+  }
+ ]
+}

@@ -8,6 +8,7 @@ import pandas as pd
 
 from ..config import ARTIFACTS, CACHE, CFG, RESULTS, ROOT, SEED
 from ..evaluation import analysis, audit
+from ..evaluation import policies as pol
 from ..features import prompt as q
 from ..features.build import load
 from . import bradley_terry as bt
@@ -51,6 +52,7 @@ def main():
     z = q.z_segment(s.v)
     v = d.v[d.train & (d.v.turns == 1)]
     per_char = ((v.in_a + v.in_b) / 2 / v.chars).groupby(v.lang).median()
+    d.enc.type_p = d.enc.en_p = None  # one row per training vote; a live prediction never reads them
     bundle = {
         "encoder": d.enc, "tables": d.tables.last_day(), "weights": weights, "preference": {f: get("preference", f) for f, w in weights.items() if w > 0},
         "explainer": get("preference", tree), "names": {"winner": analysis.NAMES[winner], "explainer": analysis.NAMES[tree], "cost": analysis.NAMES[cost]},
@@ -58,7 +60,9 @@ def main():
         "cost_correction": float(np.expm1(val.y).mean() / np.expm1(val[cost]).mean()), "tokens_per_char": per_char.to_dict(),
         "usd": np.c_[s.usd_in, s.usd_out], "hidden": s.hidden, "allowed": s.eligible(train, held),
         # Version 1's table, used for routing unless the new models passed the routing test.
-        "table": bt.fit(z[train], s.a[train], s.b[train], s.y[train], s.n, ridge), "use_new_models": router["gate"]["passed"],
+        "table": bt.fit(z[train], s.a[train], s.b[train], s.y[train], s.n, ridge),
+        "table_tokens": pol.Market(s.v, s.a, s.b, s.models, np.ones(s.n), train).out,  # visible tokens by model and prompt type
+        "use_new_models": router["gate"]["passed"],
         "lambdas": {str(r["limit"]): r["lambda"] for r in router["scenarios"]["main"] if r["policy"] == "Prompt-type table (v1)"},
         "current": pd.read_parquet(ARTIFACTS / "current_models.parquet"), "votes_until": str(d.v.ts.max().date())}
     joblib.dump(bundle, ROOT / CFG["serving"]["bundle"], compress=3)

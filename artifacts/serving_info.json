@@ -1,0 +1,12 @@
+{
+ "preference_model": "Blend of five",
+ "explained_by": "CatBoost",
+ "cost_model": "LightGBM",
+ "router": "prompt-type table (v1)",
+ "interval": 0.9,
+ "votes_until": "2025-07-24",
+ "token_interval_coverage_on_test": 0.8970063709935306,
+ "token_length_correction": 1.2565776658859624,
+ "median_probability_interval_width_points": 3.978196285701008,
+ "size_mb": 23.86
+}

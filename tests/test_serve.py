@@ -27,8 +27,6 @@ def test_api_and_library_agree(client):
     got = client.post("/predict", json=ASK).json()
     assert got["probability_a"] == pytest.approx(p["probability_a"], abs=0.05)  # only the clock differs
     assert got["prompt_type"] == "code" and got["english"]
-    listed = {c["model"]: c["usd_per_1k_answers"] for c in serve.recommend(ASK["prompt"], when=when)["candidates"]}
-    assert listed[ASK["model_a"]] == pytest.approx(p["answers"][0]["usd_per_1k_answers"])
 
 
 @pytest.mark.parametrize("pool", ["2025", "2026"])
@@ -45,6 +43,16 @@ def test_recommendation_saves_money_when_loss_is_allowed(client, pool):
                                           ({"model_a": ASK["model_b"]}, 422), ({"turns": 0}, 422), ({"extra": 1}, 422), ({"prompt": "x" * 300000}, 413)])
 def test_bad_requests_are_refused(client, change, code):
     assert client.post("/predict", json=ASK | change).status_code == code
+
+
+def test_live_router_is_the_tested_one():
+    b = serve.bundle()
+    r = serve.recommend(ASK["prompt"], when="2025-07-25T12:00:00")
+    assert r["prompt_type"] == "code" and r["english"]
+    assert b["use_new_models"] == (r["method"] == "new models")
+    if not b["use_new_models"]:  # version 1's table was tested with average lengths, not with the new length model
+        got = {c["model"]: c["expected_tokens"] for c in r["candidates"]}
+        assert got == {m: b["table_tokens"][i, 0] for i, m in enumerate(b["tables"].models) if b["allowed"][i]}
 
 
 def test_untested_loss_limit_is_refused(client):

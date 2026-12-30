@@ -1,0 +1,92 @@
+[
+ {
+  "rule": "prompt characters \u2264 8.50",
+  "rows": 1920,
+  "share_pct": 2.361449339532138,
+  "mean_loss": 1.3459412713910388,
+  "loss_vs_average": 2.0422338015985817,
+  "bias_log": 0.12005731087688304,
+  "rmse_log": 1.1601470904118316
+ },
+ {
+  "rule": "prompt characters > 577 and creative probability > 0.02 and English probability > 0.13",
+  "rows": 1633,
+  "share_pct": 2.0084618601333237,
+  "mean_loss": 1.0504512441537404,
+  "loss_vs_average": 1.5938786359711712,
+  "bias_log": 0.09731867520445228,
+  "rmse_log": 1.0249152375458863
+ },
+ {
+  "rule": "prompt characters \u2264 20 and prompt characters > 8.50",
+  "rows": 5519,
+  "share_pct": 6.78793692962389,
+  "mean_loss": 0.9097091463389484,
+  "loss_vs_average": 1.38032677039222,
+  "bias_log": 0.00879921284082019,
+  "rmse_log": 0.9537867404923117
+ },
+ {
+  "rule": "prompt characters > 20 and creative probability > 0.22 and English probability > 0.13 and prompt characters \u2264 577",
+  "rows": 3679,
+  "share_pct": 4.524881312572258,
+  "mean_loss": 0.8692025343063734,
+  "loss_vs_average": 1.3188649711001388,
+  "bias_log": -0.03165164413222578,
+  "rmse_log": 0.9323103208194005
+ },
+ {
+  "rule": "prompt characters > 20 and creative probability \u2264 0.02 and prompt characters \u2264 296 and code probability \u2264 0.06 and English probability > 1.00",
+  "rows": 1948,
+  "share_pct": 2.3958871424003148,
+  "mean_loss": 0.8209906956534229,
+  "loss_vs_average": 1.2457118190071699,
+  "bias_log": 0.03702807352159594,
+  "rmse_log": 0.9060853688551774
+ },
+ {
+  "rule": "prompt characters > 20 and creative probability > 0.02 and English probability > 0.13 and prompt characters \u2264 577 and creative probability \u2264 0.22",
+  "rows": 13377,
+  "share_pct": 16.452660320271566,
+  "mean_loss": 0.6945730451160924,
+  "loss_vs_average": 1.0538948322383577,
+  "bias_log": 0.0022115509440470867,
+  "rmse_log": 0.8334104901644162
+ },
+ {
+  "rule": "prompt characters > 296 and creative probability \u2264 0.02",
+  "rows": 7302,
+  "share_pct": 8.980887019408161,
+  "mean_loss": 0.6580073001217288,
+  "loss_vs_average": 0.9984126191615971,
+  "bias_log": 0.0020482147332749672,
+  "rmse_log": 0.8111764913517457
+ },
+ {
+  "rule": "prompt characters > 20 and creative probability > 0.02 and English probability \u2264 0.13",
+  "rows": 18619,
+  "share_pct": 22.899908985806704,
+  "mean_loss": 0.6367219667152852,
+  "loss_vs_average": 0.9661157959012416,
+  "bias_log": 0.015874230726363143,
+  "rmse_log": 0.7979485990433752
+ },
+ {
+  "rule": "prompt characters > 20 and creative probability \u2264 0.02 and prompt characters \u2264 296 and code probability \u2264 0.06 and English probability \u2264 1.00",
+  "rows": 4641,
+  "share_pct": 5.70806582540034,
+  "mean_loss": 0.5686212620005737,
+  "loss_vs_average": 0.8627847189536344,
+  "bias_log": -0.017423854542395166,
+  "rmse_log": 0.7540697991569306
+ },
+ {
+  "rule": "prompt characters > 20 and creative probability \u2264 0.02 and prompt characters \u2264 296 and code probability > 0.06",
+  "rows": 22668,
+  "share_pct": 27.879861264851304,
+  "mean_loss": 0.4798599762914715,
+  "loss_vs_average": 0.7281047728062571,
+  "bias_log": 0.013331279888771976,
+  "rmse_log": 0.6927192622494855
+ }
+]

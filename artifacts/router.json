@@ -1,0 +1,2838 @@
+{
+ "winner": "Blend of five",
+ "cost_winner": "LightGBM",
+ "reference": "gemini-2.5-pro",
+ "limits": [
+  0.5,
+  1,
+  2,
+  3,
+  5,
+  8
+ ],
+ "main_limit": 2,
+ "scenarios": {
+  "visible": [
+   {
+    "policy": "Prompt-type table (v1)",
+    "limit": 0.5,
+    "lambda": 0.3960129916667938,
+    "loss": [
+     -0.646,
+     -1.401,
+     0.125
+    ],
+    "saved_pct": [
+     11.431,
+     9.326,
+     13.437
+    ],
+    "usd_per_1k": [
+     18.242,
+     17.492,
+     18.958
+    ],
+    "votes": 2938,
+    "utility_gain_points": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "policy": "New preference and cost models",
+    "limit": 0.5,
+    "lambda": 0.3960129916667938,
+    "loss": [
+     1.289,
+     -0.091,
+     2.671
+    ],
+    "saved_pct": [
+     41.12,
+     38.506,
+     43.764
+    ],
+    "usd_per_1k": [
+     12.127,
+     11.767,
+     12.534
+    ],
+    "votes": 2652,
+    "utility_gain_points": [
+     0.486,
+     -0.901,
+     1.929
+    ]
+   },
+   {
+    "policy": "New models, history frozen",
+    "limit": 0.5,
+    "lambda": 0.3960129916667938,
+    "loss": [
+     1.619,
+     0.19,
+     2.977
+    ],
+    "saved_pct": [
+     39.684,
+     37.011,
+     42.318
+    ],
+    "usd_per_1k": [
+     12.423,
+     12.039,
+     12.821
+    ],
+    "votes": 2658,
+    "utility_gain_points": [
+     0.039,
+     -1.333,
+     1.47
+    ]
+   },
+   {
+    "policy": "New preference model only",
+    "limit": 0.5,
+    "lambda": 0.3960129916667938,
+    "loss": [
+     1.68,
+     0.315,
+     2.954
+    ],
+    "saved_pct": [
+     20.286,
+     17.445,
+     22.979
+    ],
+    "usd_per_1k": [
+     16.418,
+     15.741,
+     17.118
+    ],
+    "votes": 2767,
+    "utility_gain_points": [
+     -1.604,
+     -2.852,
+     -0.329
+    ]
+   },
+   {
+    "policy": "New cost model only",
+    "limit": 0.5,
+    "lambda": 0.3960129916667938,
+    "loss": [
+     1.651,
+     0.16,
+     3.101
+    ],
+    "saved_pct": [
+     43.929,
+     41.185,
+     46.451
+    ],
+    "usd_per_1k": [
+     11.548,
+     11.169,
+     11.955
+    ],
+    "votes": 2569,
+    "utility_gain_points": [
+     0.353,
+     -1.175,
+     1.86
+    ]
+   },
+   {
+    "policy": "Leaderboard, refitted daily",
+    "limit": 0.5,
+    "lambda": 0.3960129916667938,
+    "loss": [
+     0.758,
+     -0.318,
+     1.835
+    ],
+    "saved_pct": [
+     19.156,
+     16.859,
+     21.499
+    ],
+    "usd_per_1k": [
+     16.65,
+     15.954,
+     17.372
+    ],
+    "votes": 2805,
+    "utility_gain_points": [
+     -0.775,
+     -1.88,
+     0.16
+    ]
+   },
+   {
+    "policy": "Prompt-type table (v1)",
+    "limit": 1,
+    "lambda": 0.4005231261253357,
+    "loss": [
+     0.08,
+     -0.948,
+     1.089
+    ],
+    "saved_pct": [
+     16.951,
+     14.561,
+     19.391
+    ],
+    "usd_per_1k": [
+     17.105,
+     16.333,
+     17.87
+    ],
+    "votes": 2790,
+    "utility_gain_points": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "policy": "New preference and cost models",
+    "limit": 1,
+    "lambda": 0.4005231261253357,
+    "loss": [
+     1.202,
+     -0.13,
+     2.594
+    ],
+    "saved_pct": [
+     41.618,
+     39.031,
+     44.216
+    ],
+    "usd_per_1k": [
+     12.024,
+     11.663,
+     12.424
+    ],
+    "votes": 2646,
+    "utility_gain_points": [
+     0.913,
+     -0.497,
+     2.371
+    ]
+   },
+   {
+    "policy": "New models, history frozen",
+    "limit": 1,
+    "lambda": 0.4005231261253357,
+    "loss": [
+     1.604,
+     0.215,
+     3.039
+    ],
+    "saved_pct": [
+     40.359,
+     37.686,
+     43.025
+    ],
+    "usd_per_1k": [
+     12.284,
+     11.909,
+     12.68
+    ],
+    "votes": 2654,
+    "utility_gain_points": [
+     0.407,
+     -0.959,
+     1.843
+    ]
+   },
+   {
+    "policy": "New preference model only",
+    "limit": 1,
+    "lambda": 0.4005231261253357,
+    "loss": [
+     1.648,
+     0.337,
+     2.936
+    ],
+    "saved_pct": [
+     20.848,
+     18.053,
+     23.639
+    ],
+    "usd_per_1k": [
+     16.302,
+     15.617,
+     17.002
+    ],
+    "votes": 2752,
+    "utility_gain_points": [
+     -1.246,
+     -2.471,
+     0.134
+    ]
+   },
+   {
+    "policy": "New cost model only",
+    "limit": 1,
+    "lambda": 0.4005231261253357,
+    "loss": [
+     1.895,
+     0.412,
+     3.368
+    ],
+    "saved_pct": [
+     44.802,
+     42.116,
+     47.273
+    ],
+    "usd_per_1k": [
+     11.369,
+     10.981,
+     11.764
+    ],
+    "votes": 2556,
+    "utility_gain_points": [
+     0.482,
+     -1.048,
+     2.029
+    ]
+   },
+   {
+    "policy": "Leaderboard, refitted daily",
+    "limit": 1,
+    "lambda": 0.4005231261253357,
+    "loss": [
+     0.938,
+     -0.166,
+     2.117
+    ],
+    "saved_pct": [
+     20.424,
+     18.137,
+     22.851
+    ],
+    "usd_per_1k": [
+     16.39,
+     15.661,
+     17.101
+    ],
+    "votes": 2788,
+    "utility_gain_points": [
+     -0.571,
+     -1.838,
+     0.549
+    ]
+   },
+   {
+    "policy": "Prompt-type table (v1)",
+    "limit": 2,
+    "lambda": 0.46568533778190613,
+    "loss": [
+     2.095,
+     0.678,
+     3.536
+    ],
+    "saved_pct": [
+     31.617,
+     29.115,
+     34.373
+    ],
+    "usd_per_1k": [
+     14.084,
+     13.387,
+     14.796
+    ],
+    "votes": 2601,
+    "utility_gain_points": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "policy": "New preference and cost models",
+    "limit": 2,
+    "lambda": 0.46568533778190613,
+    "loss": [
+     3.109,
+     1.526,
+     4.686
+    ],
+    "saved_pct": [
+     49.839,
+     47.411,
+     52.221
+    ],
+    "usd_per_1k": [
+     10.331,
+     9.984,
+     10.703
+    ],
+    "votes": 2500,
+    "utility_gain_points": [
+     0.734,
+     -0.839,
+     2.444
+    ]
+   },
+   {
+    "policy": "New models, history frozen",
+    "limit": 2,
+    "lambda": 0.46568533778190613,
+    "loss": [
+     2.467,
+     0.867,
+     4.11
+    ],
+    "saved_pct": [
+     48.531,
+     46.03,
+     51.017
+    ],
+    "usd_per_1k": [
+     10.601,
+     10.251,
+     10.979
+    ],
+    "votes": 2542,
+    "utility_gain_points": [
+     1.25,
+     -0.325,
+     2.972
+    ]
+   },
+   {
+    "policy": "New preference model only",
+    "limit": 2,
+    "lambda": 0.46568533778190613,
+    "loss": [
+     2.431,
+     0.652,
+     4.114
+    ],
+    "saved_pct": [
+     33.014,
+     30.13,
+     35.734
+    ],
+    "usd_per_1k": [
+     13.796,
+     13.139,
+     14.485
+    ],
+    "votes": 2498,
+    "utility_gain_points": [
+     -0.201,
+     -1.716,
+     1.429
+    ]
+   },
+   {
+    "policy": "New cost model only",
+    "limit": 2,
+    "lambda": 0.46568533778190613,
+    "loss": [
+     2.747,
+     0.903,
+     4.345
+    ],
+    "saved_pct": [
+     54.761,
+     52.333,
+     57.06
+    ],
+    "usd_per_1k": [
+     9.317,
+     8.971,
+     9.645
+    ],
+    "votes": 2408,
+    "utility_gain_points": [
+     1.568,
+     -0.017,
+     3.253
+    ]
+   },
+   {
+    "policy": "Leaderboard, refitted daily",
+    "limit": 2,
+    "lambda": 0.46568533778190613,
+    "loss": [
+     4.297,
+     1.918,
+     6.572
+    ],
+    "saved_pct": [
+     62.698,
+     60.53,
+     64.857
+    ],
+    "usd_per_1k": [
+     7.683,
+     7.292,
+     8.118
+    ],
+    "votes": 1945,
+    "utility_gain_points": [
+     0.78,
+     -1.027,
+     2.735
+    ]
+   },
+   {
+    "policy": "Prompt-type table (v1)",
+    "limit": 3,
+    "lambda": 0.4901752769947052,
+    "loss": [
+     2.971,
+     1.226,
+     4.67
+    ],
+    "saved_pct": [
+     47.804,
+     45.261,
+     50.288
+    ],
+    "usd_per_1k": [
+     10.75,
+     10.309,
+     11.204
+    ],
+    "votes": 2397,
+    "utility_gain_points": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "policy": "New preference and cost models",
+    "limit": 3,
+    "lambda": 0.4901752769947052,
+    "loss": [
+     3.077,
+     1.344,
+     4.737
+    ],
+    "saved_pct": [
+     52.986,
+     50.62,
+     55.352
+    ],
+    "usd_per_1k": [
+     9.683,
+     9.343,
+     10.043
+    ],
+    "votes": 2427,
+    "utility_gain_points": [
+     0.416,
+     -1.346,
+     2.327
+    ]
+   },
+   {
+    "policy": "New models, history frozen",
+    "limit": 3,
+    "lambda": 0.4901752769947052,
+    "loss": [
+     2.762,
+     1.068,
+     4.404
+    ],
+    "saved_pct": [
+     51.651,
+     49.197,
+     53.918
+    ],
+    "usd_per_1k": [
+     9.958,
+     9.62,
+     10.329
+    ],
+    "votes": 2478,
+    "utility_gain_points": [
+     0.597,
+     -1.09,
+     2.489
+    ]
+   },
+   {
+    "policy": "New preference model only",
+    "limit": 3,
+    "lambda": 0.4901752769947052,
+    "loss": [
+     2.638,
+     0.707,
+     4.471
+    ],
+    "saved_pct": [
+     37.743,
+     34.717,
+     40.387
+    ],
+    "usd_per_1k": [
+     12.822,
+     12.187,
+     13.524
+    ],
+    "votes": 2387,
+    "utility_gain_points": [
+     -0.683,
+     -2.418,
+     0.985
+    ]
+   },
+   {
+    "policy": "New cost model only",
+    "limit": 3,
+    "lambda": 0.4901752769947052,
+    "loss": [
+     2.84,
+     0.918,
+     4.577
+    ],
+    "saved_pct": [
+     57.744,
+     55.544,
+     59.914
+    ],
+    "usd_per_1k": [
+     8.703,
+     8.367,
+     9.035
+    ],
+    "votes": 2364,
+    "utility_gain_points": [
+     1.134,
+     -0.529,
+     2.852
+    ]
+   },
+   {
+    "policy": "Leaderboard, refitted daily",
+    "limit": 3,
+    "lambda": 0.4901752769947052,
+    "loss": [
+     4.321,
+     1.895,
+     6.557
+    ],
+    "saved_pct": [
+     63.067,
+     60.935,
+     65.193
+    ],
+    "usd_per_1k": [
+     7.607,
+     7.207,
+     8.035
+    ],
+    "votes": 1941,
+    "utility_gain_points": [
+     0.19,
+     -1.435,
+     1.847
+    ]
+   },
+   {
+    "policy": "Prompt-type table (v1)",
+    "limit": 5,
+    "lambda": 0.5236749649047852,
+    "loss": [
+     4.964,
+     2.648,
+     7.183
+    ],
+    "saved_pct": [
+     64.676,
+     62.694,
+     66.612
+    ],
+    "usd_per_1k": [
+     7.275,
+     6.908,
+     7.645
+    ],
+    "votes": 1982,
+    "utility_gain_points": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "policy": "New preference and cost models",
+    "limit": 5,
+    "lambda": 0.5236749649047852,
+    "loss": [
+     3.749,
+     1.856,
+     5.488
+    ],
+    "saved_pct": [
+     57.084,
+     54.753,
+     59.173
+    ],
+    "usd_per_1k": [
+     8.839,
+     8.506,
+     9.168
+    ],
+    "votes": 2376,
+    "utility_gain_points": [
+     0.396,
+     -1.745,
+     2.528
+    ]
+   },
+   {
+    "policy": "New models, history frozen",
+    "limit": 5,
+    "lambda": 0.5236749649047852,
+    "loss": [
+     3.156,
+     1.337,
+     4.812
+    ],
+    "saved_pct": [
+     55.677,
+     53.422,
+     57.854
+    ],
+    "usd_per_1k": [
+     9.129,
+     8.806,
+     9.461
+    ],
+    "votes": 2429,
+    "utility_gain_points": [
+     0.837,
+     -1.252,
+     3.007
+    ]
+   },
+   {
+    "policy": "New preference model only",
+    "limit": 5,
+    "lambda": 0.5236749649047852,
+    "loss": [
+     3.353,
+     1.22,
+     5.321
+    ],
+    "saved_pct": [
+     46.179,
+     43.265,
+     48.871
+    ],
+    "usd_per_1k": [
+     11.085,
+     10.552,
+     11.663
+    ],
+    "votes": 2217,
+    "utility_gain_points": [
+     -0.384,
+     -2.14,
+     1.406
+    ]
+   },
+   {
+    "policy": "New cost model only",
+    "limit": 5,
+    "lambda": 0.5236749649047852,
+    "loss": [
+     3.435,
+     1.486,
+     5.178
+    ],
+    "saved_pct": [
+     61.605,
+     59.546,
+     63.56
+    ],
+    "usd_per_1k": [
+     7.908,
+     7.601,
+     8.217
+    ],
+    "votes": 2316,
+    "utility_gain_points": [
+     1.197,
+     -0.724,
+     3.12
+    ]
+   },
+   {
+    "policy": "Leaderboard, refitted daily",
+    "limit": 5,
+    "lambda": 0.5236749649047852,
+    "loss": [
+     4.182,
+     1.734,
+     6.407
+    ],
+    "saved_pct": [
+     64.095,
+     62.043,
+     66.106
+    ],
+    "usd_per_1k": [
+     7.395,
+     7.013,
+     7.81
+    ],
+    "votes": 1921,
+    "utility_gain_points": [
+     0.719,
+     -0.216,
+     1.67
+    ]
+   },
+   {
+    "policy": "Prompt-type table (v1)",
+    "limit": 8,
+    "lambda": 1.233461707830429,
+    "loss": [
+     5.585,
+     2.983,
+     8.167
+    ],
+    "saved_pct": [
+     85.763,
+     84.787,
+     86.625
+    ],
+    "usd_per_1k": [
+     2.932,
+     2.788,
+     3.088
+    ],
+    "votes": 1606,
+    "utility_gain_points": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "policy": "New preference and cost models",
+    "limit": 8,
+    "lambda": 1.233461707830429,
+    "loss": [
+     5.771,
+     3.091,
+     8.27
+    ],
+    "saved_pct": [
+     86.315,
+     85.427,
+     87.103
+    ],
+    "usd_per_1k": [
+     2.819,
+     2.688,
+     2.953
+    ],
+    "votes": 2050,
+    "utility_gain_points": [
+     -0.046,
+     -1.816,
+     1.521
+    ]
+   },
+   {
+    "policy": "New models, history frozen",
+    "limit": 8,
+    "lambda": 1.233461707830429,
+    "loss": [
+     5.488,
+     2.882,
+     7.985
+    ],
+    "saved_pct": [
+     86.162,
+     85.252,
+     86.954
+    ],
+    "usd_per_1k": [
+     2.85,
+     2.727,
+     2.981
+    ],
+    "votes": 2060,
+    "utility_gain_points": [
+     0.198,
+     -1.525,
+     1.787
+    ]
+   },
+   {
+    "policy": "New preference model only",
+    "limit": 8,
+    "lambda": 1.233461707830429,
+    "loss": [
+     6.587,
+     3.791,
+     9.001
+    ],
+    "saved_pct": [
+     86.856,
+     85.932,
+     87.684
+    ],
+    "usd_per_1k": [
+     2.707,
+     2.575,
+     2.854
+    ],
+    "votes": 1813,
+    "utility_gain_points": [
+     -0.725,
+     -1.997,
+     0.7
+    ]
+   },
+   {
+    "policy": "New cost model only",
+    "limit": 8,
+    "lambda": 1.233461707830429,
+    "loss": [
+     5.729,
+     3.184,
+     8.184
+    ],
+    "saved_pct": [
+     86.673,
+     85.835,
+     87.452
+    ],
+    "usd_per_1k": [
+     2.745,
+     2.62,
+     2.869
+    ],
+    "votes": 2026,
+    "utility_gain_points": [
+     0.087,
+     -1.598,
+     1.641
+    ]
+   },
+   {
+    "policy": "Leaderboard, refitted daily",
+    "limit": 8,
+    "lambda": 1.233461707830429,
+    "loss": [
+     5.639,
+     2.948,
+     8.153
+    ],
+    "saved_pct": [
+     85.109,
+     84.126,
+     86.024
+    ],
+    "usd_per_1k": [
+     3.067,
+     2.92,
+     3.217
+    ],
+    "votes": 1553,
+    "utility_gain_points": [
+     -0.22,
+     -1.066,
+     0.728
+    ]
+   }
+  ],
+  "main": [
+   {
+    "policy": "Prompt-type table (v1)",
+    "limit": 0.5,
+    "lambda": 0.1503416895866394,
+    "loss": [
+     0.923,
+     0.297,
+     1.533
+    ],
+    "saved_pct": [
+     11.04,
+     9.164,
+     13.05
+    ],
+    "usd_per_1k": [
+     47.166,
+     45.159,
+     49.058
+    ],
+    "votes": 3057,
+    "utility_gain_points": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "policy": "New preference and cost models",
+    "limit": 0.5,
+    "lambda": 0.1503416895866394,
+    "loss": [
+     3.041,
+     1.41,
+     4.731
+    ],
+    "saved_pct": [
+     43.816,
+     41.286,
+     46.331
+    ],
+    "usd_per_1k": [
+     29.788,
+     28.741,
+     30.739
+    ],
+    "votes": 2577,
+    "utility_gain_points": [
+     0.494,
+     -1.161,
+     2.108
+    ]
+   },
+   {
+    "policy": "New models, history frozen",
+    "limit": 0.5,
+    "lambda": 0.1503416895866394,
+    "loss": [
+     2.508,
+     0.962,
+     4.058
+    ],
+    "saved_pct": [
+     41.068,
+     38.643,
+     43.647
+    ],
+    "usd_per_1k": [
+     31.246,
+     30.219,
+     32.206
+    ],
+    "votes": 2634,
+    "utility_gain_points": [
+     0.808,
+     -0.814,
+     2.35
+    ]
+   },
+   {
+    "policy": "New preference model only",
+    "limit": 0.5,
+    "lambda": 0.1503416895866394,
+    "loss": [
+     2.342,
+     0.621,
+     4.286
+    ],
+    "saved_pct": [
+     26.295,
+     23.326,
+     29.186
+    ],
+    "usd_per_1k": [
+     39.078,
+     37.218,
+     41.075
+    ],
+    "votes": 2503,
+    "utility_gain_points": [
+     -0.204,
+     -2.13,
+     1.481
+    ]
+   },
+   {
+    "policy": "New cost model only",
+    "limit": 0.5,
+    "lambda": 0.1503416895866394,
+    "loss": [
+     2.098,
+     0.681,
+     3.502
+    ],
+    "saved_pct": [
+     45.482,
+     43.017,
+     47.884
+    ],
+    "usd_per_1k": [
+     28.905,
+     27.95,
+     29.861
+    ],
+    "votes": 2849,
+    "utility_gain_points": [
+     1.57,
+     0.26,
+     2.879
+    ]
+   },
+   {
+    "policy": "Leaderboard, refitted daily",
+    "limit": 0.5,
+    "lambda": 0.1503416895866394,
+    "loss": [
+     0.227,
+     -0.58,
+     1.041
+    ],
+    "saved_pct": [
+     10.128,
+     8.45,
+     12.103
+    ],
+    "usd_per_1k": [
+     47.65,
+     45.602,
+     49.611
+    ],
+    "votes": 2954,
+    "utility_gain_points": [
+     0.623,
+     -0.238,
+     1.452
+    ]
+   },
+   {
+    "policy": "Prompt-type table (v1)",
+    "limit": 1,
+    "lambda": 0.16090577840805054,
+    "loss": [
+     1.213,
+     0.346,
+     2.038
+    ],
+    "saved_pct": [
+     17.336,
+     15.246,
+     19.677
+    ],
+    "usd_per_1k": [
+     43.828,
+     41.899,
+     45.671
+    ],
+    "votes": 2981,
+    "utility_gain_points": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "policy": "New preference and cost models",
+    "limit": 1,
+    "lambda": 0.16090577840805054,
+    "loss": [
+     2.913,
+     1.247,
+     4.713
+    ],
+    "saved_pct": [
+     46.693,
+     44.35,
+     49.049
+    ],
+    "usd_per_1k": [
+     28.263,
+     27.324,
+     29.149
+    ],
+    "votes": 2562,
+    "utility_gain_points": [
+     0.805,
+     -1.039,
+     2.563
+    ]
+   },
+   {
+    "policy": "New models, history frozen",
+    "limit": 1,
+    "lambda": 0.16090577840805054,
+    "loss": [
+     2.885,
+     1.259,
+     4.568
+    ],
+    "saved_pct": [
+     44.428,
+     41.96,
+     46.933
+    ],
+    "usd_per_1k": [
+     29.464,
+     28.539,
+     30.404
+    ],
+    "votes": 2590,
+    "utility_gain_points": [
+     0.639,
+     -1.137,
+     2.321
+    ]
+   },
+   {
+    "policy": "New preference model only",
+    "limit": 1,
+    "lambda": 0.16090577840805054,
+    "loss": [
+     2.74,
+     0.963,
+     4.828
+    ],
+    "saved_pct": [
+     30.054,
+     27.125,
+     32.944
+    ],
+    "usd_per_1k": [
+     37.086,
+     35.257,
+     39.124
+    ],
+    "votes": 2422,
+    "utility_gain_points": [
+     -0.442,
+     -2.59,
+     1.399
+    ]
+   },
+   {
+    "policy": "New cost model only",
+    "limit": 1,
+    "lambda": 0.16090577840805054,
+    "loss": [
+     3.05,
+     1.548,
+     4.514
+    ],
+    "saved_pct": [
+     49.64,
+     47.388,
+     51.918
+    ],
+    "usd_per_1k": [
+     26.701,
+     25.834,
+     27.549
+    ],
+    "votes": 2818,
+    "utility_gain_points": [
+     0.919,
+     -0.491,
+     2.39
+    ]
+   },
+   {
+    "policy": "Leaderboard, refitted daily",
+    "limit": 1,
+    "lambda": 0.16090577840805054,
+    "loss": [
+     0.234,
+     -0.628,
+     1.064
+    ],
+    "saved_pct": [
+     12.529,
+     10.587,
+     14.682
+    ],
+    "usd_per_1k": [
+     46.377,
+     44.359,
+     48.245
+    ],
+    "votes": 2919,
+    "utility_gain_points": [
+     0.569,
+     -0.481,
+     1.55
+    ]
+   },
+   {
+    "policy": "Prompt-type table (v1)",
+    "limit": 2,
+    "lambda": 0.16747501492500305,
+    "loss": [
+     1.572,
+     0.369,
+     2.747
+    ],
+    "saved_pct": [
+     27.292,
+     24.829,
+     29.749
+    ],
+    "usd_per_1k": [
+     38.55,
+     36.652,
+     40.362
+    ],
+    "votes": 2992,
+    "utility_gain_points": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "policy": "New preference and cost models",
+    "limit": 2,
+    "lambda": 0.16747501492500305,
+    "loss": [
+     3.01,
+     1.379,
+     4.855
+    ],
+    "saved_pct": [
+     48.626,
+     46.29,
+     51.003
+    ],
+    "usd_per_1k": [
+     27.238,
+     26.374,
+     28.093
+    ],
+    "votes": 2553,
+    "utility_gain_points": [
+     0.457,
+     -1.354,
+     2.173
+    ]
+   },
+   {
+    "policy": "New models, history frozen",
+    "limit": 2,
+    "lambda": 0.16747501492500305,
+    "loss": [
+     3.318,
+     1.611,
+     5.081
+    ],
+    "saved_pct": [
+     46.315,
+     43.897,
+     48.826
+    ],
+    "usd_per_1k": [
+     28.464,
+     27.56,
+     29.33
+    ],
+    "votes": 2569,
+    "utility_gain_points": [
+     -0.057,
+     -1.827,
+     1.692
+    ]
+   },
+   {
+    "policy": "New preference model only",
+    "limit": 2,
+    "lambda": 0.16747501492500305,
+    "loss": [
+     2.826,
+     0.958,
+     4.849
+    ],
+    "saved_pct": [
+     32.215,
+     29.206,
+     35.161
+    ],
+    "usd_per_1k": [
+     35.939,
+     34.174,
+     37.862
+    ],
+    "votes": 2374,
+    "utility_gain_points": [
+     -0.817,
+     -2.775,
+     1.033
+    ]
+   },
+   {
+    "policy": "New cost model only",
+    "limit": 2,
+    "lambda": 0.16747501492500305,
+    "loss": [
+     3.098,
+     1.564,
+     4.566
+    ],
+    "saved_pct": [
+     52.04,
+     49.821,
+     54.191
+    ],
+    "usd_per_1k": [
+     25.428,
+     24.578,
+     26.3
+    ],
+    "votes": 2812,
+    "utility_gain_points": [
+     0.671,
+     -0.873,
+     2.223
+    ]
+   },
+   {
+    "policy": "Leaderboard, refitted daily",
+    "limit": 2,
+    "lambda": 0.16747501492500305,
+    "loss": [
+     0.865,
+     -0.334,
+     2.003
+    ],
+    "saved_pct": [
+     20.484,
+     18.104,
+     22.794
+    ],
+    "usd_per_1k": [
+     42.159,
+     40.293,
+     44.018
+    ],
+    "votes": 2752,
+    "utility_gain_points": [
+     0.102,
+     -1.358,
+     1.565
+    ]
+   },
+   {
+    "policy": "Prompt-type table (v1)",
+    "limit": 3,
+    "lambda": 0.16858360171318054,
+    "loss": [
+     3.443,
+     1.874,
+     5.084
+    ],
+    "saved_pct": [
+     38.125,
+     35.716,
+     40.695
+    ],
+    "usd_per_1k": [
+     32.806,
+     30.941,
+     34.567
+    ],
+    "votes": 2740,
+    "utility_gain_points": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "policy": "New preference and cost models",
+    "limit": 3,
+    "lambda": 0.16858360171318054,
+    "loss": [
+     3.212,
+     1.532,
+     4.999
+    ],
+    "saved_pct": [
+     49.12,
+     46.797,
+     51.503
+    ],
+    "usd_per_1k": [
+     26.977,
+     26.089,
+     27.813
+    ],
+    "votes": 2553,
+    "utility_gain_points": [
+     1.213,
+     -0.684,
+     3.135
+    ]
+   },
+   {
+    "policy": "New models, history frozen",
+    "limit": 3,
+    "lambda": 0.16858360171318054,
+    "loss": [
+     3.208,
+     1.481,
+     4.97
+    ],
+    "saved_pct": [
+     46.78,
+     44.342,
+     49.297
+    ],
+    "usd_per_1k": [
+     28.217,
+     27.317,
+     29.08
+    ],
+    "votes": 2565,
+    "utility_gain_points": [
+     1.009,
+     -0.785,
+     2.902
+    ]
+   },
+   {
+    "policy": "New preference model only",
+    "limit": 3,
+    "lambda": 0.16858360171318054,
+    "loss": [
+     2.984,
+     1.129,
+     5.088
+    ],
+    "saved_pct": [
+     32.545,
+     29.66,
+     35.535
+    ],
+    "usd_per_1k": [
+     35.765,
+     34.005,
+     37.686
+    ],
+    "votes": 2365,
+    "utility_gain_points": [
+     -0.04,
+     -1.985,
+     1.787
+    ]
+   },
+   {
+    "policy": "New cost model only",
+    "limit": 3,
+    "lambda": 0.16858360171318054,
+    "loss": [
+     3.077,
+     1.547,
+     4.636
+    ],
+    "saved_pct": [
+     52.579,
+     50.454,
+     54.712
+    ],
+    "usd_per_1k": [
+     25.142,
+     24.286,
+     26.014
+    ],
+    "votes": 2807,
+    "utility_gain_points": [
+     1.657,
+     -0.025,
+     3.437
+    ]
+   },
+   {
+    "policy": "Leaderboard, refitted daily",
+    "limit": 3,
+    "lambda": 0.16858360171318054,
+    "loss": [
+     0.962,
+     -0.405,
+     2.233
+    ],
+    "saved_pct": [
+     24.599,
+     22.026,
+     27.103
+    ],
+    "usd_per_1k": [
+     39.977,
+     38.17,
+     41.833
+    ],
+    "votes": 2646,
+    "utility_gain_points": [
+     1.272,
+     -0.526,
+     3.141
+    ]
+   },
+   {
+    "policy": "Prompt-type table (v1)",
+    "limit": 5,
+    "lambda": 0.23159080743789673,
+    "loss": [
+     5.936,
+     3.727,
+     8.134
+    ],
+    "saved_pct": [
+     65.179,
+     62.931,
+     67.455
+    ],
+    "usd_per_1k": [
+     18.462,
+     17.502,
+     19.509
+    ],
+    "votes": 2411,
+    "utility_gain_points": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "policy": "New preference and cost models",
+    "limit": 5,
+    "lambda": 0.23159080743789673,
+    "loss": [
+     4.913,
+     2.684,
+     7.051
+    ],
+    "saved_pct": [
+     65.391,
+     63.505,
+     67.123
+    ],
+    "usd_per_1k": [
+     18.35,
+     17.683,
+     19.048
+    ],
+    "votes": 2341,
+    "utility_gain_points": [
+     1.049,
+     -0.976,
+     3.351
+    ]
+   },
+   {
+    "policy": "New models, history frozen",
+    "limit": 5,
+    "lambda": 0.23159080743789673,
+    "loss": [
+     3.959,
+     1.899,
+     5.977
+    ],
+    "saved_pct": [
+     62.971,
+     61.071,
+     64.868
+    ],
+    "usd_per_1k": [
+     19.633,
+     18.869,
+     20.383
+    ],
+    "votes": 2398,
+    "utility_gain_points": [
+     1.706,
+     -0.312,
+     3.882
+    ]
+   },
+   {
+    "policy": "New preference model only",
+    "limit": 5,
+    "lambda": 0.23159080743789673,
+    "loss": [
+     5.468,
+     3.191,
+     7.783
+    ],
+    "saved_pct": [
+     57.818,
+     55.132,
+     60.238
+    ],
+    "usd_per_1k": [
+     22.365,
+     21.219,
+     23.536
+    ],
+    "votes": 2032,
+    "utility_gain_points": [
+     -0.436,
+     -2.401,
+     1.579
+    ]
+   },
+   {
+    "policy": "New cost model only",
+    "limit": 5,
+    "lambda": 0.23159080743789673,
+    "loss": [
+     5.115,
+     3.252,
+     6.831
+    ],
+    "saved_pct": [
+     68.941,
+     67.361,
+     70.555
+    ],
+    "usd_per_1k": [
+     16.467,
+     15.802,
+     17.103
+    ],
+    "votes": 2715,
+    "utility_gain_points": [
+     1.282,
+     -0.527,
+     3.175
+    ]
+   },
+   {
+    "policy": "Leaderboard, refitted daily",
+    "limit": 5,
+    "lambda": 0.23159080743789673,
+    "loss": [
+     5.342,
+     3.241,
+     7.186
+    ],
+    "saved_pct": [
+     65.609,
+     63.493,
+     67.778
+    ],
+    "usd_per_1k": [
+     18.234,
+     17.165,
+     19.243
+    ],
+    "votes": 2587,
+    "utility_gain_points": [
+     0.647,
+     -1.443,
+     2.844
+    ]
+   },
+   {
+    "policy": "Prompt-type table (v1)",
+    "limit": 8,
+    "lambda": 0.37031927704811096,
+    "loss": [
+     7.541,
+     5.12,
+     9.728
+    ],
+    "saved_pct": [
+     85.676,
+     84.766,
+     86.515
+    ],
+    "usd_per_1k": [
+     7.594,
+     7.26,
+     7.941
+    ],
+    "votes": 2503,
+    "utility_gain_points": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "policy": "New preference and cost models",
+    "limit": 8,
+    "lambda": 0.37031927704811096,
+    "loss": [
+     6.418,
+     3.955,
+     8.753
+    ],
+    "saved_pct": [
+     83.207,
+     82.214,
+     84.154
+    ],
+    "usd_per_1k": [
+     8.903,
+     8.512,
+     9.291
+    ],
+    "votes": 2399,
+    "utility_gain_points": [
+     0.639,
+     -1.712,
+     2.889
+    ]
+   },
+   {
+    "policy": "New models, history frozen",
+    "limit": 8,
+    "lambda": 0.37031927704811096,
+    "loss": [
+     5.419,
+     2.946,
+     7.732
+    ],
+    "saved_pct": [
+     82.273,
+     81.225,
+     83.29
+    ],
+    "usd_per_1k": [
+     9.399,
+     8.983,
+     9.837
+    ],
+    "votes": 2379,
+    "utility_gain_points": [
+     1.454,
+     -0.796,
+     3.825
+    ]
+   },
+   {
+    "policy": "New preference model only",
+    "limit": 8,
+    "lambda": 0.37031927704811096,
+    "loss": [
+     6.974,
+     4.497,
+     9.428
+    ],
+    "saved_pct": [
+     78.912,
+     77.055,
+     80.456
+    ],
+    "usd_per_1k": [
+     11.181,
+     10.486,
+     12.057
+    ],
+    "votes": 2168,
+    "utility_gain_points": [
+     -0.761,
+     -2.999,
+     1.298
+    ]
+   },
+   {
+    "policy": "New cost model only",
+    "limit": 8,
+    "lambda": 0.37031927704811096,
+    "loss": [
+     5.773,
+     3.663,
+     7.739
+    ],
+    "saved_pct": [
+     83.141,
+     82.1,
+     84.14
+    ],
+    "usd_per_1k": [
+     8.939,
+     8.538,
+     9.358
+    ],
+    "votes": 2705,
+    "utility_gain_points": [
+     1.271,
+     -0.125,
+     2.67
+    ]
+   },
+   {
+    "policy": "Leaderboard, refitted daily",
+    "limit": 8,
+    "lambda": 0.37031927704811096,
+    "loss": [
+     7.994,
+     5.624,
+     10.092
+    ],
+    "saved_pct": [
+     89.579,
+     88.841,
+     90.296
+    ],
+    "usd_per_1k": [
+     5.525,
+     5.192,
+     5.878
+    ],
+    "votes": 2785,
+    "utility_gain_points": [
+     0.314,
+     -1.538,
+     2.198
+    ]
+   }
+  ],
+  "high": [
+   {
+    "policy": "Prompt-type table (v1)",
+    "limit": 0.5,
+    "lambda": 0.07013499736785889,
+    "loss": [
+     0.252,
+     -0.514,
+     1.054
+    ],
+    "saved_pct": [
+     4.238,
+     2.886,
+     5.56
+    ],
+    "usd_per_1k": [
+     94.995,
+     90.694,
+     98.929
+    ],
+    "votes": 2981,
+    "utility_gain_points": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "policy": "New preference and cost models",
+    "limit": 0.5,
+    "lambda": 0.07013499736785889,
+    "loss": [
+     2.992,
+     1.247,
+     4.898
+    ],
+    "saved_pct": [
+     51.707,
+     49.343,
+     53.942
+    ],
+    "usd_per_1k": [
+     47.907,
+     46.227,
+     49.491
+    ],
+    "votes": 2499,
+    "utility_gain_points": [
+     0.562,
+     -1.304,
+     2.435
+    ]
+   },
+   {
+    "policy": "New models, history frozen",
+    "limit": 0.5,
+    "lambda": 0.07013499736785889,
+    "loss": [
+     2.563,
+     0.858,
+     4.381
+    ],
+    "saved_pct": [
+     48.621,
+     46.169,
+     50.962
+    ],
+    "usd_per_1k": [
+     50.968,
+     49.175,
+     52.655
+    ],
+    "votes": 2547,
+    "utility_gain_points": [
+     0.777,
+     -0.955,
+     2.599
+    ]
+   },
+   {
+    "policy": "New preference model only",
+    "limit": 0.5,
+    "lambda": 0.07013499736785889,
+    "loss": [
+     2.723,
+     0.883,
+     4.896
+    ],
+    "saved_pct": [
+     40.415,
+     37.799,
+     43.252
+    ],
+    "usd_per_1k": [
+     59.108,
+     56.093,
+     62.403
+    ],
+    "votes": 2360,
+    "utility_gain_points": [
+     0.046,
+     -1.94,
+     1.82
+    ]
+   },
+   {
+    "policy": "New cost model only",
+    "limit": 0.5,
+    "lambda": 0.07013499736785889,
+    "loss": [
+     2.268,
+     0.848,
+     3.688
+    ],
+    "saved_pct": [
+     43.921,
+     41.467,
+     46.337
+    ],
+    "usd_per_1k": [
+     55.63,
+     53.632,
+     57.522
+    ],
+    "votes": 2648,
+    "utility_gain_points": [
+     0.745,
+     -0.884,
+     2.358
+    ]
+   },
+   {
+    "policy": "Leaderboard, refitted daily",
+    "limit": 0.5,
+    "lambda": 0.07013499736785889,
+    "loss": [
+     0.825,
+     0.175,
+     1.505
+    ],
+    "saved_pct": [
+     7.83,
+     6.417,
+     9.383
+    ],
+    "usd_per_1k": [
+     91.432,
+     87.357,
+     95.259
+    ],
+    "votes": 2969,
+    "utility_gain_points": [
+     -0.324,
+     -1.359,
+     0.72
+    ]
+   },
+   {
+    "policy": "Prompt-type table (v1)",
+    "limit": 1,
+    "lambda": 0.07019636034965515,
+    "loss": [
+     0.926,
+     -0.156,
+     2.026
+    ],
+    "saved_pct": [
+     9.971,
+     8.318,
+     11.612
+    ],
+    "usd_per_1k": [
+     89.308,
+     85.141,
+     93.502
+    ],
+    "votes": 2843,
+    "utility_gain_points": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "policy": "New preference and cost models",
+    "limit": 1,
+    "lambda": 0.07019636034965515,
+    "loss": [
+     2.998,
+     1.255,
+     4.913
+    ],
+    "saved_pct": [
+     51.772,
+     49.401,
+     53.993
+    ],
+    "usd_per_1k": [
+     47.842,
+     46.172,
+     49.413
+    ],
+    "votes": 2500,
+    "utility_gain_points": [
+     0.839,
+     -1.133,
+     2.81
+    ]
+   },
+   {
+    "policy": "New models, history frozen",
+    "limit": 1,
+    "lambda": 0.07019636034965515,
+    "loss": [
+     2.539,
+     0.823,
+     4.369
+    ],
+    "saved_pct": [
+     48.652,
+     46.223,
+     50.963
+    ],
+    "usd_per_1k": [
+     50.937,
+     49.174,
+     52.571
+    ],
+    "votes": 2546,
+    "utility_gain_points": [
+     1.08,
+     -0.796,
+     3.007
+    ]
+   },
+   {
+    "policy": "New preference model only",
+    "limit": 1,
+    "lambda": 0.07019636034965515,
+    "loss": [
+     2.734,
+     0.943,
+     4.936
+    ],
+    "saved_pct": [
+     40.451,
+     37.845,
+     43.266
+    ],
+    "usd_per_1k": [
+     59.073,
+     56.059,
+     62.392
+    ],
+    "votes": 2359,
+    "utility_gain_points": [
+     0.315,
+     -1.626,
+     2.113
+    ]
+   },
+   {
+    "policy": "New cost model only",
+    "limit": 1,
+    "lambda": 0.07019636034965515,
+    "loss": [
+     2.328,
+     0.939,
+     3.757
+    ],
+    "saved_pct": [
+     43.99,
+     41.5,
+     46.42
+    ],
+    "usd_per_1k": [
+     55.562,
+     53.545,
+     57.47
+    ],
+    "votes": 2646,
+    "utility_gain_points": [
+     0.967,
+     -0.665,
+     2.584
+    ]
+   },
+   {
+    "policy": "Leaderboard, refitted daily",
+    "limit": 1,
+    "lambda": 0.07019636034965515,
+    "loss": [
+     0.825,
+     0.175,
+     1.505
+    ],
+    "saved_pct": [
+     7.83,
+     6.417,
+     9.383
+    ],
+    "usd_per_1k": [
+     91.432,
+     87.357,
+     95.259
+    ],
+    "votes": 2969,
+    "utility_gain_points": [
+     -0.049,
+     -1.325,
+     1.248
+    ]
+   },
+   {
+    "policy": "Prompt-type table (v1)",
+    "limit": 2,
+    "lambda": 0.07371148467063904,
+    "loss": [
+     1.861,
+     0.33,
+     3.426
+    ],
+    "saved_pct": [
+     31.292,
+     28.507,
+     33.912
+    ],
+    "usd_per_1k": [
+     68.158,
+     64.88,
+     71.548
+    ],
+    "votes": 2603,
+    "utility_gain_points": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "policy": "New preference and cost models",
+    "limit": 2,
+    "lambda": 0.07371148467063904,
+    "loss": [
+     3.228,
+     1.43,
+     5.183
+    ],
+    "saved_pct": [
+     53.92,
+     51.648,
+     56.085
+    ],
+    "usd_per_1k": [
+     45.712,
+     44.071,
+     47.222
+    ],
+    "votes": 2461,
+    "utility_gain_points": [
+     0.288,
+     -1.59,
+     2.282
+    ]
+   },
+   {
+    "policy": "New models, history frozen",
+    "limit": 2,
+    "lambda": 0.07371148467063904,
+    "loss": [
+     2.905,
+     1.22,
+     4.806
+    ],
+    "saved_pct": [
+     51.214,
+     48.868,
+     53.46
+    ],
+    "usd_per_1k": [
+     48.396,
+     46.666,
+     49.962
+    ],
+    "votes": 2501,
+    "utility_gain_points": [
+     0.413,
+     -1.508,
+     2.407
+    ]
+   },
+   {
+    "policy": "New preference model only",
+    "limit": 2,
+    "lambda": 0.07371148467063904,
+    "loss": [
+     2.952,
+     1.082,
+     5.075
+    ],
+    "saved_pct": [
+     43.563,
+     40.728,
+     46.374
+    ],
+    "usd_per_1k": [
+     55.985,
+     53.022,
+     59.151
+    ],
+    "votes": 2274,
+    "utility_gain_points": [
+     -0.194,
+     -2.088,
+     1.568
+    ]
+   },
+   {
+    "policy": "New cost model only",
+    "limit": 2,
+    "lambda": 0.07371148467063904,
+    "loss": [
+     2.405,
+     0.895,
+     3.885
+    ],
+    "saved_pct": [
+     46.911,
+     44.354,
+     49.278
+    ],
+    "usd_per_1k": [
+     52.664,
+     50.758,
+     54.5
+    ],
+    "votes": 2614,
+    "utility_gain_points": [
+     0.598,
+     -1.02,
+     2.275
+    ]
+   },
+   {
+    "policy": "Leaderboard, refitted daily",
+    "limit": 2,
+    "lambda": 0.07371148467063904,
+    "loss": [
+     0.804,
+     0.138,
+     1.49
+    ],
+    "saved_pct": [
+     7.781,
+     6.349,
+     9.325
+    ],
+    "usd_per_1k": [
+     91.48,
+     87.432,
+     95.308
+    ],
+    "votes": 2966,
+    "utility_gain_points": [
+     -0.662,
+     -2.426,
+     1.012
+    ]
+   },
+   {
+    "policy": "Prompt-type table (v1)",
+    "limit": 3,
+    "lambda": 0.08006462454795837,
+    "loss": [
+     2.904,
+     1.009,
+     4.882
+    ],
+    "saved_pct": [
+     47.293,
+     44.763,
+     49.841
+    ],
+    "usd_per_1k": [
+     52.285,
+     49.57,
+     55.065
+    ],
+    "votes": 2366,
+    "utility_gain_points": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "policy": "New preference and cost models",
+    "limit": 3,
+    "lambda": 0.08006462454795837,
+    "loss": [
+     3.416,
+     1.518,
+     5.313
+    ],
+    "saved_pct": [
+     57.405,
+     55.276,
+     59.429
+    ],
+    "usd_per_1k": [
+     42.254,
+     40.672,
+     43.729
+    ],
+    "votes": 2394,
+    "utility_gain_points": [
+     0.292,
+     -1.57,
+     2.145
+    ]
+   },
+   {
+    "policy": "New models, history frozen",
+    "limit": 3,
+    "lambda": 0.08006462454795837,
+    "loss": [
+     3.048,
+     1.227,
+     5.019
+    ],
+    "saved_pct": [
+     54.909,
+     52.786,
+     57.067
+    ],
+    "usd_per_1k": [
+     44.73,
+     43.09,
+     46.188
+    ],
+    "votes": 2436,
+    "utility_gain_points": [
+     0.461,
+     -1.45,
+     2.291
+    ]
+   },
+   {
+    "policy": "New preference model only",
+    "limit": 3,
+    "lambda": 0.08006462454795837,
+    "loss": [
+     3.762,
+     1.777,
+     6.051
+    ],
+    "saved_pct": [
+     50.275,
+     47.524,
+     53.109
+    ],
+    "usd_per_1k": [
+     49.327,
+     46.52,
+     52.15
+    ],
+    "votes": 2190,
+    "utility_gain_points": [
+     -0.621,
+     -2.458,
+     1.099
+    ]
+   },
+   {
+    "policy": "New cost model only",
+    "limit": 3,
+    "lambda": 0.08006462454795837,
+    "loss": [
+     2.552,
+     0.925,
+     4.131
+    ],
+    "saved_pct": [
+     51.524,
+     49.167,
+     53.692
+    ],
+    "usd_per_1k": [
+     48.088,
+     46.255,
+     49.833
+    ],
+    "votes": 2543,
+    "utility_gain_points": [
+     0.689,
+     -0.987,
+     2.445
+    ]
+   },
+   {
+    "policy": "Leaderboard, refitted daily",
+    "limit": 3,
+    "lambda": 0.08006462454795837,
+    "loss": [
+     2.965,
+     1.445,
+     4.624
+    ],
+    "saved_pct": [
+     33.619,
+     30.763,
+     36.222
+    ],
+    "usd_per_1k": [
+     65.849,
+     62.509,
+     69.242
+    ],
+    "votes": 2568,
+    "utility_gain_points": [
+     -1.147,
+     -2.368,
+     0.298
+    ]
+   },
+   {
+    "policy": "Prompt-type table (v1)",
+    "limit": 5,
+    "lambda": 0.11366558074951172,
+    "loss": [
+     4.89,
+     2.326,
+     7.474
+    ],
+    "saved_pct": [
+     72.148,
+     70.328,
+     73.943
+    ],
+    "usd_per_1k": [
+     27.629,
+     26.299,
+     29.183
+    ],
+    "votes": 1868,
+    "utility_gain_points": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "policy": "New preference and cost models",
+    "limit": 5,
+    "lambda": 0.11366558074951172,
+    "loss": [
+     4.818,
+     2.407,
+     7.262
+    ],
+    "saved_pct": [
+     72.439,
+     70.944,
+     73.91
+    ],
+    "usd_per_1k": [
+     27.341,
+     26.167,
+     28.4
+    ],
+    "votes": 2080,
+    "utility_gain_points": [
+     0.105,
+     -1.94,
+     2.138
+    ]
+   },
+   {
+    "policy": "New models, history frozen",
+    "limit": 5,
+    "lambda": 0.11366558074951172,
+    "loss": [
+     4.07,
+     1.872,
+     6.392
+    ],
+    "saved_pct": [
+     69.973,
+     68.253,
+     71.487
+    ],
+    "usd_per_1k": [
+     29.786,
+     28.564,
+     30.943
+    ],
+    "votes": 2164,
+    "utility_gain_points": [
+     0.574,
+     -1.48,
+     2.67
+    ]
+   },
+   {
+    "policy": "New preference model only",
+    "limit": 5,
+    "lambda": 0.11366558074951172,
+    "loss": [
+     4.983,
+     2.622,
+     7.475
+    ],
+    "saved_pct": [
+     72.118,
+     70.271,
+     73.726
+    ],
+    "usd_per_1k": [
+     27.659,
+     26.211,
+     29.139
+    ],
+    "votes": 1823,
+    "utility_gain_points": [
+     -0.096,
+     -2.127,
+     1.809
+    ]
+   },
+   {
+    "policy": "New cost model only",
+    "limit": 5,
+    "lambda": 0.11366558074951172,
+    "loss": [
+     3.336,
+     1.206,
+     5.313
+    ],
+    "saved_pct": [
+     69.443,
+     67.784,
+     71.128
+    ],
+    "usd_per_1k": [
+     30.312,
+     29.03,
+     31.532
+    ],
+    "votes": 2220,
+    "utility_gain_points": [
+     1.249,
+     -0.388,
+     2.907
+    ]
+   },
+   {
+    "policy": "Leaderboard, refitted daily",
+    "limit": 5,
+    "lambda": 0.11366558074951172,
+    "loss": [
+     4.806,
+     2.638,
+     7.071
+    ],
+    "saved_pct": [
+     62.009,
+     59.835,
+     64.136
+    ],
+    "usd_per_1k": [
+     37.687,
+     35.675,
+     39.936
+    ],
+    "votes": 2122,
+    "utility_gain_points": [
+     -1.06,
+     -2.784,
+     0.643
+    ]
+   },
+   {
+    "policy": "Prompt-type table (v1)",
+    "limit": 8,
+    "lambda": 0.3258775770664215,
+    "loss": [
+     6.5,
+     3.882,
+     8.96
+    ],
+    "saved_pct": [
+     88.746,
+     87.897,
+     89.533
+    ],
+    "usd_per_1k": [
+     11.163,
+     10.438,
+     11.842
+    ],
+    "votes": 2059,
+    "utility_gain_points": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "policy": "New preference and cost models",
+    "limit": 8,
+    "lambda": 0.3258775770664215,
+    "loss": [
+     6.659,
+     4.154,
+     9.361
+    ],
+    "saved_pct": [
+     90.523,
+     89.903,
+     91.067
+    ],
+    "usd_per_1k": [
+     9.401,
+     8.983,
+     9.852
+    ],
+    "votes": 2005,
+    "utility_gain_points": [
+     0.415,
+     -1.742,
+     2.55
+    ]
+   },
+   {
+    "policy": "New models, history frozen",
+    "limit": 8,
+    "lambda": 0.3258775770664215,
+    "loss": [
+     6.365,
+     3.78,
+     9.064
+    ],
+    "saved_pct": [
+     90.439,
+     89.845,
+     90.982
+    ],
+    "usd_per_1k": [
+     9.485,
+     9.093,
+     9.936
+    ],
+    "votes": 2035,
+    "utility_gain_points": [
+     0.683,
+     -1.511,
+     2.838
+    ]
+   },
+   {
+    "policy": "New preference model only",
+    "limit": 8,
+    "lambda": 0.3258775770664215,
+    "loss": [
+     7.067,
+     4.549,
+     9.627
+    ],
+    "saved_pct": [
+     84.97,
+     83.786,
+     86.014
+    ],
+    "usd_per_1k": [
+     14.909,
+     14.045,
+     15.929
+    ],
+    "votes": 1910,
+    "utility_gain_points": [
+     -1.787,
+     -3.782,
+     0.18
+    ]
+   },
+   {
+    "policy": "New cost model only",
+    "limit": 8,
+    "lambda": 0.3258775770664215,
+    "loss": [
+     6.443,
+     3.85,
+     8.879
+    ],
+    "saved_pct": [
+     91.68,
+     91.092,
+     92.234
+    ],
+    "usd_per_1k": [
+     8.254,
+     7.788,
+     8.733
+    ],
+    "votes": 2263,
+    "utility_gain_points": [
+     1.006,
+     -0.576,
+     2.65
+    ]
+   },
+   {
+    "policy": "Leaderboard, refitted daily",
+    "limit": 8,
+    "lambda": 0.3258775770664215,
+    "loss": [
+     9.546,
+     7.164,
+     12.025
+    ],
+    "saved_pct": [
+     94.464,
+     93.964,
+     94.944
+    ],
+    "usd_per_1k": [
+     5.492,
+     5.055,
+     5.919
+    ],
+    "votes": 2478,
+    "utility_gain_points": [
+     -1.198,
+     -3.278,
+     0.854
+    ]
+   }
+  ]
+ },
+ "gate": {
+  "utility_gain_points": [
+   0.457,
+   -1.354,
+   2.173
+  ],
+  "passed": false
+ }
+}

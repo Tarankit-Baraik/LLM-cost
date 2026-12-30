@@ -117,16 +117,17 @@ def _tested(r, max_loss):
     ids = np.flatnonzero(b["allowed"])
     ref = ids[b["table"][ids, 0].argmax()]
     if b["use_new_models"]:
-        points = 100 * expit(r.margin(ids, np.full(len(ids), ref))[0])
+        points, (tokens, _, _) = 100 * expit(r.margin(ids, np.full(len(ids), ref))[0]), r.tokens(ids)
     else:
-        z = np.r_[1.0, np.array(SEGMENTS) == f"{r.kind}/{'en' if r.english else 'other'}"]
-        points = 100 * expit((b["table"][ids] - b["table"][ref]) @ z)
+        at = SEGMENTS.index(f"{r.kind}/{'en' if r.english else 'other'}")
+        points = 100 * expit((b["table"][ids] - b["table"][ref]) @ np.r_[1.0, np.eye(len(SEGMENTS))[at]])
+        tokens = b["table_tokens"][ids, at]
     points[ids == ref] = 50.0
-    tokens, _, _ = r.tokens(ids)
     cost = r.usd(ids, tokens)
     table = pd.DataFrame({"model": [names[i] for i in ids], "quality_points_against_best": points - 50, "expected_tokens": tokens, "usd_per_1k_answers": cost})
     return _answer(r, table, (points - b["lambdas"][f"{max_loss:g}"] * cost).argmax(), int(np.flatnonzero(ids == ref)[0]), max_loss,
-                   f"Tested on later votes. Prices of {CFG['routing']['decision_date']}.", "new models" if b["use_new_models"] else "prompt-type table (v1)")
+                   f"Tested on later votes. Prices of {CFG['routing']['decision_date']}." + ("" if b["use_new_models"] else " Token counts are averages for this prompt type."),
+                   "new models" if b["use_new_models"] else "prompt-type table (v1)")
 
 
 def _current(r, max_loss, hidden_ratio):
