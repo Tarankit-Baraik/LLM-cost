@@ -20,7 +20,7 @@ Resume rule: read this file and `git log`, then continue from the first unchecke
 - [x] N4 dashboard
 - [x] N5 API and deployment files
 - [x] N6 report, README, one-command run, full download from scratch
-- [ ] N7 commit authors rewritten
+- [x] N7 commit authors rewritten
 
 ### Version 2 rules, fixed before any version 2 model was trained (2026-12-30)
 
