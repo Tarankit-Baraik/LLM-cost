@@ -121,3 +121,31 @@ The gate also fails with no hidden tokens (-0.02 points) and at five times (+0.0
   bills 2.65 times its visible tokens, DeepSeek R1 3.58 times, Gemini 2.5 Flash 1.07 times. Other reasoning models
   use an assumed 3 times, and results are repeated at 1 and 5 times.
 - `/recommend` API dropped: a static page answers the same question.
+
+## Version 2.1
+
+- [ ] P1 API login, rate limit, metrics
+- [ ] P2 2026 models tested on newer open votes
+- [ ] P3 check for a company's own traffic
+- [ ] P4 tests on every push, daily live check, monthly refresh
+- [ ] P5 UMAP, smaller artifacts
+- [ ] P6 security review
+
+### Rules for the 2026 vote test, fixed before any winner was read (2026-12-31)
+
+LMArena published 6,390 web-development votes from July 2026 (`arena-webdev-preferences`). Only model names, dates and
+counts were looked at before these rules were written.
+
+- **Question:** do published ratings, which drive the 2026 recommendations, predict what people chose?
+- **Ratings used:** the `coding` category, because the recommender uses it for code prompts. The main test takes the last
+  table published before the first vote (2026-06-25), so no later information leaks in. The latest table is a second,
+  weaker check.
+- **Name match:** exact, after removing the `-webdev` ending. If a reasoning setting has no rating of its own, the best-rated
+  setting of the same model stands in. Unnamed (`private-`) models and votes between two settings with one rating are left out.
+- **Ratings carry over** if their log loss beats a coin flip with a 95% interval above zero, over resampled sessions. The
+  formula is the recommender's own, with nothing fitted.
+- **The points limit holds** if the model the rule picks at 5 points loses at most 5 points to the best-rated model, at the
+  upper end of the 95% interval. Strengths for this come from a Bradley-Terry fit on all votes.
+- **Reported without a verdict:** AUC, the slope between rating gap and vote, the limits 2 and 8, and the `overall` rating.
+- **Known limits:** one month, one kind of task (building websites), no ties, and nobody knows how the published votes were
+  selected.
