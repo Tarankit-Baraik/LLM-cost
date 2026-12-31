@@ -6,6 +6,9 @@ will prefer, and how many tokens each will write.
 
 It needs no API key and no GPU. The data are 135,624 human votes, 3,199,860 real chats and 21 dated price lists.
 
+**Live:** [dashboard](https://llm-costs.streamlit.app/) · [API docs](https://llm-cost-api-15qo.onrender.com/docs). The free API
+sleeps when idle, and its first call then takes about a minute.
+
 ## Answer
 
 Pick a better default model first. Routing on top of it adds a small saving, and a router must be re-tuned often.
@@ -190,7 +193,8 @@ Two inputs are committed so you do not have to rebuild them:
 - **The live prompt-type detector differs from the audit's** on 16% of votes. The simple table does as well with either.
 - **The length models stopped at their cap of 1,500 trees.** A longer search might do slightly better.
 - **Live embeddings differ slightly from training ones** (mean cosine similarity 0.996), because 8-bit models depend
-  on what else is in the batch.
+  on what else is in the batch. They can also round differently on another processor: one test prompt scored 57.8% on the
+  live apps and 57.4% on the build machine.
 - **Model matching is by name.** 170 of 437 rated models had no certain price match and are left out, not guessed.
   `artifacts/current_excluded.json` lists them.
 - **Whether a 2026 model bills hidden tokens is read from its name** (for example "thinking" or "high"), so some costs in
