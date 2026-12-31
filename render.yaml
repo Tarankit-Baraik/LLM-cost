@@ -8,3 +8,6 @@ services:
     envVars:
       - key: PORT
         value: 8000
+      # Render makes a random key once. Read it in the service's Environment tab. Several keys: separate them with commas.
+      - key: API_KEYS
+        generateValue: true

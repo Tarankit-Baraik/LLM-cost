@@ -6,7 +6,8 @@ paths:
   cache: data/cache
   results: results          # v1 routing audit
   artifacts: artifacts      # v2 tables and models, read by the dashboard and the API
-  prices: data/prices.csv
+  prices: data/prices.csv   # 2025 models, for the routing audit; stays fixed
+  snapshots: data/price_snapshots.csv   # LiteLLM commit per month, for models on sale now; the refresh adds to it
   catalog: src/data/catalog.csv
 
 data:
@@ -23,9 +24,10 @@ data:
     lmarena-ai/arena-human-preference-140k: cc-by-4.0
     allenai/WildChat-4.8M: odc-by
     lmarena-ai/leaderboard-dataset: cc-by-4.0
+    lmarena-ai/arena-webdev-preferences: cc-by-4.0
 
 embedding:
-  url: "https://huggingface.co/intfloat/multilingual-e5-small/resolve/main/onnx/{}"
+  url: "https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/onnx/{}"   # a fixed version, because the live apps run it
   model: model_qint8_avx512_vnni.onnx
   max_tokens: 128
   directions: 32
@@ -134,12 +136,12 @@ evaluation:
   latency_runs: 200
   min_slice: 200            # smallest slice that gets reported
 
-current_models:             # 2026 ratings joined with current prices; never tested on votes
-  price_date: "2026-12-28"
+current_models:             # 2026 ratings joined with current prices; see votes_2026 for how far they hold
   since: "2025-09-01"       # first month of the shelf-life replay
   limits: [2, 5, 8]
   main_limit: 5
   min_votes: 1000
+  min_kept_share: 0.7       # a refresh that loses more models than this stops instead of publishing
   max_usd: 1000             # per 1M tokens; LiteLLM listed some hosts in the wrong unit until September 2026
   min_table_share: 0.8      # skip publish dates where a category holds fewer models than this share of the overall table
   # prompt type -> leaderboard category
@@ -150,10 +152,34 @@ current_models:             # 2026 ratings joined with current prices; never tes
   makers: {openai: "", anthropic: "", google: gemini, xai: xai, deepseek: deepseek, zai: zai, moonshot: moonshot, alibaba: dashscope,
            meta: meta, mistral: mistral, minimax: minimax, xiaomi: xiaomi_mimo, amazon: "", cohere: ""}
 
+votes_2026:                 # newer open votes on 2026 models: do published ratings predict them?
+  dataset: lmarena-ai/arena-webdev-preferences
+  file: data/preference.parquet
+  expected_votes: 6390
+  draws: 500
+
+own_traffic:                # python -m src.own_traffic your_log.csv
+  sample: 2000              # prompts used for the length and saving checks
+  min_rows: 100             # fewer rows than this are refused
+
+api:
+  per_minute: 30            # calls per key
+  per_day: 2000
+  parallel: 4               # predictions computed at once; more would wait or run out of memory on a small host
+  window: 1000              # latest calls and prompts behind the numbers in /metrics
+  drift_min_prompts: 200
+
+monitor:                    # scripts/check_live.py, daily on GitHub
+  api: https://llm-cost-api-15qo.onrender.com
+  dashboard: https://llm-costs.streamlit.app
+  wake_seconds: 180         # a free service that slept needs about a minute
+  max_seconds: 5            # slowest acceptable answer once awake
+
 serving:
   bundle: artifacts/serving.joblib
   max_prompt_chars: 20000
   max_body_bytes: 200000
   max_turns: 100
   hidden_ratio: 3           # billed over visible output tokens for 2026 reasoning models, unless the caller sets it (v1's assumption)
+  max_hidden_ratio: 50      # real logs of 2026 reached 24
   top_features: 10

@@ -4,6 +4,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from app.common import HUES, colors, frame, read, show, spread
+from src.config import CFG
 
 st.title("Does routing pay off?")
 hidden = st.radio("Hidden reasoning tokens", ["main", "visible", "high"], horizontal=True,
@@ -55,12 +56,32 @@ old = read("shelf_life.json", "results")
 st.write(f"Version 1's replay kept the 2025 models only. By {old['dates'][-1]} these had been withdrawn:")
 st.dataframe(pd.DataFrame(old["retired"], columns=["model", "withdrawn"]), hide_index=True)
 
+st.subheader("Do published ratings predict real votes on 2026 models?")
+new = read("votes_2026.json")
+when = st.radio("Ratings used", list(new["checks"]), horizontal=True, format_func=lambda k: {"before the votes": "Published before the votes (main test)", "latest": "Latest"}[k])
+c = new["checks"][when]
+st.write(f"**Ratings carry over: {'yes' if c['ratings_carry_over'] else 'no'}.** On {c['votes']:,} votes between {c['models']} models, the ratings of {c['ratings']} beat a coin flip by "
+         f"{c['gain'][0]:.3f} log loss [{c['gain'][1]:.3f}, {c['gain'][2]:.3f}]; AUC is {c['auc']:.3f}. Real gaps were {c['slope'][0]:.1f} times as large as the ratings say "
+         f"[{c['slope'][1]:.1f}, {c['slope'][2]:.1f}].")
+main = next(x for x in c["limits"] if x["limit"] == CFG["current_models"]["main_limit"])
+st.write(f"**Points limit of {main['limit']} holds: {'yes' if main['holds'] else 'not shown'}.** The model picked by the rule lost {main['lost'][0]:.1f} points "
+         f"[{main['lost'][1]:.1f}, {main['lost'][2]:.1f}] to {c['best']}. A negative loss is a gain.")
+st.dataframe(spread(pd.DataFrame(c["limits"]), "lost", "points lost on votes").rename(columns={"rating_says": "points lost by rating", "saved_pct": "saved %"}).round(1),
+             hide_index=True, width="stretch")
+m = pd.DataFrame(c["by_model"])
+fig = px.scatter(m, x="rating_says", y="win_rate_against_best", size="votes", size_max=18, hover_name="model", hover_data=["votes"], color_discrete_sequence=HUES,
+                 labels={"rating_says": "Expected win rate by rating, %", "win_rate_against_best": "Win rate on votes, %"}, title=f"Win rate against {c['best']}")
+low, high = m[["rating_says", "win_rate_against_best"]].min().min() - 2, m[["rating_says", "win_rate_against_best"]].max().max() + 2
+show(fig.add_shape(type="line", x0=low, y0=low, x1=high, y1=high, line=dict(dash="dash", color="#8c8c8c")), 460)
+st.caption(f"{new['votes']:,} votes from {new['from']} to {new['to']} in {new['dataset']}. One month, one kind of task (building websites), and nobody knows how the votes were selected. "
+           "On the dashed line, votes agree with the ratings. The rules were fixed before any winner was read; see PROGRESS.md.")
+
 st.subheader("Models on sale now")
 ex = read("current_excluded.json")
-st.caption(f"LMArena ratings of {ex['ratings_date']} with LiteLLM prices of {ex['price_date']}. Ratings-based, not tested on votes. "
+st.caption(f"LMArena ratings of {ex['ratings_date']} with LiteLLM prices of {ex['price_date']}. Based on ratings; the section above shows how far these hold on votes. "
            f"{ex['priced']} models have an exact price match; {len(ex['excluded'])} do not and are listed below.")
 now = read("current_models.parquet")
-cat = st.selectbox("Rating category", [c for c in now if c not in ("model", "organization", "license", "votes", "price_source", "usd_in", "usd_out", "reasoning", "overall_lower", "overall_upper")])
+cat = st.selectbox("Rating category", [c for c in now if c not in ("model", "organization", "license", "votes", "price_source", "usd_in", "usd_out", "reasoning", "overall_lower", "overall_upper", "ratings_date", "price_date")])
 fig = px.scatter(now, x="usd_out", y=cat, log_x=True, hover_name="model", hover_data=["usd_in", "votes"], color_discrete_sequence=HUES,
                  labels={"usd_out": "USD per 1M output tokens", cat: f"Rating: {cat.replace('_', ' ')}"})
 show(fig, 500)

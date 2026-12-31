@@ -24,6 +24,7 @@ STEPS = {
     "analysis": ["src.evaluation.analysis"],
     "router": ["src.evaluation.router"],
     "current": ["src.evaluation.current"],
+    "votes_2026": ["src.evaluation.votes_2026"],
     "export": ["src.models.export"],
 }
 

@@ -10,7 +10,7 @@ RUN uv sync --frozen --no-dev
 COPY config.yaml ./
 COPY src src
 COPY api api
-COPY artifacts/serving.joblib artifacts/serving.joblib
+COPY artifacts/serving.joblib artifacts/current_models.parquet artifacts/votes_2026.json artifacts/training_mix.json artifacts/
 # Bake the embedding model in, so the first request does not wait for a download.
 RUN .venv/bin/python -c "from src.features.prompt import encode; encode(['x'])" && useradd app
 USER app

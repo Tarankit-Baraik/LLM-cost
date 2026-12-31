@@ -1,6 +1,6 @@
 [project]
 name = "llm-cost"
-version = "2.0.0"
+version = "2.1.0"
 description = "Predicts human preference and cost of LLM answers, and audits whether routing between models pays off"
 requires-python = ">=3.12"
 license = "MIT"

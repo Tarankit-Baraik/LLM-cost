@@ -1,6 +1,6 @@
 # Report
 
-Written by `python -m src.pipeline` on 2026-12-30 20:13 UTC, code version `95f43ff`
+Written by `python -m src.pipeline` on 2026-12-31 23:09 UTC, code version `d6c3ed2`
 (`git rev-parse --short HEAD:src`). Do not edit: the next run replaces this file.
 Brackets hold 95% intervals from resampling whole groups of votes.
 
@@ -14,6 +14,8 @@ Brackets hold 95% intervals from resampling whole groups of votes.
    Live recommendations therefore use: prompt-type table (v1).
 4. **How long does a router stay good when new models arrive?** By published ratings, a router set up once is on average 2.9 points behind the best model at the start and
    11.1 points behind after 12 months. Re-tuned monthly it stays at 3.6.
+5. **Do published ratings predict real votes on 2026 models?** **Passed.** On 1,567 website-building votes, ratings published before the votes beat a
+   coin flip by 0.0247 [0.0195, 0.0308] log loss. **Does the 5-point limit hold on those votes?** **Not passed.** The picked model lost -2.1 [-11.5, 7.6] points.
 
 ## Data
 
@@ -123,11 +125,31 @@ Setting: 2 points of quality may be lost, best estimate of hidden tokens, prices
 | New cost model only | 3.10 [1.56, 4.57] | 52.0 [49.8, 54.2]% | 0.67 [-0.87, 2.22] |
 | Leaderboard, refitted daily | 0.86 [-0.33, 2.00] | 20.5 [18.1, 22.8]% | 0.10 [-1.36, 1.56] |
 
+## Models of 2026 on newer votes
+
+6,390 votes from 2026-07-01 to 2026-07-31 (`lmarena-ai/arena-webdev-preferences`), all on building websites. A vote counts when both models have a published `coding` rating.
+
+| Ratings of | Votes | Models | ROC-AUC | Gain over a coin flip (log loss) | Same with `overall` ratings | Real gap per rated gap |
+|---|---|---|---|---|---|---|
+| 2026-06-25 | 1,567 | 33 | 0.654 | 0.0247 [0.0195, 0.0308] | 0.0275 [0.0225, 0.0333] | 2.3 [1.9, 2.7] |
+| 2026-12-28 | 2,965 | 41 | 0.678 | 0.0269 [0.0231, 0.0308] | 0.0286 [0.0245, 0.0327] | 2.9 [2.5, 3.3] |
+
+What the recommender's rule would have picked, against the best-rated model (claude-opus-4-6), with ratings and prices from before the votes:
+
+| Limit, points | Pick | Points lost by rating | Points lost on votes | Saved | Limit holds |
+|---|---|---|---|---|---|
+| 2 | claude-opus-4-6 | 0.0 | 0.0 [0.0, 0.0] | 0% | yes |
+| 5 | claude-sonnet-4-6 | 4.7 | -2.1 [-11.5, 7.6] | 40% | not shown |
+| 8 | mimo-v2.5-pro | 5.2 | 14.9 [3.6, 24.4] | 87% | not shown |
+
+Ratings order the models correctly more often than not, but understate how far apart they are on this task. A real loss can be larger than the one a recommendation shows.
+
 ## Limits
 
 - Version 1 had already used this test period, so it is not fully untouched. The rules in `PROGRESS.md` were fixed before any version 2 model was trained.
 - Votes come from arena visitors in spring and summer 2025. Every voted-on model is from 2025.
-- Recommendations for models on sale now rest on published ratings. They assume all models write equally long answers and have not been tested on votes.
+- Recommendations for models on sale now rest on published ratings. They assume all models write equally long answers. The only vote-level test covers
+  one month and one kind of task, and nobody knows how those votes were selected.
 - Hidden reasoning tokens are measured for 3 models and assumed for the rest. Measure them on your own bills.
 - 3 of the cost models stopped at the cap of 1,500 trees. A longer search might do slightly better.
 - The probability interval covers uncertainty in the fitted model only.

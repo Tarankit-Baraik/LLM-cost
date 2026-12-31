@@ -33,7 +33,8 @@ def usage():
 
 def today():
     t = lb.ratings("latest")
-    index = lb.price_index(C["price_date"])
+    dates = {"ratings_date": str(t.leaderboard_publish_date.max())[:10], "price_date": sources.snapshots().index.max()}
+    index = lb.price_index(dates["price_date"])
     wide = t.pivot(index="model_name", columns="category", values="rating")
     info = t[t.category == "overall"].set_index("model_name")
     rows, out = [], []
@@ -45,9 +46,9 @@ def today():
             continue
         rows.append({"model": name, "organization": r.organization, "license": r.license, "votes": int(r.vote_count), "price_source": hit[1], "usd_in": hit[2],
                      "usd_out": hit[3], "reasoning": lb.is_reasoning(name), "overall_lower": r.rating_lower, "overall_upper": r.rating_upper,
-                     **{c: wide.loc[name].get(c) for c in dict.fromkeys([*C["categories"].values(), *C["extra_categories"]])}})
+                     **{c: wide.loc[name].get(c) for c in dict.fromkeys([*C["categories"].values(), *C["extra_categories"]])}, **dates})
     pd.DataFrame(rows).to_parquet(ARTIFACTS / "current_models.parquet", compression="zstd")
-    save("current_excluded.json", {"ratings_date": str(t.leaderboard_publish_date.max())[:10], "price_date": C["price_date"], "priced": len(rows), "excluded": out})
+    save("current_excluded.json", {**dates, "priced": len(rows), "excluded": out})
 
 
 def snapshots(use):
@@ -57,7 +58,7 @@ def snapshots(use):
     size = t.groupby(["date", "category"]).size().unstack(fill_value=0)
     published = np.sort(size.index[size.min(axis=1) >= C["min_table_share"] * size[C["categories"]["other"]]])
     out = {}
-    for d in sorted(x for x in sources.prices().date.unique() if x >= C["since"]):
+    for d in sorted(x for x in sources.snapshots().index if x >= C["since"]):
         now = t[t.date == published[published <= d][-1]]
         index = lb.price_index(d)
         names = now[["model_name", "organization"]].drop_duplicates()
@@ -71,8 +72,8 @@ def snapshots(use):
     return out
 
 
-def shelf_life():
-    use = usage()
+def shelf_life(use):
+    """`use` comes from usage()."""
     snap, share, rows = snapshots(use), use.share.to_numpy(), []
     dates = list(snap)
 
@@ -108,4 +109,4 @@ def shelf_life():
 
 if __name__ == "__main__":
     today()
-    shelf_life()
+    shelf_life(usage())

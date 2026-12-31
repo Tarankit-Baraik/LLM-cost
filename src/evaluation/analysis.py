@@ -13,7 +13,7 @@ from sklearn.tree import DecisionTreeRegressor
 from ..config import ARTIFACTS, CACHE, CFG, SEED
 from ..features.build import CELLS, F, group_columns, load, provider
 from ..models.families import FAMILIES, TREES, Model, log_loss, loss
-from ..models.train import folds, inputs, save
+from ..models.train import folds, inputs, save, save_table
 from . import metrics as mt
 
 E = CFG["evaluation"]
@@ -219,7 +219,7 @@ def importance(task):
     save_cols = pd.concat([s[keep + ["base"]].assign(rest=s.drop(columns=keep + ["base"]).sum(axis=1)).add_prefix("shap "),
                            x.iloc[r][keep].add_prefix("value ")], axis=1).astype(np.float32)
     save_cols["row"] = t.row.to_numpy()[r]
-    save_cols.reset_index(drop=True).to_parquet(ARTIFACTS / f"shap_{task}.parquet", compression="zstd")
+    save_table(f"shap_{task}.parquet", save_cols.reset_index(drop=True))
     # Permutation: shuffle one feature group (or one feature) and see how much the test loss rises.
     k = np.sort(rng.choice(len(x), min(len(x), 15000), replace=False))
     x, y = x.iloc[k].reset_index(drop=True), y[k]
@@ -245,16 +245,16 @@ def export_predictions():
     """Test predictions with readable groups, for the live threshold slider and the residual plots. No prompt text."""
     d = load()
     t = table("preference", "test")
-    pd.concat([pd.DataFrame({"y": d.y[t.row]}), slice_labels(d, t.row.to_numpy()).drop(columns=["Topic", "Difficulty tags"]).astype("category"),
-               t[models_in("preference")].astype(np.float32).rename(columns=NAMES)], axis=1
-              ).to_parquet(ARTIFACTS / "predictions_preference.parquet", compression="zstd")
+    lab = slice_labels(d, t.row.to_numpy()).drop(columns=["Topic", "Difficulty tags"]).astype("category")
+    save_table("predictions_preference.parquet", pd.concat([
+        pd.DataFrame({"y": d.y[t.row]}), lab, t[models_in("preference")].astype(np.float32).rename(columns=NAMES)], axis=1))
     t = table("cost", "test")
     k = np.sort(np.random.default_rng(SEED).choice(len(t), 30000, replace=False))
     t = t.iloc[k].reset_index(drop=True)
     lab = slice_labels(d, t.row.to_numpy(), pair=False).drop(columns=["Topic", "Difficulty tags"])
     lab["Provider"] = [provider(d.models[i]) for i in t.model]
-    pd.concat([t[["y"]].astype(np.float32), lab.astype("category"), t[models_in("cost")].astype(np.float32).rename(columns=NAMES)], axis=1
-              ).to_parquet(ARTIFACTS / "predictions_cost.parquet", compression="zstd")
+    save_table("predictions_cost.parquet", pd.concat([
+        t[["y"]].astype(np.float32), lab.astype("category"), t[models_in("cost")].astype(np.float32).rename(columns=NAMES)], axis=1))
 
 
 def job(a):

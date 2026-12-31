@@ -165,15 +165,20 @@ def wildchat():
     return paths
 
 
-def build_prices(end="2026-12-28"):
-    """Month-start prices from the git history of LiteLLM's price file. Needs git; writes data/prices.csv."""
-    keys = sorted(set(catalog().price_key))
-    dates = [d.strftime("%Y-%m-%d") for d in pd.date_range("2025-05-01", end, freq="MS")] + [end]
+def price_commits(dates, since):
+    """Last LiteLLM commit before each date. `since` must lie well before the first date. Needs git."""
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run(["git", "clone", "-q", "--bare", "--single-branch", "--filter=tree:0",
-                        "--shallow-since=2025-04-01", f"https://github.com/{LITELLM}", tmp], check=True)
-        sha = {d: subprocess.run(["git", "-C", tmp, "log", "-1", f"--before={d} 00:00:00Z", "--format=%H"],
-                                 check=True, capture_output=True, text=True).stdout.strip() for d in dates}
+                        f"--shallow-since={since}", f"https://github.com/{LITELLM}", tmp], check=True)
+        return {d: subprocess.run(["git", "-C", tmp, "log", "-1", f"--before={d} 00:00:00Z", "--format=%H"],
+                                  check=True, capture_output=True, text=True).stdout.strip() for d in dates}
+
+
+def build_prices(end="2026-12-28"):
+    """Month-start prices of the 2025 models, for the routing audit. Writes data/prices.csv."""
+    keys = sorted(set(catalog().price_key))
+    dates = [d.strftime("%Y-%m-%d") for d in pd.date_range("2025-05-01", end, freq="MS")] + [end]
+    sha = price_commits(dates, "2025-04-01")
 
     def snapshot(d):
         url = f"https://raw.githubusercontent.com/{LITELLM}/{sha[d]}/{PRICE_FILE}"
@@ -195,6 +200,11 @@ def build_prices(end="2026-12-28"):
 
 def prices():
     return pd.read_csv(PRICES)
+
+
+def snapshots():
+    """date -> LiteLLM commit, for the prices of models on sale now. src/refresh.py adds a month at a time."""
+    return pd.read_csv(ROOT / CFG["paths"]["snapshots"]).set_index("date").commit
 
 
 def retirement(p):

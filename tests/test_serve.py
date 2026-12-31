@@ -1,4 +1,6 @@
 """The live functions, the API and every dashboard page, against the committed artifacts."""
+import os
+
 import pytest
 from fastapi.testclient import TestClient
 from streamlit.testing.v1 import AppTest
@@ -12,8 +14,11 @@ ASK = {"prompt": "Write a Python function that merges two sorted lists.", "model
 
 @pytest.fixture(scope="module")
 def client():
+    os.environ["API_KEYS"] = "old-key, test-key"
+    from api import guard
     from api.main import app
-    with TestClient(app) as c:
+    guard.limiter.limits = {60: 10**6}
+    with TestClient(app, headers={"X-API-Key": "test-key"}) as c:
         yield c
 
 
@@ -61,8 +66,46 @@ def test_untested_loss_limit_is_refused(client):
     assert client.post("/recommend", json={"prompt": "hi", "hidden_ratio": 2}).status_code == 422
 
 
-def test_health(client):
-    assert client.get("/health").json()["status"] == "ok"
+def test_health_needs_no_key(client):
+    r = client.get("/health", headers={"X-API-Key": ""})
+    assert r.json()["status"] == "ok" and r.headers["x-content-type-options"] == "nosniff"
+
+
+@pytest.mark.parametrize("path", ["/predict", "/recommend", "/metrics"])
+def test_login(client, path, monkeypatch):
+    call = lambda key: client.request("GET" if path == "/metrics" else "POST", path, json=None if path == "/metrics" else {"prompt": "hi"}, headers={"X-API-Key": key}).status_code
+    assert [call(k) for k in ("", "wrong", "old-key, test-key", "tést".encode())] == [401] * 4
+    assert call("old-key") not in (401, 503) and call("test-key") not in (401, 503)
+    monkeypatch.setenv("API_KEYS", " , ")
+    assert call("") == 503 and call("test-key") == 503  # no key set must close the API, not open it
+
+
+def test_every_route_but_health_and_docs_needs_a_key(client):
+    from api.guard import login
+    from api.main import app
+    open_routes = {r.path for r in app.routes if login not in [d.call for d in getattr(getattr(r, "dependant", None), "dependencies", [])]}
+    assert open_routes == {"/health", "/docs", "/docs/oauth2-redirect", "/redoc", "/openapi.json"}
+
+
+def test_rate_limit(client, monkeypatch):
+    from api import guard
+    monkeypatch.setattr(guard, "limiter", guard.Limiter({60: 2, 86400: 3}))
+    assert [client.get("/metrics").status_code for _ in range(3)] == [200, 200, 429]
+    r = client.get("/metrics")
+    assert 0 < int(r.headers["retry-after"]) <= 61
+    assert client.get("/metrics", headers={"X-API-Key": "old-key"}).status_code == 200  # each key has its own allowance
+    limit = guard.Limiter({60: 2, 86400: 3})
+    assert [limit.wait("a", t) > 0 for t in (0, 1, 2, 60, 61, 62, 86401)] == [False, False, True, False, True, True, False]
+
+
+def test_metrics_count_requests_and_drift_but_no_text(client):
+    before = client.get("/metrics").json()
+    client.post("/recommend", json={"prompt": "a very secret prompt"})
+    client.get("/some/unknown/path")
+    after = client.get("/metrics")
+    assert after.json()["prompts"] == before["prompts"] + 1
+    assert after.json()["requests"]["/recommend 200"] == before["requests"].get("/recommend 200", 0) + 1
+    assert "secret" not in after.text and "unknown" not in after.text and after.json()["server_errors"] == before["server_errors"]
 
 
 @pytest.mark.parametrize("page", sorted(p.name for p in (ROOT / "app").glob("*.py") if p.name != "common.py"))

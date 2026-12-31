@@ -1,0 +1,37 @@
+name: Monthly refresh
+# New ratings and prices for the models on sale now. Nothing goes live until someone merges the branch.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 3 * *"
+permissions:
+  contents: write
+  issues: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+      - run: uv sync --frozen
+      - run: uv run --frozen python -W ignore -m src.refresh | tee "$RUNNER_TEMP/changes.md"
+        shell: bash  # with pipefail, so a failed refresh stops the job
+      - run: uv run --frozen pytest -q
+      - name: Push a branch and open an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          month=$(date -u +%Y-%m)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "refresh-$month"
+          git add artifacts data/price_snapshots.csv docs/REPORT.md
+          git commit -m "Refresh ratings and prices for $month"
+          git push --force origin "refresh-$month"
+          {
+            echo "Review and merge: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...refresh-$month?expand=1"
+            echo
+            cat "$RUNNER_TEMP/changes.md"
+          } > "$RUNNER_TEMP/issue.md"
+          gh issue create --title "Monthly refresh $month is ready" --body-file "$RUNNER_TEMP/issue.md"

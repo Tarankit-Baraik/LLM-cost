@@ -26,7 +26,7 @@ for c, g in zip(cols, ["Prompt type", "Language", "Split"]):
 if len(df) < 20:
     st.info("Fewer than 20 votes match these filters. Select more groups.")
     st.stop()
-numeric = RAW + [c for c in df if c not in GROUPS + RAW and c not in ("Topic", "t-SNE 1", "t-SNE 2")]
+numeric = RAW + [c for c in df if c not in GROUPS + RAW and c not in ("Topic", "t-SNE 1", "t-SNE 2", "UMAP 1", "UMAP 2")]
 
 st.subheader("One variable")
 a, b, c, d = st.columns(4)
@@ -72,10 +72,11 @@ if len(few) > 1:
     show(fig.update_traces(diagonal_visible=False, marker_size=3), 800)
 
 st.subheader("Prompts by meaning")
-way = st.radio("Projection", ["PCA", "t-SNE"], horizontal=True)
+way = st.radio("Projection", ["PCA", "t-SNE", "UMAP"], horizontal=True)
 shade = st.selectbox("Colour points by", ["Prompt type", "Language", "Result"])
-px_, py_ = ("pc_00", "pc_01") if way == "PCA" else ("t-SNE 1", "t-SNE 2")
+px_, py_ = ("pc_00", "pc_01") if way == "PCA" else (f"{way} 1", f"{way} 2")
 only = st.selectbox("Show", ["Everything"] + sorted(df[shade].unique()))
+df = df.join(read("umap.parquet"))
 s = df.dropna(subset=[px_]) if only == "Everything" else df[df[shade] == only].dropna(subset=[px_])
 show(px.scatter(s, x=px_, y=py_, color=shade, color_discrete_map=colors(sorted(df[shade].unique())), hover_data=["Topic"], opacity=0.5,
                 labels={px_: "Component 1", py_: "Component 2"}).update_traces(marker_size=4), 600)

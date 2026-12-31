@@ -1,0 +1,45 @@
+name: Tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 4 * * 1"  # weekly, because new vulnerabilities appear without a push
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        python: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv sync --frozen
+      - run: uv run --frozen pytest -q
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+      - name: Risky code
+        # B608: the SQL is built from settings in config.yaml, never from input.
+        run: uvx bandit@1.9.4 -q -ll -s B608 -r src api app scripts streamlit_app.py
+      - name: Vulnerable packages
+        # Fails on any known vulnerability, except those reviewed in SECURITY.md while no fixed version exists.
+        env:
+          REVIEWED: '["CVE-2026-92786", "CVE-2026-137940"]'
+        run: |
+          uv export --frozen --no-emit-project -q -o requirements.txt
+          uvx pip-audit@2.10.1 --disable-pip -r requirements.txt -f json -o audit.json || true
+          jq --argjson ok "$REVIEWED" '[.dependencies[] | .name as $name | .vulns[]? | select((.fix_versions | length) > 0 or (.id | IN($ok[]) | not)) | {$name, id, fix_versions}]' audit.json | tee open.json
+          jq -e 'length == 0' open.json

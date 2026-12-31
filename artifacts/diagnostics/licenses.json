@@ -1,5 +1,6 @@
 {
  "lmarena-ai/arena-human-preference-140k": "cc-by-4.0",
  "allenai/WildChat-4.8M": "odc-by",
- "lmarena-ai/leaderboard-dataset": "cc-by-4.0"
+ "lmarena-ai/leaderboard-dataset": "cc-by-4.0",
+ "lmarena-ai/arena-webdev-preferences": "cc-by-4.0"
 }

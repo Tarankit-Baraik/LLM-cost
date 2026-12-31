@@ -7,10 +7,11 @@ import pandas as pd
 from scipy.stats import ks_2samp
 from sklearn.manifold import TSNE
 
-from ..config import ARTIFACTS, CFG, RAW, RESULTS, SEED
+from .. import traffic
+from ..config import ARTIFACTS, CACHE, CFG, RAW, RESULTS, SEED
 from ..features.build import CELLS, load, prompt_shape, provider, topic_words
 from ..features.prompt import embed
-from ..models.train import folds, save
+from ..models.train import folds, save, save_table
 from . import sources
 
 D = CFG["diagnostics"]
@@ -35,9 +36,8 @@ def psi(old, new):
     """Population stability index over ten equal-count bins of `old`. Above 0.25 is usually called a large shift."""
     old, new = old[~np.isnan(old)], new[~np.isnan(new)]
     edges = np.unique(np.quantile(old, np.linspace(0, 1, D["drift_bins"] + 1)))[1:-1]
-    share = lambda x: np.maximum(np.bincount(np.searchsorted(edges, x, side="right"), minlength=len(edges) + 1) / len(x), 1e-4)
-    p, q = share(old), share(new)
-    return float(((q - p) * np.log(q / p)).sum())
+    share = lambda x: np.bincount(np.searchsorted(edges, x, side="right"), minlength=len(edges) + 1) / len(x)
+    return traffic.psi(share(old), share(new))
 
 
 def drift(old, new, name):
@@ -47,7 +47,7 @@ def drift(old, new, name):
         s = psi(a, b)
         out.append({"comparison": name, "feature": c, "psi": s, "ks": ks_2samp(a[~np.isnan(a)], b[~np.isnan(b)]).statistic,
                     "mean_before": np.nanmean(a), "mean_after": np.nanmean(b),
-                    "level": "large" if s > D["psi_alert"] else "moderate" if s > D["psi_warn"] else "small"})
+                    "level": traffic.level(s)})
     return out
 
 
@@ -124,7 +124,8 @@ def main():
     n = D["tsne_sample"]
     tsne[:n] = TSNE(2, random_state=SEED, init="pca", perplexity=30).fit_transform(s[pcs].to_numpy()[:n])
     s["t-SNE 1"], s["t-SNE 2"] = tsne.T
-    pd.concat([label, s.drop(columns=pcs[8:])], axis=1).to_parquet(ARTIFACTS / "explore.parquet", compression="zstd")
+    np.save(CACHE / "explore_directions.npy", s[pcs].to_numpy())  # read by scripts/umap_points.py
+    save_table("explore.parquet", pd.concat([label, s.drop(columns=pcs[8:])], axis=1))
     corr = x[d.train].loc[:, ~x.columns.str.startswith("pc_")].corr(method="spearman")
     save("diagnostics/correlation.json", {"features": list(corr), "values": corr.round(3).to_numpy().tolist()})
     words = topic_words(d.v.prompt[d.train], d.topic[d.train])

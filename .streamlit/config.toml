@@ -1,3 +1,6 @@
 # Streamlit defaults, no theme. Usage statistics are off.
 [browser]
 gatherUsageStats = false
+
+[client]
+showErrorDetails = "type"   # visitors see the kind of error, the log has the rest

@@ -6,11 +6,12 @@ import joblib
 import numpy as np
 import pandas as pd
 
+from .. import traffic
 from ..config import ARTIFACTS, CACHE, CFG, RESULTS, ROOT, SEED
 from ..evaluation import analysis, audit
 from ..evaluation import policies as pol
 from ..features import prompt as q
-from ..features.build import load
+from ..features.build import CELLS, load
 from . import bradley_terry as bt
 from .families import Model
 from .train import inputs, save
@@ -25,6 +26,12 @@ def bag(i):
     times = np.bincount(rng.integers(0, g, g), minlength=g)[d.group] * d.train
     x, y = inputs(d, "preference", np.repeat(np.arange(len(times)), times))
     return Model("lightgbm", "preference", best["best_params"], best["trees"]).fit(x, y)
+
+
+def training_mix(d):
+    """What the training prompts looked like, as the live detector sees them. Live traffic is compared with this."""
+    cells = [CELLS[c].split("/") for c in d.cell[d.train]]
+    save("training_mix.json", traffic.shares([traffic.describe(k, lang == "en", n) for (k, lang), n in zip(cells, d.v.chars[d.train])]))
 
 
 def main():
@@ -64,8 +71,9 @@ def main():
         "table_tokens": pol.Market(s.v, s.a, s.b, s.models, np.ones(s.n), train).out,  # visible tokens by model and prompt type
         "use_new_models": router["gate"]["passed"],
         "lambdas": {str(r["limit"]): r["lambda"] for r in router["scenarios"]["main"] if r["policy"] == "Prompt-type table (v1)"},
-        "current": pd.read_parquet(ARTIFACTS / "current_models.parquet"), "votes_until": str(d.v.ts.max().date())}
-    joblib.dump(bundle, ROOT / CFG["serving"]["bundle"], compress=3)
+        "votes_until": str(d.v.ts.max().date())}
+    joblib.dump(bundle, ROOT / CFG["serving"]["bundle"], compress=("xz", 3))
+    training_mix(d)
     save("serving_info.json", {
         "preference_model": bundle["names"]["winner"], "explained_by": bundle["names"]["explainer"], "cost_model": bundle["names"]["cost"],
         "router": "new models" if bundle["use_new_models"] else "prompt-type table (v1)", "interval": M["interval"], "votes_until": bundle["votes_until"],

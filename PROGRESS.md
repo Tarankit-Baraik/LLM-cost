@@ -124,12 +124,12 @@ The gate also fails with no hidden tokens (-0.02 points) and at five times (+0.0
 
 ## Version 2.1
 
-- [ ] P1 API login, rate limit, metrics
-- [ ] P2 2026 models tested on newer open votes
-- [ ] P3 check for a company's own traffic
-- [ ] P4 tests on every push, daily live check, monthly refresh
-- [ ] P5 UMAP, smaller artifacts
-- [ ] P6 security review
+- [x] P1 API login, rate limit, metrics
+- [x] P2 2026 models tested on newer open votes
+- [x] P3 check for a company's own traffic
+- [x] P4 tests on every push, daily live check, monthly refresh
+- [x] P5 UMAP, smaller artifacts
+- [x] P6 security review
 
 ### Rules for the 2026 vote test, fixed before any winner was read (2026-12-31)
 
@@ -149,3 +149,32 @@ counts were looked at before these rules were written.
 - **Reported without a verdict:** AUC, the slope between rating gap and vote, the limits 2 and 8, and the `overall` rating.
 - **Known limits:** one month, one kind of task (building websites), no ties, and nobody knows how the published votes were
   selected.
+
+### Results of the 2026 vote test
+
+| Ratings of | Votes | AUC | Gain over a coin flip (log loss) | Real gap per rated gap |
+|---|---|---|---|---|
+| 2026-06-25 (main test) | 1,567 | 0.654 | 0.0247 [0.0195, 0.0308] | 2.3 [1.9, 2.7] |
+| 2026-12-28 | 2,965 | 0.678 | 0.0269 [0.0231, 0.0308] | 2.9 [2.5, 3.3] |
+
+- **Ratings carry over: passed.** The `overall` ratings do as well as the `coding` ones.
+- **The 5-point limit holds: not passed.** The pick, `claude-sonnet-4-6`, lost -2.1 points [-11.5, 7.6] to `claude-opus-4-6`. The
+  upper end is above 5. With the latest table, the pick `MiMo-V2.5-Pro` lost 12.6 [3.0, 20.8].
+- **First run discarded:** two arguments of the log-loss function were swapped. The sign was an AUC of 0.65 next to a log loss
+  worse than a coin flip, and a slope at the edge of its range. The rules did not change.
+
+### Other results and decisions
+
+- **Own-traffic check, tried on real data:** 900 agent sessions of June to December 2026 (`agent-arena-10k`, one of its files),
+  with characters divided by four as tokens. It flagged a large shift in prompt length. For 11 models the log holds no
+  reasoning text although they reason, so the check now reports them as "not in your bill column" instead of "no hidden
+  tokens". Hidden-token ratios of up to 24 led to a higher input cap (50, was 20). The assumed ratio stays at 3.
+- **Monthly refresh, tried for real:** in a clean copy without the last two months it added December 2026 and found the same
+  LiteLLM commit as the original build.
+- **`artifacts/`: 24.8 MiB, was 29.7.** Tables and the model file are packed better. Every table is equal value by value, and
+  18 test answers are identical.
+- **UMAP** has its own script, because it needs an older numpy than the project.
+- **Not re-run for 2.1:** tuning, fit, analysis and router. Their code changed only in how tables are written.
+- **`caveman learn`** scored the agent set-up of the build machine 78 of 100. Its only reducible finding was one built-in skill
+  of 51 tokens, so nothing was changed.
+- **Left out:** paid hosting and a paid live test of current models.

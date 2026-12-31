@@ -7,12 +7,12 @@ will prefer, and how many tokens each will write.
 It needs no API key and no GPU. The data are 135,624 human votes, 3,199,860 real chats and 21 dated price lists.
 
 **Live:** [dashboard](https://llm-costs.streamlit.app/) · [API docs](https://llm-cost-api-15qo.onrender.com/docs). The free API
-sleeps when idle, and its first call then takes about a minute.
+sleeps when idle, and its first call then takes about a minute. Every call except `/health` needs a key.
 
 ## Answer
 
 Pick a better default model first. Routing on top of it adds a small saving, and a router must be re-tuned often.
-Results are for 2025 models.
+Results are for 2025 models, except the last part.
 
 **Routing audit**
 
@@ -44,6 +44,15 @@ Results are for 2025 models.
 - **Routing with both: not proven better.** Net utility changes by 0.46 points [-1.35, 2.17] against a simple table of
   prompt types. By the rule fixed in advance, live recommendations keep the simple table.
 
+**Models of 2026, tested on 1,567 newer votes**
+
+- **Published ratings carry over.** Ratings from before the votes beat a coin flip by 0.025 log loss [0.019, 0.031], with an
+  AUC of 0.654. The rules were fixed before any winner was read.
+- **They understate the gaps.** On these votes, real gaps were 2.3 times as large as the ratings say [1.9, 2.7].
+- **The promised quality limit is not shown to hold.** At 5 points, the picked model did 2.1 points better than the best-rated
+  one, but the interval reaches 7.6 points worse. At 8 points, the pick lost 14.9 points [3.6, 24.4], not the 5.2 its rating
+  promised. Test a cheaper model on your own traffic before you switch.
+
 Brackets hold 95% intervals. [docs/REPORT.md](docs/REPORT.md) has every number of the model comparison. `docs/index.html`
 has the full routing audit, with switches for traffic mix and hidden tokens. Both are written by the pipeline, and
 neither is a live service.
@@ -55,7 +64,7 @@ Needs Python 3.12 or later, [uv](https://docs.astral.sh/uv/), git, curl and abou
 ```bash
 uv sync
 uv run streamlit run streamlit_app.py          # dashboard, http://localhost:8501
-uv run uvicorn api.main:app --no-access-log    # API, http://localhost:8000/docs
+API_KEYS=my-key uv run uvicorn api.main:app --no-access-log    # API, http://localhost:8000/docs
 uv run pytest -q                               # tests
 uv run python -m src.pipeline                  # rebuild every result from the raw data
 ```
@@ -73,11 +82,11 @@ diagnostics on 2 CPU cores, and 36 for the models on 4.
 |---|---|
 | Overview | The answers, by rules fixed in advance |
 | Data | Raw against cleaned rows, missing values, outliers, splits, drift |
-| Explore | Histogram, density, box and violin plots with log scale and filters; correlation; pair plot; PCA and t-SNE |
+| Explore | Histogram, density, box and violin plots with log scale and filters; correlation; pair plot; PCA, t-SNE and UMAP |
 | Compare models | Metrics, training time and speed; ROC, precision-recall, calibration, gains and lift; ablation; tuning history |
 | Errors | Confusion matrix with a threshold slider; residuals and Q-Q plot; results by segment; worst clusters |
 | Explain | SHAP summary, dependence and single predictions; permutation importance |
-| Router | Routing results, hidden-token scenarios, shelf life, retirements |
+| Router | Routing results, hidden-token scenarios, shelf life, retirements, models of 2026 on newer votes |
 | What-if | Your own prompt: live prediction, interval, reasons, recommended model |
 
 It uses standard Streamlit and Plotly parts and no custom styling. Each page is one short file in `app/`, and none
@@ -86,21 +95,54 @@ contains modelling code.
 ## API
 
 ```bash
-curl -s localhost:8000/recommend -H 'content-type: application/json' \
+curl -s localhost:8000/recommend -H 'X-API-Key: my-key' -H 'content-type: application/json' \
   -d '{"prompt": "Write a Python function that merges two sorted lists.", "max_loss": 5}'
 ```
 
 | Endpoint | Input | Output |
 |---|---|---|
-| `GET /health` | None | Status, router in use, known models |
+| `GET /health` | None, no key | Status, router in use, known models |
+| `GET /metrics` | None | Requests, errors, speed, and drift of the prompts against the training data, since the last start |
 | `POST /predict` | `prompt`, `model_a`, `model_b` | Chance that A wins with a 90% interval, tokens and cost for both, reasons |
 | `POST /recommend` | `prompt`, `max_loss` in points, `pool` (`2025` or `2026`) | Model to use, saving, ranked candidates |
 
-`turns` and `input_tokens` are optional. Prompts are not stored or logged. The API has no login and no rate limit, so
-put it behind your own gateway before you send it private prompts.
+`turns` and `input_tokens` are optional. Prompts are not stored or logged.
 
-The `2025` pool is tested on votes. The `2026` pool covers models on sale on 28 December 2026. It rests on LMArena's
-published ratings and has not been tested on votes.
+**Keys:** the server reads them from the `API_KEYS` environment variable, separated by commas. Without one it refuses every
+call. A missing or wrong key gets status 401. **Limits:** 30 calls per minute and 2,000 per day for each key; above that, status
+429 says how long to wait. `config.yaml` sets both. [SECURITY.md](SECURITY.md) has the security review and the accepted risks.
+
+The `2025` pool is tested on votes. The `2026` pool covers models on sale now and rests on LMArena's published ratings. Each
+answer states the date of its ratings and prices.
+
+## Check it on your own traffic
+
+```bash
+uv run python -m src.own_traffic your_log.csv
+```
+
+The log is a CSV, JSONL or Parquet file with one row per answer: `prompt`, `model` and `output_tokens`, and if you have them
+`billed_output_tokens`, `input_tokens` and `turns`. The check runs on your machine, sends nothing anywhere and prints totals
+only:
+
+- how far your prompts differ from the training data;
+- how many hidden tokens each model really bills;
+- how long your answers are, against the length assumed here;
+- what the recommended models would cost and change in quality, against the models you use now.
+
+## Automation
+
+Three workflows run on GitHub. GitHub e-mails you when a scheduled one fails, and that is the alert.
+
+| Workflow | When | Does |
+|---|---|---|
+| Tests | Every push, every Monday | All tests on Python 3.12 and 3.13, a scan of the code and of all packages |
+| Live check | Every day | Both sites are up, and the API refuses strangers. With a key also: speed, errors and drift |
+| Monthly refresh | The 3rd of each month | New ratings and prices for models on sale now, on a branch, with an issue that lists the changes. Nothing goes live until you merge it |
+
+For the full live check, save the API key on GitHub under **Settings**, **Secrets and variables**, **Actions**, with the name
+`LIVE_API_KEY`. GitHub pauses scheduled workflows after 60 days without a commit. On the free plan `/metrics` starts again at
+zero each time the service sleeps, so drift, which needs 200 prompts, only shows under steady use.
 
 ## Deploy
 
@@ -109,9 +151,9 @@ choose **Create app**, pick this repository, and set the main file to `streamlit
 under advanced settings.
 
 **API on Render:** in the [Render dashboard](https://dashboard.render.com), choose **New**, then **Blueprint**, and
-pick this repository. `render.yaml` does the rest. Under the limits of its free plan (512 MB, 0.1 CPU) the
-container was ready in 28 s and answered in about 0.2 s. It used at most 437 MB in a load test. Free services sleep
-when idle, so a first call takes longer.
+pick this repository. `render.yaml` does the rest and creates a random key, which you find in the service under
+**Environment**, `API_KEYS`. Under the limits of its free plan (512 MB, 0.1 CPU) the container was ready in 30 s and answered
+in about 0.2 s. With 40 calls at once it used at most 439 MB. Free services sleep when idle, so a first call takes longer.
 
 **API anywhere else:**
 
@@ -120,7 +162,7 @@ docker build -t llm-cost .
 ```
 
 ```bash
-docker run -p 8000:8000 llm-cost
+docker run -p 8000:8000 -e API_KEYS=my-key llm-cost
 ```
 
 ## Data and credits
@@ -129,6 +171,7 @@ docker run -p 8000:8000 llm-cost
 |---|---|---|---|
 | [arena-human-preference-140k](https://huggingface.co/datasets/lmarena-ai/arena-human-preference-140k) | LMArena | 135,624 of 135,634 human votes; 10 dropped because a model played itself | Prompts CC-BY-4.0; model outputs under each provider's terms, so outputs are measured but never stored |
 | [leaderboard-dataset](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset) | LMArena | Published ratings, September 2025 to December 2026 | CC-BY-4.0 |
+| [arena-webdev-preferences](https://huggingface.co/datasets/lmarena-ai/arena-webdev-preferences) | LMArena | 6,390 votes of July 2026, to test the 2026 recommendations | CC-BY-4.0 |
 | [WildChat-4.8M](https://huggingface.co/datasets/allenai/WildChat-4.8M) | Allen Institute for AI | All 3,199,860 conversations, for the traffic mix and drift | ODC-BY |
 | [LiteLLM price file](https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json) | BerriAI | Dated snapshots from its git history | MIT |
 | [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small) | intfloat | Prompt embeddings, 8-bit version | MIT |
@@ -167,25 +210,34 @@ terms. The pipeline reads each license from its source and records it in `artifa
 | `src/models/` | Model families, tuning, final fit, export |
 | `src/evaluation/` | Metrics, ablation, SHAP, error analysis, routing audit, reports |
 | `src/serve.py` | The one prediction function behind the API and the dashboard |
-| `src/pipeline.py` | Runs every step in order |
-| `api/`, `app/` | HTTP API and dashboard pages |
+| `src/pipeline.py`, `src/refresh.py` | Runs every step in order; updates only the 2026 ratings and prices |
+| `src/own_traffic.py`, `src/traffic.py` | The check on your own log; drift of prompts |
+| `api/`, `app/` | HTTP API with login and limits; dashboard pages |
+| `.github/workflows/` | Tests, live check, monthly refresh |
 | `artifacts/`, `results/` | Stored results of the models and of the routing audit |
 
-Two inputs are committed so you do not have to rebuild them:
+Four inputs are committed so you do not have to rebuild them:
 
+- `artifacts/umap.parquet`: rebuild with `uv run scripts/umap_points.py` after the diagnostics step
+- `data/price_snapshots.csv`: the price list used for each month; `src/refresh.py` adds to it
 - `data/prices.csv`: rebuild with `uv run python -c "from src.data import sources; sources.build_prices()"`
 - `results/routellm_scores.npy`: rebuild with `uv run scripts/routellm_scores.py` (needs torch, about 30 CPU-minutes)
 
 ## Limits
 
-- **2025 models.** Votes end in July 2025. The 2026 recommendations rest on ratings alone, and assume all models write
-  equally long answers.
+- **2025 models.** The main votes end in July 2025. The 2026 recommendations rest on ratings, and assume all models write
+  equally long answers. Their vote test covers one month and one kind of task, building websites, and nobody knows how those
+  votes were selected.
 - **The test period is not untouched.** The routing audit had already used it before the new models were built.
 - **Not enterprise traffic.** No open dataset has it. WildChat is the closest large public stand-in, and its prompts
   differ clearly from arena prompts.
 - **Preference is not correctness.** Voters also reward style and length.
 - **Hidden tokens are partly assumed.** Measured for three models, set to 3 times the visible tokens for other
-  reasoning models. The 5 times case also replaces the measured values, so read it as an upper bound.
+  reasoning models. The 5 times case also replaces the measured values, so read it as an upper bound for
+  2025 models. Some models of 2026 think far longer: in 900 real sessions of the open
+  [agent-arena-10k](https://huggingface.co/datasets/lmarena-ai/agent-arena-10k) data (CC-BY-4.0), 12 of the 19 models with
+  readable reasoning wrote more than 3 characters in total per visible one, and the highest wrote 24. Set `hidden_ratio` from
+  your own bills.
 - **The 16% saving is slightly optimistic.** It is the best of many settings, picked on the same votes that score it.
   Intervals also treat the trained policies as fixed.
 - **RouteLLM ran in a reduced form:** 8-bit weights and the first 256 tokens of each prompt.
@@ -195,7 +247,7 @@ Two inputs are committed so you do not have to rebuild them:
 - **Live embeddings differ slightly from training ones** (mean cosine similarity 0.996), because 8-bit models depend
   on what else is in the batch. They can also round differently on another processor: one test prompt scored 57.8% on the
   live apps and 57.4% on the build machine.
-- **Model matching is by name.** 170 of 437 rated models had no certain price match and are left out, not guessed.
+- **Model matching is by name.** 170 of 436 rated models had no certain price match and are left out, not guessed.
   `artifacts/current_excluded.json` lists them.
 - **Whether a 2026 model bills hidden tokens is read from its name** (for example "thinking" or "high"), so some costs in
   that pool are too high or too low.

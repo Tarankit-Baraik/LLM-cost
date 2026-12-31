@@ -6,7 +6,7 @@ from collections import defaultdict
 import pandas as pd
 
 from ..config import CFG, RAW
-from .sources import HF, LITELLM, PRICE_FILE, download, prices
+from .sources import HF, LITELLM, PRICE_FILE, download, snapshots
 
 C = CFG["current_models"]
 EFFORT = r"-(max|x-?high|high|medium|low|minimal|none|thinking|reasoning|non-reasoning|non-thinking|no-thinking)(-\d+k)?$"
@@ -33,9 +33,7 @@ def is_reasoning(name):
 
 def price_index(date):
     """normalised model name -> [(LiteLLM key, USD per 1M input, USD per 1M output)] in one monthly snapshot."""
-    p = prices()
-    commit = p.commit[p.date == date].iloc[0]
-    url = f"https://raw.githubusercontent.com/{LITELLM}/{commit}/{PRICE_FILE}"
+    url = f"https://raw.githubusercontent.com/{LITELLM}/{snapshots()[date]}/{PRICE_FILE}"
     snap, out = json.loads(download(url, RAW / f"prices/{date}.json").read_text()), defaultdict(list)
     for k, e in snap.items():
         if isinstance(e, dict) and e.get("mode") in ("chat", "responses") and e.get("input_cost_per_token") and e.get("output_cost_per_token"):

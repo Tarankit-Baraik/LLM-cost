@@ -1,4 +1,5 @@
 """Prompt features: embeddings, and the design matrices of the Bradley-Terry models."""
+import os
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 
@@ -14,6 +15,7 @@ LENGTH_BINS = E["length_bins"]
 
 @lru_cache(1)
 def _session():
+    os.environ["ORT_DISABLE_TELEMETRY"] = "1"  # read at import; the call below alone would come too late
     import onnxruntime as ort
 
     ort.disable_telemetry_events()

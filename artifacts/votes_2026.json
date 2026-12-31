@@ -1,0 +1,658 @@
+{
+ "dataset": "lmarena-ai/arena-webdev-preferences",
+ "votes": 6390,
+ "from": "2026-07-01",
+ "to": "2026-07-31",
+ "checks": {
+  "before the votes": {
+   "ratings": "2026-06-25",
+   "prices": "2026-07-01",
+   "votes": 1567,
+   "models": 33,
+   "auc": 0.6543227379241342,
+   "log_loss": 0.6684274502247429,
+   "coin": 0.6931471805599453,
+   "gain": [
+    0.02471973033520235,
+    0.019466917373235304,
+    0.03077838004728132
+   ],
+   "gain_overall": [
+    0.027487818992272157,
+    0.022450896567200562,
+    0.03328580652433896
+   ],
+   "slope": [
+    2.305362070702343,
+    1.8970818626800445,
+    2.730324410005131
+   ],
+   "ratings_carry_over": true,
+   "best": "claude-opus-4-6",
+   "limits": [
+    {
+     "limit": 2,
+     "pick": "claude-opus-4-6",
+     "rating_says": 0.0,
+     "lost": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "saved_pct": 0.0,
+     "holds": true
+    },
+    {
+     "limit": 5,
+     "pick": "claude-sonnet-4-6",
+     "rating_says": 4.67351394175023,
+     "lost": [
+      -2.1283193063292174,
+      -11.543302544928494,
+      7.638822193403893
+     ],
+     "saved_pct": 40.0,
+     "holds": false
+    },
+    {
+     "limit": 8,
+     "pick": "mimo-v2.5-pro",
+     "rating_says": 5.247703205077386,
+     "lost": [
+      14.886835280620062,
+      3.611092743685817,
+      24.404022590735025
+     ],
+     "saved_pct": 87.18372586500175,
+     "holds": false
+    }
+   ],
+   "by_model": [
+    {
+     "model": "claude-fable-5",
+     "rating": 1530.51565873106,
+     "votes": 224,
+     "win_rate_against_best": 64.55546678889455,
+     "rating_says": 49.410846535759234
+    },
+    {
+     "model": "claude-haiku-4-5-20251001",
+     "rating": 1449.8416244275174,
+     "votes": 152,
+     "win_rate_against_best": 14.822034245027755,
+     "rating_says": 38.037324337416315
+    },
+    {
+     "model": "claude-opus-4-6",
+     "rating": 1534.6097057877816,
+     "votes": 192,
+     "win_rate_against_best": 50.0,
+     "rating_says": 50.0
+    },
+    {
+     "model": "claude-opus-4-6-thinking",
+     "rating": 1533.4467078762307,
+     "votes": 164,
+     "win_rate_against_best": 44.60010368384671,
+     "rating_says": 49.83263177172111
+    },
+    {
+     "model": "claude-opus-4-7",
+     "rating": 1517.278439439893,
+     "votes": 173,
+     "win_rate_against_best": 57.656239301211386,
+     "rating_says": 47.50789701355992
+    },
+    {
+     "model": "claude-opus-4-7-thinking",
+     "rating": 1520.191261853937,
+     "votes": 173,
+     "win_rate_against_best": 50.525863069031374,
+     "rating_says": 47.926209490821975
+    },
+    {
+     "model": "claude-opus-4-8",
+     "rating": 1494.7610529803744,
+     "votes": 171,
+     "win_rate_against_best": 40.04447258810962,
+     "rating_says": 44.29033214312968
+    },
+    {
+     "model": "claude-opus-4-8-thinking",
+     "rating": 1493.736129181848,
+     "votes": 163,
+     "win_rate_against_best": 48.80334329339532,
+     "rating_says": 44.1448065938718
+    },
+    {
+     "model": "claude-sonnet-4-6",
+     "rating": 1502.039731442389,
+     "votes": 181,
+     "win_rate_against_best": 52.12831930632922,
+     "rating_says": 45.32648605824977
+    },
+    {
+     "model": "deepseek-v4-flash",
+     "rating": 1452.1988406661512,
+     "votes": 221,
+     "win_rate_against_best": 41.19572351223794,
+     "rating_says": 38.35765175176367
+    },
+    {
+     "model": "deepseek-v4-flash-thinking",
+     "rating": 1437.5058516676668,
+     "votes": 164,
+     "win_rate_against_best": 28.912763416839933,
+     "rating_says": 36.37847234961203
+    },
+    {
+     "model": "deepseek-v4-pro",
+     "rating": 1468.3905728870936,
+     "votes": 158,
+     "win_rate_against_best": 23.61307113574568,
+     "rating_says": 40.584040495606224
+    },
+    {
+     "model": "deepseek-v4-pro-thinking",
+     "rating": 1455.8723019080444,
+     "votes": 159,
+     "win_rate_against_best": 30.985124520273782,
+     "rating_says": 38.85885818228643
+    },
+    {
+     "model": "gemini-3-flash (thinking-minimal)",
+     "rating": 1438.4325507857084,
+     "votes": 137,
+     "win_rate_against_best": 25.822236882049328,
+     "rating_says": 36.50202659091623
+    },
+    {
+     "model": "gemini-3.1-flash-lite-preview",
+     "rating": 1399.3957372912503,
+     "votes": 34,
+     "win_rate_against_best": 8.594343942595664,
+     "rating_says": 31.467470834025175
+    },
+    {
+     "model": "gemini-3.1-pro-preview",
+     "rating": 1486.1714990246842,
+     "votes": 615,
+     "win_rate_against_best": 46.31028401036529,
+     "rating_says": 43.073997054792954
+    },
+    {
+     "model": "gemini-3.5-flash",
+     "rating": 1491.6308261144786,
+     "votes": 732,
+     "win_rate_against_best": 51.955007220544815,
+     "rating_says": 43.846199498743154
+    },
+    {
+     "model": "gpt-5.4",
+     "rating": 1481.1603560908366,
+     "votes": 30,
+     "win_rate_against_best": 20.367427439461753,
+     "rating_says": 42.368132320408655
+    },
+    {
+     "model": "gpt-5.4-high",
+     "rating": 1495.02550099058,
+     "votes": 135,
+     "win_rate_against_best": 24.496394765538582,
+     "rating_says": 44.32789625911588
+    },
+    {
+     "model": "gpt-5.4-mini-high",
+     "rating": 1439.4975950678552,
+     "votes": 145,
+     "win_rate_against_best": 25.65893558020565,
+     "rating_says": 36.6442458428993
+    },
+    {
+     "model": "gpt-5.5",
+     "rating": 1479.3588696230202,
+     "votes": 189,
+     "win_rate_against_best": 31.464564762687115,
+     "rating_says": 42.115120247541235
+    },
+    {
+     "model": "gpt-5.5-high",
+     "rating": 1492.825111922752,
+     "votes": 360,
+     "win_rate_against_best": 40.70474116882586,
+     "rating_says": 44.01553855762321
+    },
+    {
+     "model": "grok-4.20-beta-0309-reasoning",
+     "rating": 1461.0651114560171,
+     "votes": 150,
+     "win_rate_against_best": 17.23943385504878,
+     "rating_says": 39.57137970425478
+    },
+    {
+     "model": "grok-4.3",
+     "rating": 1416.2352791050816,
+     "votes": 352,
+     "win_rate_against_best": 36.35942208864192,
+     "rating_says": 33.59448986308397
+    },
+    {
+     "model": "kimi-k2.5-thinking",
+     "rating": 1474.5532721436298,
+     "votes": 130,
+     "win_rate_against_best": 27.02944021968885,
+     "rating_says": 41.442248369727274
+    },
+    {
+     "model": "kimi-k2.6",
+     "rating": 1484.0013937470712,
+     "votes": 52,
+     "win_rate_against_best": 35.28583358189,
+     "rating_says": 42.76795498448114
+    },
+    {
+     "model": "mimo-v2.5",
+     "rating": 1468.755641365833,
+     "votes": 164,
+     "win_rate_against_best": 23.83955840558767,
+     "rating_says": 40.63472488472089
+    },
+    {
+     "model": "mimo-v2.5-pro",
+     "rating": 1498.010146310741,
+     "votes": 188,
+     "win_rate_against_best": 35.11316471937994,
+     "rating_says": 44.752296794922614
+    },
+    {
+     "model": "minimax-m2.7",
+     "rating": 1453.1582523900502,
+     "votes": 144,
+     "win_rate_against_best": 24.86083437653605,
+     "rating_says": 38.48832002003439
+    },
+    {
+     "model": "minimax-m3",
+     "rating": 1477.0426512389672,
+     "votes": 193,
+     "win_rate_against_best": 36.75902301856047,
+     "rating_says": 41.79042523527119
+    },
+    {
+     "model": "mistral-medium-3.5",
+     "rating": 1458.4015218332313,
+     "votes": 106,
+     "win_rate_against_best": 18.553277335844147,
+     "rating_says": 39.20532625484018
+    },
+    {
+     "model": "qwen3.5-397b-a17b",
+     "rating": 1466.5546699077286,
+     "votes": 164,
+     "win_rate_against_best": 24.904867080124745,
+     "rating_says": 40.32945841668069
+    },
+    {
+     "model": "qwen3.7-plus",
+     "rating": 1483.3417079445367,
+     "votes": 151,
+     "win_rate_against_best": 44.67697072275633,
+     "rating_says": 42.67503036182001
+    }
+   ]
+  },
+  "latest": {
+   "ratings": "2026-12-28",
+   "prices": "2026-12-28",
+   "votes": 2965,
+   "models": 41,
+   "auc": 0.6777900749341831,
+   "log_loss": 0.6662509040499038,
+   "coin": 0.6931471805599453,
+   "gain": [
+    0.026896276510041464,
+    0.02313639635638594,
+    0.030812582277828772
+   ],
+   "gain_overall": [
+    0.028555392254897276,
+    0.02449293752353555,
+    0.03267441541423532
+   ],
+   "slope": [
+    2.8880054348380813,
+    2.5096456381621457,
+    3.265731017744322
+   ],
+   "ratings_carry_over": true,
+   "best": "Claude Opus 4.6",
+   "limits": [
+    {
+     "limit": 2,
+     "pick": "Claude Opus 4.6",
+     "rating_says": 0.0,
+     "lost": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "saved_pct": 0.0,
+     "holds": true
+    },
+    {
+     "limit": 5,
+     "pick": "MiMo-V2.5-Pro",
+     "rating_says": 4.784472812289387,
+     "lost": [
+      12.563445130751631,
+      2.9778391238131463,
+      20.839883825793894
+     ],
+     "saved_pct": 95.18485735229638,
+     "holds": false
+    },
+    {
+     "limit": 8,
+     "pick": "MiMo-V2.5-Pro",
+     "rating_says": 4.784472812289387,
+     "lost": [
+      12.563445130751631,
+      2.9778391238131463,
+      20.839883825793894
+     ],
+     "saved_pct": 95.18485735229638,
+     "holds": false
+    }
+   ],
+   "by_model": [
+    {
+     "model": "Claude Fable 5 (High)",
+     "rating": 1518.3111503041268,
+     "votes": 224,
+     "win_rate_against_best": 66.52333778446071,
+     "rating_says": 47.81362645064471
+    },
+    {
+     "model": "Claude Haiku 4.5 (20251001)",
+     "rating": 1453.4884292026209,
+     "votes": 152,
+     "win_rate_against_best": 16.15790023844986,
+     "rating_says": 38.682918814122075
+    },
+    {
+     "model": "Claude Opus 4.6",
+     "rating": 1533.51332405225,
+     "votes": 356,
+     "win_rate_against_best": 50.0,
+     "rating_says": 50.0
+    },
+    {
+     "model": "Claude Opus 4.7",
+     "rating": 1515.6255446589353,
+     "votes": 173,
+     "win_rate_against_best": 60.117303330275064,
+     "rating_says": 47.42801375299736
+    },
+    {
+     "model": "Claude Opus 4.7 (High)",
+     "rating": 1519.0353618805675,
+     "votes": 173,
+     "win_rate_against_best": 52.92086330218472,
+     "rating_says": 47.9176589232121
+    },
+    {
+     "model": "Claude Opus 4.8",
+     "rating": 1485.9474573823227,
+     "votes": 171,
+     "win_rate_against_best": 42.32327482296832,
+     "rating_says": 43.19717063209887
+    },
+    {
+     "model": "Claude Opus 4.8 (High)",
+     "rating": 1491.2897380344239,
+     "votes": 163,
+     "win_rate_against_best": 51.13184111914574,
+     "rating_says": 43.95327698659822
+    },
+    {
+     "model": "Claude Opus 5 (High)",
+     "rating": 1531.2473939921447,
+     "votes": 297,
+     "win_rate_against_best": 68.24023949748477,
+     "rating_says": 49.67391107472739
+    },
+    {
+     "model": "Claude Opus 5 (Max)",
+     "rating": 1530.7607841585186,
+     "votes": 132,
+     "win_rate_against_best": 78.94886542762482,
+     "rating_says": 49.60388595440403
+    },
+    {
+     "model": "Claude Sonnet 4.6",
+     "rating": 1503.843381137196,
+     "votes": 181,
+     "win_rate_against_best": 54.807611177018835,
+     "rating_says": 45.74050128425141
+    },
+    {
+     "model": "Claude Sonnet 5 (High)",
+     "rating": 1483.0669209092162,
+     "votes": 220,
+     "win_rate_against_best": 54.954016944997605,
+     "rating_says": 42.79076961316714
+    },
+    {
+     "model": "DeepSeek-V4-Flash",
+     "rating": 1456.7082462405301,
+     "votes": 385,
+     "win_rate_against_best": 38.52609793952668,
+     "rating_says": 39.12346056379556
+    },
+    {
+     "model": "DeepSeek-V4-Pro",
+     "rating": 1469.6187853888068,
+     "votes": 317,
+     "win_rate_against_best": 29.10595042267997,
+     "rating_says": 40.907114723672485
+    },
+    {
+     "model": "GPT-5.4",
+     "rating": 1478.454522227053,
+     "votes": 30,
+     "win_rate_against_best": 22.119678797853762,
+     "rating_says": 42.142071291078146
+    },
+    {
+     "model": "GPT-5.4 (High)",
+     "rating": 1497.1294438308105,
+     "votes": 135,
+     "win_rate_against_best": 26.18320285462687,
+     "rating_says": 44.78299562826452
+    },
+    {
+     "model": "GPT-5.4 mini (High)",
+     "rating": 1438.527753901038,
+     "votes": 145,
+     "win_rate_against_best": 27.59350961531803,
+     "rating_says": 36.66115880074296
+    },
+    {
+     "model": "GPT-5.5",
+     "rating": 1482.992959339546,
+     "votes": 189,
+     "win_rate_against_best": 33.65489871675423,
+     "rating_says": 42.780347286446876
+    },
+    {
+     "model": "GPT-5.5 (High)",
+     "rating": 1493.8525422157886,
+     "votes": 360,
+     "win_rate_against_best": 43.336517113379614,
+     "rating_says": 44.317018031139064
+    },
+    {
+     "model": "GPT-5.6 Luna (xHigh)",
+     "rating": 1467.385670596017,
+     "votes": 185,
+     "win_rate_against_best": 50.98442542074121,
+     "rating_says": 40.596739191944906
+    },
+    {
+     "model": "GPT-5.6 Sol (xHigh)",
+     "rating": 1495.0426141548069,
+     "votes": 459,
+     "win_rate_against_best": 65.08000888820324,
+     "rating_says": 44.4861358388242
+    },
+    {
+     "model": "GPT-5.6 Terra (xHigh)",
+     "rating": 1485.1381965259588,
+     "votes": 184,
+     "win_rate_against_best": 47.382731003760725,
+     "rating_says": 43.082900926833574
+    },
+    {
+     "model": "Gemini 3 Flash",
+     "rating": 1460.41782522751,
+     "votes": 137,
+     "win_rate_against_best": 28.048279833858096,
+     "rating_says": 39.6332148144204
+    },
+    {
+     "model": "Gemini 3.1 Flash-Lite Preview",
+     "rating": 1400.0634565236053,
+     "votes": 34,
+     "win_rate_against_best": 9.562180054296956,
+     "rating_says": 31.686878650669588
+    },
+    {
+     "model": "Gemini 3.1 Pro Preview",
+     "rating": 1482.557958869129,
+     "votes": 615,
+     "win_rate_against_best": 49.00279446502641,
+     "rating_says": 42.71906200092457
+    },
+    {
+     "model": "Gemini 3.5 Flash (High)",
+     "rating": 1493.5346574060723,
+     "votes": 553,
+     "win_rate_against_best": 59.79927403375092,
+     "rating_says": 44.27186642479267
+    },
+    {
+     "model": "Gemini 3.5 Flash (Medium)",
+     "rating": 1488.005523565991,
+     "votes": 179,
+     "win_rate_against_best": 38.13322008071424,
+     "rating_says": 43.48809853666756
+    },
+    {
+     "model": "Gemini 3.5 Flash-Lite",
+     "rating": 1453.732098021188,
+     "votes": 10,
+     "win_rate_against_best": 28.55668406698127,
+     "rating_says": 38.71619436388511
+    },
+    {
+     "model": "Gemini 3.6 Flash (High)",
+     "rating": 1491.4778101777597,
+     "votes": 325,
+     "win_rate_against_best": 46.11348964746212,
+     "rating_says": 43.97994864653425
+    },
+    {
+     "model": "Grok 4.3",
+     "rating": 1413.8965790224565,
+     "votes": 352,
+     "win_rate_against_best": 38.75246726448094,
+     "rating_says": 33.43514073451589
+    },
+    {
+     "model": "Inkling",
+     "rating": 1467.055700812561,
+     "votes": 487,
+     "win_rate_against_best": 24.624107762149645,
+     "rating_says": 40.55094044323751
+    },
+    {
+     "model": "Inkling-Small",
+     "rating": 1451.4611848831069,
+     "votes": 55,
+     "win_rate_against_best": 26.49968619949073,
+     "rating_says": 38.406489310870654
+    },
+    {
+     "model": "Kimi K2.5 (Instant)",
+     "rating": 1484.1029637420638,
+     "votes": 130,
+     "win_rate_against_best": 29.257689849990115,
+     "rating_says": 42.93683088910573
+    },
+    {
+     "model": "Kimi K2.6",
+     "rating": 1489.2170422514237,
+     "votes": 52,
+     "win_rate_against_best": 37.67360521897277,
+     "rating_says": 43.659569927102446
+    },
+    {
+     "model": "Kimi K3 (Max)",
+     "rating": 1505.4995204975262,
+     "votes": 106,
+     "win_rate_against_best": 75.42011047542043,
+     "rating_says": 45.97720352897778
+    },
+    {
+     "model": "MiMo-V2.5",
+     "rating": 1469.3415139102858,
+     "votes": 164,
+     "win_rate_against_best": 25.885892482871242,
+     "rating_says": 40.86853742421868
+    },
+    {
+     "model": "MiMo-V2.5-Pro",
+     "rating": 1500.1653688609504,
+     "votes": 188,
+     "win_rate_against_best": 37.43655486924837,
+     "rating_says": 45.21552718771061
+    },
+    {
+     "model": "MiniMax-M2.7",
+     "rating": 1453.7149237985996,
+     "votes": 144,
+     "win_rate_against_best": 26.86398412288089,
+     "rating_says": 38.713848697049585
+    },
+    {
+     "model": "MiniMax-M3",
+     "rating": 1465.2396754205952,
+     "votes": 193,
+     "win_rate_against_best": 39.033493956372176,
+     "rating_says": 40.29917808340755
+    },
+    {
+     "model": "Mistral Medium 3.5",
+     "rating": 1460.9910347115097,
+     "votes": 106,
+     "win_rate_against_best": 19.85706526987102,
+     "rating_says": 39.71218708119227
+    },
+    {
+     "model": "Qwen3.5-397B-A17B",
+     "rating": 1463.202759925612,
+     "votes": 164,
+     "win_rate_against_best": 26.788218856114337,
+     "rating_says": 40.017400445027064
+    },
+    {
+     "model": "Qwen3.7-Plus",
+     "rating": 1471.9935295935243,
+     "votes": 151,
+     "win_rate_against_best": 47.1997820002607,
+     "rating_says": 41.23797145454989
+    }
+   ]
+  }
+ }
+}

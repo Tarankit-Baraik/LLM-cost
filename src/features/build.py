@@ -156,7 +156,7 @@ def load():
     """Data(), cached on disk under a key made from the settings and code that shape it."""
     used = json.dumps([CFG[k] for k in ("seed", "data", "embedding", "split", "features")]).encode()
     code = used + b"".join(p.read_bytes() for p in [PRICES, *sorted(Path(__file__).parent.glob("*.py"))])
-    path = CACHE / f"features_{hashlib.sha1(code).hexdigest()[:10]}.joblib"
+    path = CACHE / f"features_{hashlib.sha1(code, usedforsecurity=False).hexdigest()[:10]}.joblib"
     if not path.exists():
         for old in CACHE.glob("features_*.joblib"):
             old.unlink(missing_ok=True)

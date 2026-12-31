@@ -45,12 +45,16 @@ def main():
     ab = {t: "\n\n".join([table([a for a in abl[t] if a["gain"]], {
         "Change": lambda a: a["step"], "Loss": lambda a: f"{a['loss']:.4f}", "Improvement": lambda a: span(a["gain"], 5 if t == "preference" else 4)})]) for t in comp}
 
+    new = read("votes_2026.json")
+    first, last = new["checks"]["before the votes"], new["checks"]["latest"]
+    at5 = next(r for r in first["limits"] if r["limit"] == CFG["current_models"]["main_limit"])
+    refreshed = f"\nRatings and prices of models on sale now were refreshed on {info['refreshed']}." if "refreshed" in info else ""
     measured = (pd.read_csv(CATALOG).hidden_source == "measured").sum()
 
     text = f"""# Report
 
 Written by `python -m src.pipeline` on {info['generated']}, code version `{info['code']}`
-(`git rev-parse --short HEAD:src`). Do not edit: the next run replaces this file.
+(`git rev-parse --short HEAD:src`). Do not edit: the next run replaces this file.{refreshed}
 Brackets hold 95% intervals from resampling whole groups of votes.
 
 ## Summary
@@ -63,6 +67,8 @@ Brackets hold 95% intervals from resampling whole groups of votes.
    Live recommendations therefore use: {serving['router']}.
 4. **How long does a router stay good when new models arrive?** By published ratings, a router set up once is on average {sl.loss_frozen[0]:.1f} points behind the best model at the start and
    {sl.loss_frozen[12]:.1f} points behind after 12 months. Re-tuned monthly it stays at {sl.loss_tuned[12]:.1f}.
+5. **Do published ratings predict real votes on 2026 models?** {verdict(first['ratings_carry_over'])} On {first['votes']:,} website-building votes, ratings published before the votes beat a
+   coin flip by {span(first['gain'], 4)} log loss. **Does the {at5['limit']}-point limit hold on those votes?** {verdict(at5['holds'])} The picked model lost {span(at5['lost'], 1)} points.
 
 ## Data
 
@@ -107,11 +113,24 @@ Setting: {router['main_limit']} points of quality may be lost, best estimate of 
 
 {table(rmain, {"Router": lambda r: r['policy'], "Quality lost": lambda r: span(r['loss'], 2), "Saved": lambda r: span(r['saved_pct'], 1) + '%', "Utility against v1 table": lambda r: span(r['utility_gain_points'], 2)})}
 
+## Models of 2026 on newer votes
+
+{new['votes']:,} votes from {new['from']} to {new['to']} (`{new['dataset']}`), all on building websites. A vote counts when both models have a published `coding` rating.
+
+{table([first, last], {"Ratings of": lambda c: c['ratings'], "Votes": lambda c: f"{c['votes']:,}", "Models": lambda c: c['models'], "ROC-AUC": lambda c: f"{c['auc']:.3f}", "Gain over a coin flip (log loss)": lambda c: span(c['gain'], 4), "Same with `overall` ratings": lambda c: span(c['gain_overall'], 4), "Real gap per rated gap": lambda c: span(c['slope'], 1)})}
+
+What the recommender's rule would have picked, against the best-rated model ({first['best']}), with ratings and prices from before the votes:
+
+{table(first['limits'], {"Limit, points": lambda r: r['limit'], "Pick": lambda r: r['pick'], "Points lost by rating": lambda r: f"{r['rating_says']:.1f}", "Points lost on votes": lambda r: span(r['lost'], 1), "Saved": lambda r: f"{r['saved_pct']:.0f}%", "Limit holds": lambda r: "yes" if r['holds'] else "not shown"})}
+
+Ratings order the models correctly more often than not, but understate how far apart they are on this task. A real loss can be larger than the one a recommendation shows.
+
 ## Limits
 
 - Version 1 had already used this test period, so it is not fully untouched. The rules in `PROGRESS.md` were fixed before any version 2 model was trained.
 - Votes come from arena visitors in spring and summer 2025. Every voted-on model is from 2025.
-- Recommendations for models on sale now rest on published ratings. They assume all models write equally long answers and have not been tested on votes.
+- Recommendations for models on sale now rest on published ratings. They assume all models write equally long answers. The only vote-level test covers
+  one month and one kind of task, and nobody knows how those votes were selected.
 - Hidden reasoning tokens are measured for {measured} models and assumed for the rest. Measure them on your own bills.
 - {capped} of the cost models stopped at the cap of {cap:,} trees. A longer search might do slightly better.
 - The probability interval covers uncertainty in the fitted model only.

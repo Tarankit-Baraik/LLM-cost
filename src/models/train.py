@@ -29,6 +29,12 @@ def save(name, obj):
     path.write_text(json.dumps(obj, indent=1, default=float) + "\n")
 
 
+def save_table(name, df):
+    """Parquet with the bytes of each float split by position, which packs about a quarter smaller without losing a digit."""
+    floats = list(df.select_dtypes("float"))
+    df.to_parquet(ARTIFACTS / name, compression="zstd", use_dictionary=[c for c in df if c not in floats], use_byte_stream_split=floats)
+
+
 def folds(d):
     """(fit rows, validation rows) inside the training period. Groups that reach the later part leave the earlier one."""
     tr = np.flatnonzero(d.train)

@@ -18,9 +18,9 @@ with st.form("ask"):
     two = b.selectbox("Model B", names, index=names.index("gemini-2.5-flash"))
     turns = c.number_input("Turns in the chat", 1, CFG["serving"]["max_turns"], 1)
     d, e, f = st.columns(3)
-    pool = d.radio("Recommend from", ["2025", "2026"], format_func={"2025": "2025 models, tested on votes", "2026": "Models on sale now, ratings only"}.get)
+    pool = d.radio("Recommend from", ["2025", "2026"], format_func={"2025": "2025 models, tested on votes", "2026": "Models on sale now, from ratings"}.get)
     limit = e.select_slider("Quality you accept to lose, points", CFG["routing"]["limits"][1:], value=CFG["routing"]["main_limit"])
-    ratio = f.number_input("Billed tokens per visible token (models on sale now)", 1.0, 20.0, float(CFG["serving"]["hidden_ratio"]), 0.5, help="Reasoning models bill tokens you never see. The 2025 models use measured or assumed ratios.")
+    ratio = f.number_input("Billed tokens per visible token (models on sale now)", 1.0, float(CFG["serving"]["max_hidden_ratio"]), float(CFG["serving"]["hidden_ratio"]), 0.5, help="Reasoning models bill tokens you never see. The 2025 models use measured or assumed ratios.")
     st.form_submit_button("Predict")
 
 try:
