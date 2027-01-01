@@ -26,6 +26,7 @@ STEPS = {
     "current": ["src.evaluation.current"],
     "votes_2026": ["src.evaluation.votes_2026"],
     "export": ["src.models.export"],
+    "insights": ["src.evaluation.insights"],      # after export: reads the router's table
 }
 
 
@@ -55,7 +56,8 @@ def main():
         subprocess.run([sys.executable, "-W", "ignore", "-m", *STEPS[name]], cwd=ROOT, env=env, check=True)
         print(f"{name} done in {time.time() - t:.0f} s", flush=True)
     run_info()
-    subprocess.run([sys.executable, "-m", "src.evaluation.summary"], cwd=ROOT, check=True)
+    for last in ("src.evaluation.summary", "src.site"):
+        subprocess.run([sys.executable, "-m", last], cwd=ROOT, check=True)
 
 
 if __name__ == "__main__":

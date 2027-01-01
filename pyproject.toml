@@ -1,6 +1,6 @@
 [project]
 name = "llm-cost"
-version = "2.1.0"
+version = "3.0.0"
 description = "Predicts human preference and cost of LLM answers, and audits whether routing between models pays off"
 requires-python = ">=3.12"
 license = "MIT"
@@ -19,8 +19,7 @@ dependencies = [
     "xgboost-cpu>=3",
     "catboost>=1.2.8",
     "optuna>=4",
-    "streamlit>=1.50",
-    "plotly>=6",
+    "streamlit>=1.51",
     "fastapi>=0.115",
     "uvicorn>=0.30",
 ]

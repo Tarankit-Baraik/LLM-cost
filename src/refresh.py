@@ -1,15 +1,18 @@
 """New ratings and prices for the models on sale now: python -m src.refresh
 
-Runs monthly on GitHub. It needs no votes and touches no trained model: only the ratings table, the shelf-life replay and the report change.
+Runs monthly on GitHub. It needs no votes and touches no trained model: only the ratings table, the shelf-life
+replay, the price of quality, the report and the website data change.
 """
 import json
 from datetime import datetime, timezone
 
 import pandas as pd
 
+from . import site
 from .config import ARTIFACTS, CFG, RAW, ROOT
 from .data import sources
-from .evaluation import current, summary
+from .evaluation import current, insights, summary
+from .models.train import save
 
 
 def add_months(known, today):
@@ -36,9 +39,11 @@ def main():
     if len(new) < CFG["current_models"]["min_kept_share"] * len(old):
         raise ValueError(f"Only {len(new)} models have a price, {len(old)} had one before. A source changed its format or names.")
     current.shelf_life(use)
+    save("insights.json", json.loads((ARTIFACTS / "insights.json").read_text()) | {"price_of_quality": insights.price_of_quality(use)})
     info = json.loads((ARTIFACTS / "run_info.json").read_text())
     (ARTIFACTS / "run_info.json").write_text(json.dumps(info | {"refreshed": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")}, indent=1) + "\n")
     summary.main()
+    site.main()
     both = old.merge(new, on="model", suffixes=("_old", ""))
     moved = both[(both.usd_out != both.usd_out_old) | (both.usd_in != both.usd_in_old)]
     print(f"Ratings of {new.ratings_date[0]}, prices of {new.price_date[0]}: {len(new)} models, {len(new) - len(both)} new, {len(old) - len(both)} gone, {len(moved)} changed price.")

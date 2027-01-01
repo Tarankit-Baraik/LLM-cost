@@ -5,7 +5,7 @@ paths:
   raw: data/raw
   cache: data/cache
   results: results          # v1 routing audit
-  artifacts: artifacts      # v2 tables and models, read by the dashboard and the API
+  artifacts: artifacts      # v2 tables and models, read by the website and the API
   prices: data/prices.csv   # 2025 models, for the routing audit; stays fixed
   snapshots: data/price_snapshots.csv   # LiteLLM commit per month, for models on sale now; the refresh adds to it
   catalog: src/data/catalog.csv
@@ -135,6 +135,11 @@ evaluation:
   curve_points: 200
   latency_runs: 200
   min_slice: 200            # smallest slice that gets reported
+
+insights:                   # descriptive extras for the website
+  ratio_bins: [1, 1.25, 1.5, 2, 3, 5]             # longer answer over shorter one
+  confidence_bins: [0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]
+  learning_shares: [0.1, 0.25, 0.5, 0.75, 1.0]    # of the training votes
 
 current_models:             # 2026 ratings joined with current prices; see votes_2026 for how far they hold
   since: "2025-09-01"       # first month of the shelf-life replay

@@ -178,3 +178,40 @@ counts were looked at before these rules were written.
 - **`caveman learn`** scored the agent set-up of the build machine 78 of 100. Its only reducible finding was one built-in skill
   of 51 tokens, so nothing was changed.
 - **Left out:** paid hosting and a paid live test of current models.
+
+## Version 3: the website
+
+- [x] W1 missing insights computed: taste for length and format, outcomes, concentration of tokens, price of quality, confidence, learning curve, loss by prompt type
+- [x] W2 stored results packed for the browser (`src/site.py`)
+- [x] W3 website in place of the first dashboard, in two themes, for desktop and phone
+- [x] W4 every control used by a script in Chromium, Firefox and WebKit
+- [x] W5 code review and design review, all findings fixed
+
+### Decisions
+
+- **One component inside Streamlit, no framework and no build step.** The hosting stays as it is. Python runs only for live predictions.
+- **The new insights are descriptive.** They were computed after the main analysis, and no rule was fixed for them in advance.
+- **The opening picture is a chart.** Each thread is one audited model: its end is the win rate, its colour the price rank.
+- **The addresses of the old dashboard still work**, such as `/errors` and `/whatif`.
+
+### Checks (2027-01-01)
+
+- `scripts/click_through.js` opens every section and uses every option, slider, table and chart on 13 pages, in both themes. No fault at
+  390, 768 and 1440 pixels in Chromium, nor at 1280 in Firefox 162 and WebKitGTK 2.52, the engine family of Safari. GitHub now runs
+  it on every push.
+- Also passed: slow and failed downloads, empty selections, keyboard only, touch, back button, old addresses, markup and 20,000
+  characters in a prompt, and a sandboxed frame like the one Streamlit's hosting uses.
+- axe-core finds no accessibility fault on any page. Both chart palettes pass the checks for colour blindness and contrast.
+- Layout shift on first load fell from 0.72 to 0.07 on desktop and from 1.0 to 0 on a phone-sized screen.
+- Streamlit sends no cache rule for stored files and repeats the whole file on every visit. The site therefore reuses the
+  browser's copy, and a new version of the data gets a new address. A second visit downloads none of the stored results.
+- **Not checked:** physical phones and Safari itself on a Mac or iPhone.
+
+### Found by the reviews and fixed
+
+- A model changed during a live prediction put the wrong name on its result.
+- On touch screens, chart details closed when the finger lifted.
+- An emptied field that was hidden again blocked the Predict button without a message.
+- The Explore page showed "Log" while it drew a normal scale.
+- One line of the scorecard was fixed text. It now reads the stored result.
+- The navigation was hard to read over bright charts, and the charts on the home page did not say what they measure.

@@ -31,7 +31,7 @@ both live sites with a small number of harmless requests.
 | Many calls at once could use up the memory of a small host | Medium | Fixed: 4 predictions run at once. 40 calls at the same moment peaked at 439 of 512 MB |
 | The embedding model came from a moving version | Medium | Fixed: exact version, same file as before |
 | ONNX Runtime started its telemetry on import, before the code switched it off | Low | Fixed |
-| Dashboard errors could show code details to visitors | Low | Fixed: visitors see only the kind of error |
+| Website errors could show code details to visitors | Low | Fixed: visitors see only the kind of error |
 | SHA-1 names a cache file | None | Marked as not for security |
 | CVE-2026-92786 in LightGBM, no fixed version yet | Not reachable | Needs a harmful model file. The apps load only the models in this repository |
 | CVE-2026-137940 in Pillow, no fixed version yet | Not reachable | Needs `ImageMath` on a harmful image. The apps open no images |
@@ -40,7 +40,7 @@ The weekly scan fails as soon as a fixed version of either package exists.
 
 ## Accepted risks
 
-- **The dashboard is public**, and so is its What-if page. It runs the same predictions without a key, so a visitor could
+- **The website is public**, and so is its Try it page. It runs the same predictions without a key, so a visitor could
   slow it down. No data or money is at stake. To close it, change the sharing setting on Streamlit Community Cloud.
 - **`artifacts/serving.joblib` is a pickle file.** Loading one can run code, so load it only from a source you trust. Treat
   a pull request that changes it like a change to the code.

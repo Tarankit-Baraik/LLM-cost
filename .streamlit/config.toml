@@ -1,6 +1,13 @@
-# Streamlit defaults, no theme. Usage statistics are off.
+[server]
+enableStaticServing = true   # static/ holds the stored results and the font
+
 [browser]
 gatherUsageStats = false
 
 [client]
 showErrorDetails = "type"   # visitors see the kind of error, the log has the rest
+toolbarMode = "minimal"
+
+[theme]   # only seen for a moment while the site loads; web/site.css has the real one
+base = "dark"
+backgroundColor = "#000000"

@@ -1,4 +1,4 @@
-"""The live functions, the API and every dashboard page, against the committed artifacts."""
+"""The live functions, the API and the website's start, against the committed artifacts."""
 import os
 
 import pytest
@@ -108,7 +108,6 @@ def test_metrics_count_requests_and_drift_but_no_text(client):
     assert "secret" not in after.text and "unknown" not in after.text and after.json()["server_errors"] == before["server_errors"]
 
 
-@pytest.mark.parametrize("page", sorted(p.name for p in (ROOT / "app").glob("*.py") if p.name != "common.py"))
-def test_every_page_loads(page):
-    a = AppTest.from_file(str(ROOT / "app" / page), default_timeout=60).run()
+def test_site_starts():
+    a = AppTest.from_file(str(ROOT / "streamlit_app.py"), default_timeout=60).run()
     assert not a.exception, a.exception[0].message
