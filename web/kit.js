@@ -29,8 +29,11 @@ let BASE = "app/static/data/", VERSION = "";
 const store = {};
 function load(name) {
   // Streamlit sends no cache rule. The version in the address makes a stored copy safe to use.
-  return store[name] ??= fetch(`${BASE}${name}.gz?v=${VERSION}`, { cache: "force-cache" }).then(async r => {
-    if (!r.ok) throw new Error(`${name}: status ${r.status}`);
+  const get = cache => fetch(`${BASE}${name}.gz?v=${VERSION}`, { cache }), page = r => r.headers.get("content-type")?.includes("html");
+  return store[name] ??= get("force-cache").then(async r => {
+    // A server that does not serve static files answers with its own page. Never keep such a copy.
+    if (!r.ok || page(r)) r = await get("reload");
+    if (!r.ok || page(r)) throw new Error(`${name}: ${r.ok ? "the server sent a page instead of data. Restart it, so that it reads .streamlit/config.toml" : `status ${r.status}`}`);
     const raw = await r.arrayBuffer(), magic = new Uint8Array(raw, 0, 2);
     // Some proxies unpack the file on the way, so look at the bytes, not at the name.
     const body = magic[0] === 31 && magic[1] === 139 ? new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("gzip"))) : new Response(raw);

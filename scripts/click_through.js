@@ -5,7 +5,8 @@ const PAGES = ["home", "try", "routing", "routing/types", "routing/ageing", "tod
 /** Runs inside the page, so the same steps work in any browser. */
 async function clickThrough(pages) {
   const wait = ms => new Promise(r => setTimeout(r, ms)), problems = new Set(), count = { clicks: 0, choices: 0, slides: 0, charts: 0, tips: 0, files: 0 }, main = document.querySelector(".site article"), page_ = main.closest('[data-testid="stMain"]'), tip = document.querySelector(".site .tip"), all = s => [...main.querySelectorAll(s)];
-  addEventListener("error", e => e.message.startsWith("ResizeObserver loop") || problems.add(`error: ${e.message}`));  // that one only means "drawn in the next frame" addEventListener("unhandledrejection", e => problems.add(`promise: ${e.reason}`));
+  addEventListener("error", e => e.message.startsWith("ResizeObserver loop") || problems.add(`error: ${e.message}`));  // that one only means "drawn in the next frame"
+  addEventListener("unhandledrejection", e => problems.add(`promise: ${e.reason}`));
   const settle = async () => { await wait(15); for (let i = 0; i < 900 && (main.querySelector(".wait:not(.few), [aria-busy]") || i < 40 && all(".chart").some(c => c.checkVisibility() && !c.firstChild)); i++) await wait(50); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); };
   const look = where => {
     const bad = main.innerText.match(/.{0,40}(undefined|NaN|\[object|Infinity|\bnull\b).{0,20}/); if (bad) problems.add(`${where}: text "${bad[0]}"`);
@@ -59,6 +60,8 @@ if (require.main === module) (async () => {
   const { chromium } = require("playwright"), [address = "http://localhost:8501", width = "1440", ...pages] = process.argv.slice(2);
   const browser = await chromium.launch(), tab = await browser.newPage({ viewport: { width: +width, height: 900 } }), log = [];
   tab.on("console", m => m.type() === "error" && log.push(m.text().slice(0, 300)));
+  // A server that is restarting answers the first data request with its own page. The site must ask again.
+  await tab.route(/core\.json\.gz/, r => r.fulfill({ contentType: "text/html", body: "<!-- page -->" }), { times: 1 });
   await tab.goto(address); await tab.waitForSelector(".site article > *", { timeout: 60000 });
   const { problems, count } = await tab.evaluate(clickThrough, pages.length ? pages : PAGES);
   await browser.close();

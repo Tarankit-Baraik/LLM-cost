@@ -215,3 +215,10 @@ counts were looked at before these rules were written.
 - The Explore page showed "Log" while it drew a normal scale.
 - One line of the scorecard was fixed text. It now reads the stored result.
 - The navigation was hard to read over bright charts, and the charts on the home page did not say what they measure.
+
+### After the first deploy (2027-01-01)
+
+- The live site failed for anyone who opened it before the reboot. Streamlit answered the data request with its own page, and the
+  browser kept that page as the data. The site now rejects such an answer and asks the server again.
+- The click-through script covers this case. Its check for failed promises had never run, because it stood behind a comment. It
+  runs now and finds nothing.
