@@ -21,7 +21,8 @@ async function home() {
   const tags = h("div", { class: "ends", "aria-hidden": "true" }), tag = (m, name) => { const i = threads.findIndex(t => t.model === m), e = h("span", {}, name); e.place = () => e.style.top = `${art.top(i)}px`; return e; };
   if (art.top) { tags.append(tag("gemini-2.5-pro", "Gemini 2.5 Pro"), tag("claude-opus-4-20250514", "Claude Opus 4"), tag("gemma-3-27b-it", "Gemma 3 27B")); new ResizeObserver(() => [...tags.children].forEach(e => e.place())).observe(art); }
   const hero = h("header", { class: "hero" }, art, tags, card, h("div", { class: "hero-text" },
-    h("h1", {}, "Choose the right default model before adding routing."),
+    h("h1", {}, "Every LLM comes at a cost."),
+    h("h2", {}, "Choose the right default LLM for routing."),
     h("p", {}, `An audit of LLM routing on ${num(core.info.votes)} human votes and 3.2 million real conversations. A better default model raised quality by ${num(f.default_points[0])} points at ${pct(f.default_cheaper_pct)} lower cost. The best safe router saved ${pct(f.safe.saved_pct[0])}.`),
     h("div", { class: "actions" }, go("try", "Try your own prompt", "button glow"), h("button", { type: "button", class: "button plain", onclick: () => glide(document.getElementById("answers")) }, "View key findings"))),
     h("div", { class: "key-line" }, h("p", {}, h("span", { class: "ramp", "aria-hidden": "true" }), "Colour: price, low to high. Height: win rate."),
