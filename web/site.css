@@ -54,10 +54,10 @@ html, body, .stApp { background: var(--bg) !important; }
 .site .nav a, .site .tabs a { text-decoration: none; }
 .brand { position: fixed; z-index: 21; top: 16px; left: clamp(16px, 2vw, 28px); display: flex; align-items: center; gap: 10px; height: 56px; font-weight: 640; font-stretch: 112%; letter-spacing: -.01em; }
 .site .brand { text-decoration: none; }
-.brand span { max-width: 90px; overflow: hidden; transition: max-width .3s, opacity .2s; }
+.brand span { white-space: nowrap; transition: opacity .25s; }
 .brand { transition: opacity .3s; }
 .brand.small:not(:focus-visible) { z-index: 0; }  /* once the page scrolls, the symbol lies behind the content */
-.brand.small:not(:focus-visible) span { max-width: 0; opacity: 0; }
+.brand.small:not(:focus-visible) span { opacity: 0; pointer-events: none; }
 @media (max-width: 1399px) { .brand.small:not(:focus-visible) { opacity: .3; } }  /* here text passes over it */
 .brand svg { height: 43px; width: auto; color: var(--ink); }
 .site .nav ul { display: flex; gap: 2px; list-style: none; }

@@ -226,7 +226,7 @@ counts were looked at before these rules were written.
 ### Design revision (2027-01-02)
 
 - Logo: a network of 26 points and 90 lines in the uneven shape of an obsidian shard (`web/logo.svg`). It is also the browser-tab icon. It floats at
-  the top left without a frame. While scrolling it shrinks to the symbol and lies behind the content.
+  the top left without a frame. While scrolling the word fades, and the symbol stays and lies behind the content. The mouse wheel scrolls smoothly (`smooth` in `web/kit.js`).
 - The opening picture explains itself in one line, with an instruction below. Every thread can now be identified along its whole
   length, by mouse or by touch. Before, this worked only at the right edge and not by touch.
 - The text on all pages is shorter and more formal. No result or limit was removed.

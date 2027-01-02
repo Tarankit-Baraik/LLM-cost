@@ -92,6 +92,28 @@ function more(title, ...make) {
   return d;
 }
 /** Scrolls there, at once for people who asked for less motion. */
+/** Eases the mouse wheel: the page follows the wheel over a moment instead of in steps. */
+function smooth(root) {
+  const EASE = 90, calm = matchMedia("(prefers-reduced-motion: reduce)");  // ms; larger is softer and slower
+  let goal = 0, at = 0, last = 0, raf = 0;
+  const inner = (e, page) => { for (let n = e.target; n && n !== page; n = n.parentElement) if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; };
+  for (const k of ["keydown", "pointerdown"]) addEventListener(k, () => { cancelAnimationFrame(raf); raf = 0; }, true);
+  root.addEventListener("wheel", e => {
+    const page = root.closest('[data-testid="stMain"]'), dy = e.deltaY;  // Firefox gives pixels only if deltaY is read before deltaMode
+    if (!page || calm.matches || e.ctrlKey || e.shiftKey || !e.cancelable || Math.abs(e.deltaX) > Math.abs(dy) || inner(e, page)) return;
+    e.preventDefault();
+    if (!raf) { goal = at = page.scrollTop; last = performance.now(); }
+    goal = Math.max(0, Math.min(page.scrollHeight - page.clientHeight, goal + dy * (e.deltaMode === 2 ? page.clientHeight : 1)));
+    const step = now => {
+      if (Math.abs(page.scrollTop - at) > 2) { raf = 0; return; }  // something else moved the page, such as a new page opening: let it
+      at += (goal - at) * (1 - Math.exp(-Math.max(0, now - last) / EASE)); last = now;
+      const done = Math.abs(goal - at) < .5; if (done) at = goal;
+      page.scrollTop = at;
+      raf = done ? 0 : requestAnimationFrame(step);
+    };
+    raf ||= requestAnimationFrame(step);
+  }, { passive: false });
+}
 const glide = e => e.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 const figure = (title, body, caption) => h("figure", { class: "figure" }, title && h("figcaption", {}, title), body, caption && note(caption));
 const stats = (...items) => h("dl", { class: "stats" }, items.map(([value, label]) => h("div", {}, h("dd", {}, value), h("dt", {}, label))));

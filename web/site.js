@@ -46,6 +46,7 @@ function start(root, start_) {
     moved = true;
   }
   let moved = false;
+  smooth(root);
   addEventListener("hashchange", show);
   addEventListener("keydown", e => { if (e.key === "Escape") { open(false); hideTip(); } });
   addEventListener("pointerdown", e => { if (!nav.contains(e.target)) open(false); if (!e.target.closest?.(".chart, .heat-scroll")) hideTip(); });
