@@ -47,17 +47,18 @@ html, body, .stApp { background: var(--bg) !important; }
 .glass { background: var(--glass); border: 1px solid var(--edge); box-shadow: inset 0 1px 0 var(--shine), 0 18px 50px -24px rgb(0 0 0 / .5); -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5); }
 
 /* Navigation */
-.nav.glass, .brand.glass { background: var(--bar); }  /* clear enough to see through, dense enough to read over a chart */
-:root[data-theme="dark"] :is(.nav, .brand).glass { background: var(--glass), var(--bar); }
-:root[data-theme="light"] :is(.nav, .brand).glass { box-shadow: inset 0 1px 0 var(--shine), 0 14px 36px -24px rgb(22 20 15 / .45); }
+.nav.glass { background: var(--bar); }  /* clear enough to see through, dense enough to read over a chart */
+:root[data-theme="dark"] .nav.glass { background: var(--glass), var(--bar); }
+:root[data-theme="light"] .nav.glass { box-shadow: inset 0 1px 0 var(--shine), 0 14px 36px -24px rgb(22 20 15 / .45); }
 .nav { position: fixed; z-index: 20; top: 16px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; padding: 7px 8px; border-radius: 999px; white-space: nowrap; }
 .site .nav a, .site .tabs a { text-decoration: none; }
-.brand { position: fixed; z-index: 21; top: 16px; left: clamp(16px, 2vw, 28px); display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 20px 0 14px; border-radius: 999px; font-weight: 640; font-stretch: 112%; letter-spacing: -.01em; }
+.brand { position: fixed; z-index: 21; top: 16px; left: clamp(16px, 2vw, 28px); display: flex; align-items: center; gap: 10px; height: 56px; font-weight: 640; font-stretch: 112%; letter-spacing: -.01em; }
 .site .brand { text-decoration: none; }
 .brand span { max-width: 90px; overflow: hidden; transition: max-width .3s, opacity .2s; }
-.brand { transition: padding .3s, gap .3s; }
-.brand.small:not(:hover, :focus-visible) { gap: 0; padding: 0 15px; }  /* the symbol alone, so that it does not cover the text */
-.brand.small:not(:hover, :focus-visible) span { max-width: 0; opacity: 0; }
+.brand { transition: opacity .3s; }
+.brand.small:not(:focus-visible) { z-index: 0; }  /* once the page scrolls, the symbol lies behind the content */
+.brand.small:not(:focus-visible) span { max-width: 0; opacity: 0; }
+@media (max-width: 1399px) { .brand.small:not(:focus-visible) { opacity: .3; } }  /* here text passes over it */
 .brand svg { height: 43px; width: auto; color: var(--ink); }
 .site .nav ul { display: flex; gap: 2px; list-style: none; }
 .nav li a { display: block; padding: 9px 15px; border-radius: 999px; font-size: .94rem; }
@@ -86,6 +87,7 @@ html, body, .stApp { background: var(--bg) !important; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
 .site .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 560; cursor: pointer; transition: transform .15s; }
 .site .button.plain { background: transparent; color: var(--ink); border-color: var(--mute); }
+.site .actions .plain { background: var(--veil); }  /* readable when the picture runs behind it */
 .site .button:hover { transform: translateY(-1px); }
 .site .button:active { transform: none; }
 /* The colours of the opening picture, as an edge and as light behind it. The parent keeps the light above the page and below the button. */

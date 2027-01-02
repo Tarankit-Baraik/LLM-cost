@@ -15,7 +15,7 @@ function start(root, start_) {
   const menu = h("button", { type: "button", class: "menu", "aria-expanded": "false", "aria-controls": "pages", onclick: () => open(menu.getAttribute("aria-expanded") !== "true") }, "Menu");
   const list = h("ul", { id: "pages" }, PAGES.map(([id, name]) => h("li", {}, h("a", { href: `#/${id}`, "data-page": id }, name))));
   const open = on => { menu.setAttribute("aria-expanded", on); nav.classList.toggle("open", on); };
-  const nav = h("nav", { class: "nav glass", "aria-label": "Pages" }, menu, list), brand = h("a", { href: "#/home", class: "brand glass", "aria-label": "LLM-cost, home" });
+  const nav = h("nav", { class: "nav glass", "aria-label": "Pages" }, menu, list), brand = h("a", { href: "#/home", class: "brand", "aria-label": "LLM-cost, home" });
   brand.innerHTML = `${LOGO}<span>LLM-cost</span>`;
   const button = h("button", { type: "button", class: "theme glass", onclick: () => {
     const swap = () => theme(html.dataset.theme === "dark" ? "light" : "dark");
