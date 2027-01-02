@@ -15,6 +15,7 @@
 /* Streamlit's own frame */
 html, body, .stApp { background: var(--bg) !important; }
 .stApp header[data-testid="stHeader"], .stApp [data-testid="stSidebar"], .stApp [data-testid="stSidebarCollapsedControl"], .stApp [data-testid="stStatusWidget"] { display: none; }
+.stApp [data-testid="stMain"]:focus-visible::before { display: none; }  /* it holds the focus only so that keys scroll */
 .stApp [data-testid="stMainBlockContainer"] { padding: 0; max-width: none; }
 .stApp [data-stale="true"] { opacity: 1 !important; }
 
@@ -27,7 +28,7 @@ html, body, .stApp { background: var(--bg) !important; }
 .site a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; text-decoration-color: var(--mute); }
 .site a:hover { text-decoration-color: currentColor; }
 .site code { font: inherit; background: var(--grid); color: inherit; padding: .05em .35em; border-radius: 5px; overflow-wrap: anywhere; }
-.site :focus-visible { outline: 2px solid var(--c1); outline-offset: 3px; border-radius: 6px; }
+.site :focus-visible { outline: 2px solid var(--c1); outline-offset: 3px; }
 .site article:focus { outline: none; }
 .site [hidden] { display: none !important; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

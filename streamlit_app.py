@@ -43,5 +43,5 @@ def page(start=("home", "")):
     component(key="site", data={"version": version, "base": "app/static/data/", "start": [*start, ""][:2], "answer": st.session_state.get("answer")}, on_ask_change=answer)
 
 
-st.set_page_config(page_title="LLM-cost: model selection and routing audit", page_icon=str(ROOT / "web/logo.svg"), layout="wide", initial_sidebar_state="collapsed")
+st.set_page_config(page_title="LLM-cost: model selection and routing audit", page_icon=str(ROOT / "web/icon.svg"), layout="wide", initial_sidebar_state="collapsed")
 st.navigation([st.Page(page, title="LLM-cost", default=True), *(st.Page(lambda start=start: page(start), title=name, url_path=name) for name, start in PLACES.items())], position="hidden").run()

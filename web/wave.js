@@ -58,7 +58,9 @@ function wave(threads, pointed) {
     for (const k of names) { const a = gl.getAttribLocation(program, k), w = k === "color" ? 3 : 1; gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, w, gl.FLOAT, false, size * 4, at * 4); at += w; }
   }
   // Where the threads start, meet and end. Phones have the picture below the text, so it sits level there.
-  const box = () => W > 900 ? [-0.6, 0.31, -0.34, 0.86] : [0, 0.62, 0, 0.9];
+  // In a short window the buttons reach further down, so the picture sits lower and narrower.
+  const TALL = [-0.6, 0.31, -0.34, 0.86], SHORT = [-0.735, 0.2, -0.6, 0.86], LOW = 640, HIGH = 900;
+  const box = () => { const k = Math.max(0, Math.min(1, (HIGH - el.clientHeight) / (HIGH - LOW))); return W > 900 ? TALL.map((v, i) => v + (SHORT[i] - v) * k) : [0, 0.62, 0, 0.9]; };
   function frame(now) {
     const dpr = Math.min(1.5, devicePixelRatio) * sharp, w = Math.round(el.clientWidth * dpr), t = Math.round(el.clientHeight * dpr), dark = theme === "dark";
     if (!w) return;

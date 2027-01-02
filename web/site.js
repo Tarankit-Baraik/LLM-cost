@@ -47,6 +47,8 @@ function start(root, start_) {
   }
   let moved = false;
   smooth(root);
+  // Space, Page Down, Home and End scroll the element with focus, and a page that just opened has none.
+  if (document.activeElement === document.body) root.closest('[data-testid="stMain"]')?.focus({ preventScroll: true });
   addEventListener("hashchange", show);
   addEventListener("keydown", e => { if (e.key === "Escape") { open(false); hideTip(); } });
   addEventListener("pointerdown", e => { if (!nav.contains(e.target)) open(false); if (!e.target.closest?.(".chart, .heat-scroll")) hideTip(); });
