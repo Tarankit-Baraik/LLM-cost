@@ -225,7 +225,7 @@ counts were looked at before these rules were written.
 
 ### Design revision (2027-01-02)
 
-- Logo: seven connected points in the shape of a spear-like diamond (`web/logo.svg`). It is also the browser-tab icon. It floats at
+- Logo: a neural network of 19 points and 58 lines in the shape of a spear-like diamond (`web/logo.svg`). It is also the browser-tab icon. It floats at
   the top left and shrinks to the symbol while scrolling, so that it does not cover text.
 - The opening picture explains itself in one line, with an instruction below. Every thread can now be identified along its whole
   length, by mouse or by touch. Before, this worked only at the right edge and not by touch.

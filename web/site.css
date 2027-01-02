@@ -58,7 +58,7 @@ html, body, .stApp { background: var(--bg) !important; }
 .brand { transition: padding .3s, gap .3s; }
 .brand.small:not(:hover, :focus-visible) { gap: 0; padding: 0 15px; }  /* the symbol alone, so that it does not cover the text */
 .brand.small:not(:hover, :focus-visible) span { max-width: 0; opacity: 0; }
-.brand svg { height: 36px; width: auto; color: var(--ink); }
+.brand svg { height: 43px; width: auto; color: var(--ink); }
 .site .nav ul { display: flex; gap: 2px; list-style: none; }
 .nav li a { display: block; padding: 9px 15px; border-radius: 999px; font-size: .94rem; }
 .nav li a:hover { background: var(--grid); }
