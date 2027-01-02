@@ -94,10 +94,10 @@ diagnostics on 2 CPU cores, and 36 for the models on 4.
 |---|---|
 | Home | Nine short answers. Open one to see the reason and a chart |
 | Try it | Your own prompt: live prediction, interval, reasons, recommended model |
-| Routing | Does it pay off, by prompt type, and how it ages; hidden-token and traffic scenarios; what it means for your monthly bill |
+| Routing | Cost and quality, by prompt type, and how policies age; hidden-token and traffic scenarios; what it means for your monthly bill |
 | Models today | Quality against price for the models of 2026, the falling price of quality, the vote test of the ratings |
 | Predictions | Model comparison, curves, ablation, learning curve and tuning; errors by threshold and segment; SHAP and single predictions |
-| Data | What voters reward and what drives the bill; histogram, density, box and violin plots, correlation, pair plot, PCA, t-SNE and UMAP; cleaning, splits and drift; method and limits |
+| Data | Voter preferences and token use; histogram, density, box and violin plots, correlation, pair plot, PCA, t-SNE and UMAP; cleaning, splits and drift; methodology and limitations |
 
 Headlines and main charts are open, and details sit behind a click. It has a dark and a light theme, works on phones and with a
 keyboard, and every table downloads as CSV.

@@ -49,8 +49,8 @@ async function clickThrough(pages) {
     }
     }
     if (page === "try") { all("select").forEach((e, i) => { e.selectedIndex = i; e.dispatchEvent(new Event("change", { bubbles: true })); }); for (const prompt of ["Solve x^2 = 2 and explain.", "Напиши стихотворение о море"]) { const box = main.querySelector("textarea"); Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set.call(box, prompt); box.dispatchEvent(new Event("input")); main.querySelector("form button[type=submit]").click(); await wait(100); await settle(); look(`try, ${prompt}`); if (!main.querySelector(".result .pick")) problems.add(`try: no answer for ${prompt}`); } }
-    const was = document.documentElement.dataset.theme; document.querySelector(".theme").click(); await settle(); look(`${page}, other theme`);
-    if (document.documentElement.dataset.theme === was) problems.add("theme button did nothing"); document.querySelector(".theme").click();
+    const was = document.documentElement.dataset.theme; document.querySelector(".theme").click(); await wait(700); await settle(); look(`${page}, other theme`);
+    if (document.documentElement.dataset.theme === was) problems.add("theme button did nothing"); document.querySelector(".theme").click(); await wait(700);
   }
   URL.createObjectURL = make; HTMLAnchorElement.prototype.click = click;
   return { problems: [...problems], count };

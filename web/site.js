@@ -2,10 +2,10 @@
 const PAGES = [
   ["home", "Home", [["", "Home", home]]],
   ["try", "Try it", [["", "Try it", tryIt]]],
-  ["routing", "Routing", [["", "Does it pay off?", routingPays], ["types", "By prompt type", routingTypes], ["ageing", "How it ages", routingAgeing]]],
+  ["routing", "Routing", [["", "Cost and quality", routingPays], ["types", "By prompt type", routingTypes], ["ageing", "Policy ageing", routingAgeing]]],
   ["today", "Models today", [["", "Models today", today]]],
   ["predictions", "Predictions", [["", "Compare models", compare], ["errors", "Errors", errors], ["explain", "Explain", explain]]],
-  ["data", "Data", [["", "What voters reward", voters], ["explore", "Explore", explore], ["quality", "Quality", quality], ["method", "Method and limits", method]]]];
+  ["data", "Data", [["", "Voter preferences", voters], ["explore", "Explore", explore], ["quality", "Quality", quality], ["method", "Methodology", method]]]];
 const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
 const MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>';
 const remember = { get: () => { try { return localStorage.getItem("theme"); } catch { return null; } }, set: v => { try { localStorage.setItem("theme", v); } catch { /* private window: the choice lasts until the page closes */ } } };
@@ -15,8 +15,13 @@ function start(root, start_) {
   const menu = h("button", { type: "button", class: "menu", "aria-expanded": "false", "aria-controls": "pages", onclick: () => open(menu.getAttribute("aria-expanded") !== "true") }, "Menu");
   const list = h("ul", { id: "pages" }, PAGES.map(([id, name]) => h("li", {}, h("a", { href: `#/${id}`, "data-page": id }, name))));
   const open = on => { menu.setAttribute("aria-expanded", on); nav.classList.toggle("open", on); };
-  const nav = h("nav", { class: "nav glass", "aria-label": "Pages" }, h("a", { href: "#/home", class: "brand" }, "LLM-cost"), list, menu);
-  const button = h("button", { type: "button", class: "theme glass", onclick: () => theme(html.dataset.theme === "dark" ? "light" : "dark") });
+  const nav = h("nav", { class: "nav glass", "aria-label": "Pages" }, menu, list), brand = h("a", { href: "#/home", class: "brand glass", "aria-label": "LLM-cost, home" });
+  brand.innerHTML = `${LOGO}<span>LLM-cost</span>`;
+  const button = h("button", { type: "button", class: "theme glass", onclick: () => {
+    const swap = () => theme(html.dataset.theme === "dark" ? "light" : "dark");
+    // The browser fades between two pictures of the page, so charts and the opening picture change together with the colours.
+    document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches ? document.startViewTransition(swap) : swap();
+  } });
   function theme(name) {
     html.dataset.theme = name; remember.set(name);
     button.innerHTML = name === "dark" ? SUN : MOON; button.setAttribute("aria-label", `Switch to the ${name === "dark" ? "light" : "dark"} theme`);
@@ -33,7 +38,7 @@ function start(root, start_) {
     clearTimeout(wait);
     if (mine !== turn) return;
     main.className = `page-${entry[0]}`; main.replaceChildren(...[tabs, ...kids].filter(Boolean));
-    document.title = entry[0] === "home" ? "LLM-cost: does AI model routing pay off?" : `${view[1]} | LLM-cost`;
+    document.title = entry[0] === "home" ? "LLM-cost: model selection and routing audit" : `${view[1]} | LLM-cost`;
     root.querySelector(".wave")?.paint?.(html.dataset.theme);
     if (tabs) tabs.scrollLeft = tabs.querySelector("[aria-current]").offsetLeft - 24;
     main.closest('[data-testid="stMain"]')?.scrollTo(0, 0);
@@ -44,10 +49,10 @@ function start(root, start_) {
   addEventListener("hashchange", show);
   addEventListener("keydown", e => { if (e.key === "Escape") { open(false); hideTip(); } });
   addEventListener("pointerdown", e => { if (!nav.contains(e.target)) open(false); if (!e.target.closest?.(".chart, .heat-scroll")) hideTip(); });
-  addEventListener("scroll", hideTip, { passive: true, capture: true });
+  addEventListener("scroll", e => { hideTip(); if (e.target.dataset?.testid === "stMain") brand.classList.toggle("small", e.target.scrollTop > 60); }, { passive: true, capture: true });
   // Streamlit's hosting shows its own badge in the corner of the outer page, so the button sits above it there.
   if (window.parent !== window) root.classList.add("hosted");
-  root.replaceChildren(h("a", { href: "#content", class: "skip", onclick: e => { e.preventDefault(); main.focus(); } }, "Skip to the content"), h("div", { class: "sky", "aria-hidden": "true" }), nav, main, button, tip);
+  root.replaceChildren(h("a", { href: "#content", class: "skip", onclick: e => { e.preventDefault(); main.focus(); } }, "Skip to the content"), h("div", { class: "sky", "aria-hidden": "true" }), brand, nav, main, button, tip);
   theme(remember.get() === "light" ? "light" : "dark");
   // The small files of the other pages come early, so those pages open at once.
   show().then(() => navigator.connection?.saveData || setTimeout(() => ["routing", "shelf", "today", "compare", "data"].forEach(n => load(`${n}.json`).catch(() => {})), 2500));

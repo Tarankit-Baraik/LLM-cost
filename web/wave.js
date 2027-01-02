@@ -38,7 +38,7 @@ function wave(threads, pointed) {
   gl.useProgram(program); gl.enable(gl.BLEND);
   const STEPS = 110, DOTS = 9, n = threads.length, size = 7, names = ["t", "side", "id", "end", "color"], u = Object.fromEntries(["time", "width", "reveal", "mode", "focus", "dpr", "box", "glow", "solid"].map(k => [k, gl.getUniformLocation(program, k)]));
   const strips = gl.createBuffer(), dots = gl.createBuffer(), id = i => (i + 0.5) / n;
-  let theme = "dark", focus = -1, raf = 0, began = performance.now(), seen = true, W = 0, sharp = 1, tired = false, gaps = [], last = 0;
+  let theme = "dark", focus = -1, raf = 0, began = performance.now(), seen = true, W = 0, clock = 9, sharp = 1, tired = false, gaps = [], last = 0;
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   function paint(next = theme) {
     theme = next;
@@ -67,7 +67,7 @@ function wave(threads, pointed) {
     gl.viewport(0, 0, w, t); gl.clear(gl.COLOR_BUFFER_BIT);
     gl.blendFunc(gl.ONE, dark ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA);
     const time = still.matches ? 9 : (now - began) / 1000;
-    gl.uniform1f(u.time, time + 9); gl.uniform1f(u.reveal, still.matches ? 2 : Math.min(2, time * 0.75)); gl.uniform1f(u.focus, focus < 0 ? -1 : id(focus)); gl.uniform1f(u.dpr, dpr); gl.uniform4f(u.box, ...box()); gl.uniform1f(u.solid, dark ? 0 : 1);
+    clock = time + 9; gl.uniform1f(u.time, clock); gl.uniform1f(u.reveal, still.matches ? 2 : Math.min(2, time * 0.75)); gl.uniform1f(u.focus, focus < 0 ? -1 : id(focus)); gl.uniform1f(u.dpr, dpr); gl.uniform4f(u.box, ...box()); gl.uniform1f(u.solid, dark ? 0 : 1);
     use(strips);
     gl.uniform1f(u.mode, 0); gl.uniform1f(u.width, 0.19); gl.uniform1f(u.glow, dark ? 0.075 : 0.07); gl.drawArrays(gl.TRIANGLE_STRIP, 0, strips.count);
     gl.uniform1f(u.mode, 1); gl.uniform1f(u.width, 1.5 * Math.max(1, dpr) / t); gl.drawArrays(gl.TRIANGLE_STRIP, 0, strips.count);
@@ -86,13 +86,25 @@ function wave(threads, pointed) {
   const once = () => { if (!raf) raf = requestAnimationFrame(loop); };
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) once(); }).observe(el);
   new ResizeObserver(once).observe(el);
+  // The same curve as path() in VERTEX, so that the pointer finds the thread it is on.
+  const ease = (a, b, x) => { const k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); }, blend = (a, b, k) => a + (b - a) * k;
+  function height(i, x) {
+    const k = id(i), [mid, tall, knot, end] = box(), swing = (k - .5) * 1.5 + .30 * Math.sin(x * 4.2 + clock * .30 + k * 2.6) + .10 * Math.sin(x * 9 - clock * .22 + k * 6);
+    return (1 - blend(blend(swing * tall + mid, .05 * Math.sin(clock * .35) + knot, ease(0, .52, x)), threads[i].y * end, ease(.5, 1, x))) / 2 * el.clientHeight;
+  }
   const top = i => (1 - threads[i].y * box()[3]) / 2 * el.clientHeight;
-  el.addEventListener("pointermove", e => {
-    const r = el.getBoundingClientRect();
-    if (e.clientX - r.left < r.width * 0.72) { if (focus >= 0) { focus = -1; pointed(-1); once(); } return; }
-    let best = 0; for (let i = 1; i < n; i++) if (Math.abs(top(i) - e.clientY + r.top) < Math.abs(top(best) - e.clientY + r.top)) best = i;
+  const REACH = 44;  // pixels between the pointer and the nearest thread
+  let fade = 0;
+  const clear = () => { focus = -1; pointed(-1); once(); };
+  const find = e => {
+    clearTimeout(fade);
+    const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, off = i => Math.abs(height(i, x) - e.clientY + r.top);
+    let best = 0; for (let i = 1; i < n; i++) if (off(i) < off(best)) best = i;
+    if (off(best) > REACH) { if (focus >= 0) clear(); return; }
     focus = best; pointed(best, e); once();
-  });
-  el.addEventListener("pointerleave", () => { focus = -1; pointed(-1); once(); });
+  };
+  el.addEventListener("pointermove", find);
+  el.addEventListener("pointerdown", find);
+  el.addEventListener("pointerleave", e => { if (e.pointerType === "touch") fade = setTimeout(clear, 3500); else clear(); });
   return Object.assign(el, { paint, top });
 }

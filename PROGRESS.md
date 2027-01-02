@@ -222,3 +222,13 @@ counts were looked at before these rules were written.
   browser kept that page as the data. The site now rejects such an answer and asks the server again.
 - The click-through script covers this case. Its check for failed promises had never run, because it stood behind a comment. It
   runs now and finds nothing.
+
+### Design revision (2027-01-02)
+
+- Logo: seven connected points in the shape of a spear-like diamond (`web/logo.svg`). It is also the browser-tab icon. It floats at
+  the top left and shrinks to the symbol while scrolling, so that it does not cover text.
+- The opening picture explains itself in one line, with an instruction below. Every thread can now be identified along its whole
+  length, by mouse or by touch. Before, this worked only at the right edge and not by touch.
+- The text on all pages is shorter and more formal. No result or limit was removed.
+- The themes fade into each other, where the browser supports view transitions. The light header is translucent, and chart labels
+  have no outline.

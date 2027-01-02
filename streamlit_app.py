@@ -19,7 +19,7 @@ def site():
     """(component, version of the stored results). Read once per server."""
     data = hashlib.sha256(b"".join(p.read_bytes() for p in sorted((ROOT / "static/data").glob("*.gz")))).hexdigest()[:12]
     read = lambda name: (ROOT / "web" / name).read_text()
-    return st.components.v2.component("site", html='<div class="site"></div>', css=read("site.css"), js="\n".join(read(f"{s}.js") for s in SCRIPTS), isolate_styles=False), data
+    return st.components.v2.component("site", html='<div class="site"></div>', css=read("site.css"), js="\n".join([f"const LOGO = `{read('logo.svg')}`;", *(read(f"{s}.js") for s in SCRIPTS)]), isolate_styles=False), data
 
 
 def answer():
@@ -43,5 +43,5 @@ def page(start=("home", "")):
     component(key="site", data={"version": version, "base": "app/static/data/", "start": [*start, ""][:2], "answer": st.session_state.get("answer")}, on_ask_change=answer)
 
 
-st.set_page_config(page_title="LLM-cost: does AI model routing pay off?", layout="wide", initial_sidebar_state="collapsed")
+st.set_page_config(page_title="LLM-cost: model selection and routing audit", page_icon=str(ROOT / "web/logo.svg"), layout="wide", initial_sidebar_state="collapsed")
 st.navigation([st.Page(page, title="LLM-cost", default=True), *(st.Page(lambda start=start: page(start), title=name, url_path=name) for name, start in PLACES.items())], position="hidden").run()
